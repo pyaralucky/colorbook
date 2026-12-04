@@ -37,12 +37,18 @@ def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace("'", "&#8217;")
 
 
+FACTS = {}          # optional one-line fun fact printed under a picture's title
+
+
 def all_items():
     import importlib
     items = []
     for m in MODULES:
         mod = importlib.import_module(m)
-        for title, fn in mod.ITEMS:
+        for entry in mod.ITEMS:
+            title, fn = entry[0], entry[1]
+            if len(entry) > 2:
+                FACTS[title] = entry[2]
             items.append((m, title, fn))
     return items
 
@@ -175,9 +181,11 @@ ART_HU = ART_WU * 1150 / 1000
 
 
 def p_art(svg, title):
-    cap_y = ART_Y + ART_HU + 70
+    cap_y = ART_Y + ART_HU + 66
+    fact = FACTS.get(title)
+    extra = t(PW/2, cap_y + 40, fact, 19, family="Nunito", weight=700) if fact else ""
     return page_svg(nest(svg, ART_X, ART_Y, ART_WU, ART_HU) +
-                    t(PW/2, cap_y, title, 34, family="Fredoka", weight=600))
+                    t(PW/2, cap_y, title, 34, family="Fredoka", weight=600) + extra)
 
 
 def p_blank():

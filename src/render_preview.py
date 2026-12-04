@@ -22,7 +22,8 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     m = importlib.import_module(a.module)
-    for i, (title, fn) in enumerate(m.ITEMS):
+    for i, entry in enumerate(m.ITEMS):
+        title, fn = entry[0], entry[1]
         if a.idx and i not in a.idx:
             continue
         svg = fn()
