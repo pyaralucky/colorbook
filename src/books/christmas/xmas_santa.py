@@ -103,7 +103,7 @@ def sack(x, y, s=1.0, rot=0):
               Ln("M-110,-80 Q-130,-180 -90,-270 M100,-120 Q120,-200 90,-260", sw=SWD - 3)], x, y, s, rot=rot)
 
 
-def scroll(x0, y0, x1, y1, curl_y):
+def scroll(x0, y0, x1, curl_y):
     """Long list held at the top (x0..x1 at y0) unrolling down to curl_y and curling."""
     p = [P(f"M{x0},{y0} L{x1},{y0} L{x1 + 30},{curl_y} Q{x1 + 70},{curl_y + 60} {x1 - 20},{curl_y + 70} "
            f"L{x0 - 60},{curl_y + 70} Q{x0 - 110},{curl_y + 20} {x0 - 30},{curl_y} Z")]
@@ -275,7 +275,7 @@ def list_time():
         *pole,
         ground(1032, 20, 980, 10),
         santa(480, 1030, 1.3, arms="hold"),
-        scroll(400, 760, 560, 1040),
+        scroll(400, 760, 560, 962),
     ])
 
 
