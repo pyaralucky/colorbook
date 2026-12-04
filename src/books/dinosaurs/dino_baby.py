@@ -94,6 +94,15 @@ def feather_wing(root_top, tip, root_bot, n=4, depth=34, ctrl=None):
     return P(d)
 
 
+def frill(cx, cy, rx, ry, a0, a1, n, r=18):
+    """Row of rounded bumps along an ellipse edge (draw BEFORE the body)."""
+    out = []
+    for i in range(n):
+        a = math.radians(a0 + (a1 - a0) * i / (n - 1))
+        out.append(C(cx + (rx - 2) * math.cos(a), cy + (ry - 2) * math.sin(a), r, sw=SWD))
+    return "".join(out)
+
+
 def sky(sun_xy=(850, 140), clouds=((200, 130, 0.9), (560, 90, 0.55))):
     out = [sun(sun_xy[0], sun_xy[1], 55)] if sun_xy else []
     for x, y, s in clouds:
@@ -109,7 +118,7 @@ def maiasaura():
     nest_back = E(500, 800, 335, 55)
     eggs = [egg(285, 815, 62, 80, rot=-18), egg(735, 820, 60, 78, rot=16)]
     tail = P("M350,760 Q220,700 210,610 Q275,690 375,700 Z")
-    bumps = P("M330,665 L350,630 L375,655 L400,615 L425,642 Z", sw=SWD)
+    bumps = frill(490, 745, 170, 140, 168, 222, 4, 20)
     body = E(490, 745, 170, 140)
     belly = E(540, 770, 85, 95, sw=SWD)
     bill = P("M590,525 Q720,500 820,535 Q865,575 815,620 Q710,640 600,618 Z")
@@ -290,7 +299,7 @@ def edmontosaurus():
     berries = [berry(x, y, 19) for x, y in ((130, 790), (210, 760), (300, 770), (170, 880), (260, 850),
                                              (340, 880), (110, 930), (220, 940), (330, 950))]
     tail = P("M690,820 Q850,840 950,960 Q820,920 680,905 Z")
-    bumps = P("M700,640 L725,600 L745,640 L770,610 L785,655 Z", sw=SWD)
+    bumps = frill(575, 740, 150, 175, 280, 345, 5, 20)
     haunch = E(640, 850, 115, 95)
     foot = E(640, 960, 95, 30)
     toes = Ln("M600,962 L600,985 M640,966 L640,990 M680,962 L680,985", sw=SWD - 2)
@@ -316,8 +325,8 @@ def gallimimus():
     dust = [cloud(150, 960, 0.45), cloud(285, 995, 0.35)]
     tail = P("M360,540 Q200,520 60,450 Q200,600 380,620 Z")
     def leg(x, y, ang):
-        return G([E(0, 0, 56, 82), P("M-18,60 L-40,200 Q-42,214 -24,214 L0,214 L8,70 Z"),
-                  P("M-42,200 L-90,222 Q-96,240 -78,240 L0,232 L0,206 Z", sw=SWD)], x, y, 1, rot=ang)
+        return G([E(0, 0, 56, 82), P("M-30,55 L-52,200 Q-54,218 -32,218 L4,218 L22,62 Z"),
+                  P("M-50,196 L-104,220 Q-112,244 -88,246 L6,236 L6,204 Z", sw=SWD)], x, y, 1, rot=ang)
     body = E(470, 590, 145, 105, rot=-12)
     neck = P("M545,550 Q605,460 620,375 L700,392 Q690,500 610,610 Z")
     arm = [E(575, 640, 42, 17, rot=55), Ln("M596,668 L604,686 M584,674 L588,692", sw=SWD - 3)]

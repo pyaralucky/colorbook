@@ -244,62 +244,72 @@ def ankylosaurus():
 
 
 def parasaurolophus():
-    scene = [sun(860, 160, 58), cloud(700, 300, 0.6),
-             ground(880),
-             ferns(880, 880, 1.0)]
+    scene = [sun(860, 160, 58), cloud(560, 120, 0.6),
+             ground(950)]
     dino = [
-        P("M380,700 Q210,790 70,870 Q240,840 430,800 Z"),                 # tail
-        P("M520,500 Q600,440 640,360 L700,380 Q660,480 600,560 Z"),      # neck
-        E(470, 640, 150, 195, rot=-28),                                    # body
-        E(470, 690, 85, 125, rot=-28, fill="none", sw=SWD),               # belly
-        R(585, 520, 34, 90, rx=16, rot=-35),                              # arm
-        E(430, 760, 85, 100, rot=-15),                                     # thigh
-        R(420, 820, 60, 60, rx=22),
-        P("M380,880 Q380,845 420,845 L520,845 Q545,880 520,880 Z"),
-        toes(495, 878, 20),
         # crest (behind head)
-        P("M620,290 Q520,200 420,170 Q395,180 405,205 Q510,250 600,330 Z"),
-        E(665, 330, 82, 64, rot=-10),
-        E(745, 350, 50, 34, rot=-5),                                       # duck bill
-        open_mouth(752, 360, 20, 14),
-        eye(665, 310, 1.15), cheek(700, 360), Dot(782, 338, 5),
+        P("M640,350 Q540,250 430,215 Q400,222 410,250 Q520,290 610,385 Z"),
+        # body + tail silhouette
+        P("M80,880 Q300,770 380,640 Q430,510 540,480 Q600,465 625,420 L700,450 "
+          "Q665,530 650,610 Q645,760 545,830 Q430,870 300,860 Q180,870 80,880 Z"),
+        E(560, 690, 70, 105, rot=-15, fill="none", sw=SWD),          # belly
+        limb(450, 830, 420, 940, 52),                                 # far leg
+        E(395, 945, 55, 22),
+        E(470, 760, 90, 110, rot=-15),                                # thigh
+        limb(480, 820, 520, 930, 58),
+        P("M480,955 Q485,925 520,922 L600,928 Q615,955 590,958 Z"), toes(575, 956, 18),
+        limb(630, 600, 690, 650, 30),                                 # arm
+        E(680, 385, 82, 64, rot=-10),                                 # head
+        E(760, 405, 50, 34, rot=-5),                                  # duck bill
+        open_mouth(768, 414, 20, 14),
+        eye(680, 365, 1.15), cheek(712, 415), Dot(797, 393, 5),
     ]
-    notes = [note(330, 190, 1.0), note(250, 110, 0.8), note(380, 80, 0.75), note(840, 420, 0.8)]
-    front = [flower(170, 980, 0.85, stem=0), flower(470, 1020, 0.8, stem=0), flower(770, 990, 0.85, stem=0),
-             grass(320, 1000), grass(620, 1010), tulip(140, 790, 0.9)]
+    notes = [note(340, 200, 1.0), note(250, 120, 0.85), note(390, 95, 0.75), note(860, 470, 0.8)]
+    front = [ferns(880, 950, 0.95), ferns(110, 950, 0.75), tulip(240, 900, 0.8),
+             flower(200, 1050, 0.85, stem=0), flower(480, 1070, 0.8, stem=0), flower(760, 1050, 0.85, stem=0),
+             grass(340, 1060), grass(620, 1060)]
     return page(scene + dino + notes + front)
 
 
 def iguanodon():
-    scene = [sun(150, 150, 58), cloud(780, 120, 0.8), volcano(150, 620, 0.75),
-             ground(930)]
+    scene = [sun(150, 150, 58), cloud(780, 120, 0.8), volcano(160, 640, 0.75),
+             ground(950)]
     dino = [
-        P("M370,820 Q200,840 120,760 Q130,820 210,880 Q300,900 400,880 Z"),   # tail
-        leg(380, 780, 95, 150), leg(530, 780, 95, 150),
-        E(500, 650, 170, 215),
-        E(500, 700, 105, 150, fill="none", sw=SWD),
-        Ln("M430,640 L570,640 M420,700 L580,700 M430,760 L570,760", sw=SWD - 3),
-        # head
-        E(500, 340, 140, 115),
-        E(605, 385, 70, 52),
-        Dot(650, 372, 6),
-        smile(612, 415, 24, 12),
-        eye(470, 320, 1.15), eye(560, 318, 1.15), cheek(440, 380), cheek(560, 375),
+        P("M380,840 Q230,860 140,800 Q150,870 230,910 Q320,930 420,905 Z"),   # tail
+        leg(385, 800, 95, 150), leg(525, 800, 95, 150),
+        P("M500,450 Q610,450 640,560 Q690,720 650,830 Q580,880 500,880 Q420,880 350,830 "
+          "Q310,720 360,560 Q390,450 500,450 Z"),                              # pear body
+        P("M500,560 Q560,560 570,680 Q575,800 500,840 Q425,800 430,680 Q440,560 500,560 Z",
+          fill="none", sw=SWD),                                                # belly patch
+        C(385, 640, 17, sw=SWD - 2), C(370, 720, 13, sw=SWD - 2), C(625, 650, 15, sw=SWD - 2),
     ]
-    # fern frond held across body, leaf at mouth
-    frond = [G([Ln("M0,0 L0,-330", sw=SWD + 1)] +
-               [E(-26, -70 - i * 50, 26, 12, rot=-30, sw=SWD) for i in range(5)] +
-               [E(26, -70 - i * 50, 26, 12, rot=30, sw=SWD) for i in range(5)],
-               420, 860, 1.0, rot=28),
-             # arms over the stem
-             R(380, 540, 48, 120, rx=22, rot=30), C(415, 650, 28),
-             P("M402,630 L388,600 L420,625 Z", sw=SWD - 2),                # thumb spike
-             R(560, 540, 48, 120, rx=22, rot=-30), C(560, 650, 28),
-             P("M574,630 L590,600 L556,625 Z", sw=SWD - 2)]
-    front = [ferns(860, 930, 1.0), ferns(120, 930, 0.8),
-             flower(300, 1040, 0.8, stem=0), flower(700, 1040, 0.8, stem=0), grass(500, 1060),
-             butterfly(820, 420, 0.9, rot=10)]
-    return page(scene + dino + frond + front)
+    head = [
+        P("M445,265 L455,232 L475,258 L492,226 L510,256 L530,230 L540,268 Z", sw=SWD),  # head ridge
+        E(490, 350, 122, 100),                                                 # head
+        E(615, 385, 92, 58),                                                   # long snout
+        Dot(662, 375, 6),
+        smile(622, 420, 26, 12),
+        eye(462, 330, 1.15), eye(548, 326, 1.15), cheek(430, 388), cheek(548, 385),
+    ]
+    L = 560
+    a = math.radians(22)
+    bx, by = 400, 920
+
+    def at(t):
+        return bx + t * math.sin(a), by - t * math.cos(a)
+    frond = [G([Ln(f"M0,0 L0,{-L}", sw=SWD + 1)] +
+               [E(-30, -200 - i * 55, 30, 13, rot=-32, sw=SWD) for i in range(6)] +
+               [E(30, -200 - i * 55, 30, 13, rot=32, sw=SWD) for i in range(6)] +
+               [E(0, -L - 14, 12, 22, sw=SWD)], bx, by, 1.0, rot=22)]
+    h1, h2 = at(250), at(345)
+    arms = [limb(390, 560, h1[0], h1[1], 50), C(h1[0], h1[1], 30),
+            P(f"M{h1[0]-14},{h1[1]-22} L{h1[0]-30},{h1[1]-56} L{h1[0]+4},{h1[1]-28} Z", sw=SWD - 2),
+            limb(615, 560, h2[0], h2[1], 50), C(h2[0], h2[1], 30),
+            P(f"M{h2[0]+12},{h2[1]-24} L{h2[0]+26},{h2[1]-58} L{h2[0]-4},{h2[1]-30} Z", sw=SWD - 2)]
+    front = [ferns(870, 950, 1.0),
+             flower(280, 1050, 0.8, stem=0), flower(720, 1060, 0.8, stem=0), grass(500, 1070),
+             butterfly(820, 430, 0.9, rot=10)]
+    return page(scene + dino + frond + arms + head + front)
 
 
 def protoceratops():
@@ -329,40 +339,36 @@ def protoceratops():
 
 def pachycephalosaurus():
     scene = [sun(150, 140, 58), cloud(450, 130, 0.75), cloud(780, 100, 0.55),
-             ground(880)]
+             ground(950)]
     dino = [
         P("M300,560 Q180,520 60,470 Q170,560 320,620 Z"),                  # tail
-        # far leg
-        R(360, 650, 64, 140, rx=28, rot=25), P("M410,790 Q420,765 455,768 L520,775 Q530,800 505,800 Z"),
-        E(420, 580, 175, 125, rot=-12),                                     # body
-        E(440, 615, 105, 70, rot=-12, fill="none", sw=SWD),
-        # near leg (stepping forward)
-        E(470, 680, 70, 85, rot=-20),
-        R(470, 720, 58, 130, rx=26, rot=-18),
-        P("M490,870 Q495,840 530,842 L610,850 Q625,875 600,878 Z"), toes(585, 876, 18),
-        R(565, 560, 32, 80, rx=15, rot=-45),                                # arm
+        limb(390, 650, 330, 830, 52), E(318, 848, 52, 22),                 # far leg
+        E(430, 580, 175, 120, rot=-10),                                     # body
+        P("M410,600 Q500,590 520,660 Q525,720 480,730 Q420,720 405,670 Z"),  # thigh
+        limb(480, 705, 545, 840, 56),
+        P("M520,870 Q525,840 560,842 L640,850 Q655,875 630,878 Z"), toes(615, 876, 18),
+        limb(570, 590, 618, 640, 30),                                       # arm
         P("M545,500 Q600,460 640,450 L660,520 Q610,540 575,560 Z"),        # neck
-        # head: dome + face
         E(670, 470, 92, 74, rot=12),
         P("M600,440 Q610,330 700,330 Q780,340 765,450 Q690,420 600,440 Z"),  # dome
         C(605, 452, 12, sw=SWD - 2), C(615, 410, 12, sw=SWD - 2), C(640, 375, 12, sw=SWD - 2),
         E(740, 500, 46, 34, rot=10),
         eye(690, 470, 1.1), cheek(700, 510), Dot(775, 492, 5),
         smile(735, 525, 18, 10),
+        C(855, 400, 100),
+        P("M855,300 Q800,400 855,500 Q910,400 855,300 Z", sw=SWD),
+        Ln("M755,400 Q855,430 955,400", sw=SWD),
+        star(770, 300, 26, rot=15),
+        ferns(110, 880, 0.85),
     ]
-    ball = [C(855, 400, 100),
-            P("M855,300 Q800,400 855,500 Q910,400 855,300 Z", sw=SWD),
-            Ln("M755,400 Q855,430 955,400", sw=SWD),
-            star(770, 300, 26, rot=15)]
-    front = [Ln("M770,440 L740,445 M775,470 L745,485", sw=SWD - 2),
-             ferns(120, 880, 0.9), ferns(900, 880, 0.9),
-             flower(260, 990, 0.85, stem=0), flower(540, 1020, 0.8, stem=0), flower(800, 990, 0.85, stem=0),
-             grass(400, 1000), grass(680, 1000)]
-    return page(scene + dino + ball + front)
+    front = [ferns(905, 950, 0.8),
+             flower(260, 1050, 0.85, stem=0), flower(540, 1070, 0.8, stem=0), flower(800, 1050, 0.85, stem=0),
+             grass(400, 1060), grass(680, 1060)]
+    return page(scene + [stage(dino, 880, 1.06, 70, 500)] + front)
 
 
 def styracosaurus():
-    scene = [sun(860, 140, 58), cloud(150, 130, 0.8), volcano(840, 610, 0.65),
+    scene = [sun(860, 140, 58), cloud(190, 130, 0.7), volcano(150, 610, 0.65),
              ground(930)]
     spikes = []
     for a in (-160, -132, -106, -74, -48, -20):
@@ -392,7 +398,7 @@ def styracosaurus():
     ]
     front = [ferns(100, 930, 0.85), ferns(910, 930, 0.85),
              flower(250, 1030, 0.8, stem=0), flower(750, 1030, 0.8, stem=0), grass(500, 1060),
-             butterfly(820, 470, 0.85, rot=15)]
+             butterfly(850, 560, 0.85, rot=15)]
     return page(scene + dino + front)
 
 

@@ -135,16 +135,16 @@ def trex():
         # tiny arms: one waving
         arm("M150,20 Q195,30 210,5"), claws(208, 2, -20),
         arm("M175,-40 Q215,-70 228,-110"), claws(226, -112, -80),
-        head(175, -250, 1.55, mouth="open"),
+        head(175, -250, 1.42, mouth="open"),
     ]
     scene = [
-        volcano(180, 930, 1.1), sun(850, 140, 55), cloud(560, 110, 0.8),
-        palm(880, 935, 1.0, flip=True), fern(90, 935, 0.95),
+        sun(850, 140, 55), cloud(560, 110, 0.8), cloud(200, 150, 0.8),
+        fern(880, 935, 1.1, flip=True), fern(90, 935, 0.95),
         ground(930),
         pebble(260, 1010), pebble(640, 1040, 0.8), grass(470, 1030), grass(800, 1015),
     ]
-    roar = [Ln("M860,330 L905,305 M868,385 L918,385 M860,440 L905,465", sw=SW)]
-    return page(scene + roar + [G(dino, 480, 640, 1.05)])
+    roar = [Ln("M895,345 L940,320 M902,400 L952,400 M895,455 L940,480", sw=SW)]
+    return page(scene + roar + [G(dino, 420, 640, 1.05)])
 
 
 def velociraptor():
@@ -154,7 +154,8 @@ def velociraptor():
         # far leg pushing back
         tube("M40,110 L-40,230", 56), foot(-60, 250, 0.8),
         # tail feathers
-        P("M-360,0 Q-430,-30 -470,-10 Q-440,10 -470,30 Q-420,40 -380,60 Z", sw=SWD),
+        P("M-320,0 Q-420,-70 -480,-46 Q-445,-12 -490,12 Q-445,32 -478,66 Q-410,76 -320,44 Z", sw=SWD),
+        Ln("M-420,-34 L-370,0 M-440,12 L-370,16 M-420,52 L-370,32", sw=SWD - 3),
         body(nx=170, ny=-170, nw=62, tx=-380, ty=20, curl=-20),
         belly(80, 50, 70, 75),
         # feather marks
@@ -162,7 +163,8 @@ def velociraptor():
         # near leg forward
         E(-20, 70, 80, 95, rot=-20), tube("M10,130 L100,220", 64), foot(130, 245, 0.9),
         # feathered arm
-        P("M120,10 Q200,30 240,90 Q210,92 200,110 Q180,90 160,100 Q150,60 110,50 Z", sw=SWD),
+        P("M130,20 Q150,80 185,78 Q205,62 222,40 Q200,30 180,22 Z", sw=SWD),
+        arm("M140,15 Q190,30 222,15"), claws(220, 12, -20),
         head(200, -215, 1.25, snout=30, teeth=True, extra=[feathers_head]),
     ]
     scene = [
@@ -185,20 +187,21 @@ def spinosaurus():
         belly(),
         # sitting legs: big thigh, foot forward
         E(-40, 110, 120, 85), foot(80, 185, 1.15),
-        head(175, -255, 1.4, snout=70),
+        head(175, -255, 1.25, snout=55),
         arm("M150,30 Q200,40 230,10"), claws(228, 6, -20),
     ]
-    rod = [Ln("M840,610 L880,250", sw=SW), Ln("M880,250 Q905,500 900,760", sw=4)]
+    rod = [Ln("M720,640 L900,330", sw=SW), Ln("M900,330 Q925,560 900,820", sw=4)]
     fish = [G([E(0, 0, 50, 26), P("M45,0 L80,-22 L80,22 Z", sw=SWD), Dot(-28, -5, 5)],
-              900, 840, 1, flip=True),
-            bubble(860, 760, 12), bubble(940, 900, 14)]
+              900, 880, 1, flip=True),
+            bubble(840, 790, 12), bubble(930, 940, 14)]
     scene = [
         sun(170, 140, 55), cloud(560, 110, 0.8),
-        P("M40,1060 L40,760 Q300,740 600,750 Q720,755 760,800 Q790,900 790,1060 Z"),  # bank
-        waves(900, 790, 960, amp=12, n=2), waves(1010, 790, 960, amp=12, n=2),
-        palm(130, 765, 0.85), fern(320, 1000, 0.8), rock(560, 1020, 0.8), pebble(200, 1010),
+        Ln("M40,770 Q300,745 600,755 Q700,760 730,820 Q750,900 740,1060", sw=SW),  # riverbank
+        waves(760, 770, 960, amp=12, n=2), waves(930, 770, 960, amp=12, n=2), waves(1040, 770, 960, amp=12, n=2),
+        palm(120, 770, 0.8), fern(300, 1010, 0.8), rock(560, 1030, 0.8), pebble(170, 1020),
+        grass(420, 900), grass(620, 960), flower(220, 900, 0.7, stem=0),
     ]
-    return page(scene + rod + fish + [G(dino, 560, 610, 1.0)])
+    return page(scene + fish + [G(dino, 480, 615, 1.0)] + rod)
 
 
 def allosaurus():
@@ -270,7 +273,7 @@ def baryonyx():
     ]
     water = [
         P("M40,800 q55,-24 110,0 q55,24 110,0 q55,-24 110,0 q55,24 110,0 q55,-24 110,0 "
-          "q55,24 110,0 q55,-24 110,0 q55,24 110,0 L920,1080 L40,1080 Z"),
+          "q55,24 110,0 q55,-24 110,0 q55,24 110,0 L920,1040 Q920,1080 880,1080 L80,1080 Q40,1080 40,1040 Z"),
         waves(900, 100, 900, amp=14, n=5), waves(1000, 120, 880, amp=14, n=5),
     ]
     splash = [
@@ -279,7 +282,7 @@ def baryonyx():
         bubble(300, 650, 14), bubble(760, 620, 14), bubble(820, 700, 10), bubble(240, 730, 10),
     ]
     scene = [sun(830, 140, 55), cloud(220, 140, 0.9), cloud(520, 90, 0.55),
-             palm(880, 800, 0.75, flip=True), fern(110, 800, 0.8)]
+             rock(860, 805, 0.9), fern(110, 800, 0.8)]
     return page(scene + [G(dino, 470, 720, 1.0)] + water + splash)
 
 
@@ -339,10 +342,10 @@ def compsognathus():
     bug = [G([E(0, 0, 20, 42, rot=90), C(-48, 0, 17),
               E(-10, -32, 36, 17, rot=-20, sw=SWD), E(22, -32, 36, 17, rot=20, sw=SWD),
               Ln("M-58,-12 Q-68,-36 -78,-38 M-50,-14 Q-52,-40 -58,-46", sw=SWD - 3),
-              Dot(-52, -4, 4)], 830, 260, 1.4, rot=-10)]
-    trail = [Ln("M770,300 Q720,320 700,290 Q680,260 640,280", sw=SWD - 2)]
+              Dot(-52, -4, 4)], 860, 150, 1.4, rot=-10)]
+    trail = [Ln("M800,190 Q760,230 730,200 Q700,170 660,200", sw=SWD - 2)]
     scene = [
-        sun(160, 140, 55), cloud(500, 110, 0.8),
+        sun(160, 140, 55), cloud(470, 120, 0.7),
         ground(930),
         fern(890, 935, 1.2, flip=True), fern(110, 935, 1.1),
         mushroom(770, 935, 1.0),
@@ -363,7 +366,7 @@ def troodon():
         arm("M150,30 Q195,40 220,15"), claws(218, 12, -20),
         head(195, -330, 1.35, rot=-28, eyes="up", extra=[tuft]),
     ]
-    sky = [moon(830, 160, 70), star(170, 130, 34), star(380, 90, 26), star(620, 170, 30),
+    sky = [moon(150, 170, 70), star(830, 120, 34), star(380, 90, 26), star(620, 170, 30),
            star(250, 310, 22), star(760, 360, 24), star(910, 520, 20), star(110, 470, 22)]
     scene = [
         P("M40,950 Q300,870 520,890 Q760,910 960,955 L960,960 L40,960 Z"),
