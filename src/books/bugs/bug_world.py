@@ -157,13 +157,15 @@ def stick_insect():
         leaf(250, 660, 1.1, rot=-40), leaf(690, 520, 1.1, rot=20), leaf(880, 700, 1.0, rot=130),
         leaf(500, 760, 0.9, rot=-140), leaf(150, 940, 1.0, rot=-120),
         C(220, 870, 20, sw=SWD), C(250, 895, 18, sw=SWD),  # gumnuts
-        # stick insect lying along the branch (above it)
-        G([bug_legs(["M-180,-12 L-230,40", "M-120,-14 L-150,48", "M-30,-16 L-60,45",
-                     "M40,-16 L80,44", "M150,-14 L200,40", "M-70,-14 L-90,-70"], 12),
-           tube("M-260,-10 L180,-14", 30),
-           tube("M180,-14 L230,-16", 22),
-           antenna(268, -40, 330, -110, bend=-10), antenna(285, -30, 360, -70, bend=10),
-           C(262, -22, 46), bug_face(270, -26, 0.6)], 470, 690, 1.0, rot=-24),
+        # stick insect lying along the branch (above it) - the clear subject
+        G([bug_legs(["M-300,-16 L-350,-80 L-410,10", "M-160,-18 L-200,-90 L-250,20",
+                     "M-40,-18 L-70,-95 L-120,25", "M60,-18 L110,-95 L150,25",
+                     "M180,-18 L230,-90 L290,15", "M250,-20 L300,-80 L360,-10"], 10),
+           tube("M-440,-12 L310,-20", 38),
+           Ln("M-300,-14 L-300,-24 M-160,-14 L-160,-26 M-40,-16 L-40,-28 M80,-16 L80,-28 M200,-18 L200,-30",
+              sw=SWD - 3),
+           antenna(372, -88, 440, -190, bend=-14), antenna(410, -70, 520, -130, bend=14),
+           C(375, -30, 72), bug_face(386, -36, 0.95)], 440, 735, 1.0, rot=-24),
         leaf(780, 900, 1.0, rot=160), leaf(840, 860, 0.9, rot=120),
     ]
     return page(items)
@@ -220,14 +222,14 @@ def rhino_beetle():
 
 def tarantula():
     legs = []
-    for side in (-1, 1):
-        for i in range(4):
+    for i in (3, 2, 1, 0):                      # back legs first so front legs overlap them
+        for side in (-1, 1):
             if side == 1 and i == 0:
-                continue  # this one waves
-            legs.append(tube(f"M{side*90},{-225 + 45*i} Q{side*(240 + 15*i)},{-380 + 100*i} "
-                             f"{side*(290 + 15*i)},{-210 + 70*i}", 30))
-    wave = (tube("M60,-200 L190,-300 L250,-420", 28) +
-            Ln("M285,-440 Q303,-420 295,-395 M307,-460 Q330,-425 317,-388", sw=SWD - 2))
+                continue                        # this one waves
+            legs.append(tube(f"M{side*95},{-200 + 30*i} L{side*(175 + 72*i)},{-330 + 45*i} "
+                             f"L{side*(200 + 78*i)},0", 26))
+    wave = (tube("M95,-200 L215,-330 L260,-470", 26) +
+            Ln("M295,-490 Q313,-470 305,-445 M317,-510 Q340,-475 327,-438", sw=SWD - 2))
     spider = G(legs + [wave,
                        bumpy_circle(0, -255, 70, n=14, bump=0.1),
                        bumpy_circle(0, -140, 125, n=22, bump=0.09),

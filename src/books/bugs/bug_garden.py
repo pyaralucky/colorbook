@@ -54,7 +54,7 @@ def ant(x=0, y=0, s=1.0, flip=False, carry=False, eyes="open"):
     p.append(bug_face(96, -122, 0.8, eyes=eyes))
     if carry:
         p.append(crumb(80, -215, 0.95))
-        p.append(tube("M130,-100 Q175,-160 160,-225", 12))            # arm in front holding the crumb
+        p.append(tube("M150,-105 Q200,-165 168,-228", 12))            # arm in front holding the crumb
     return G(p, x, y, s, flip=flip)
 
 
@@ -194,13 +194,13 @@ def worm_soil():
 
 def ant_crumb():
     items = [cloud(180, 150, 0.9), sun(830, 150, 60)]
-    items.append(P("M640,760 L960,700 L960,1040 L760,1060 Z"))                                      # blanket
+    items.append(P("M720,770 L960,730 L960,1040 L820,1055 Z"))                                      # blanket
     for i in range(1, 3):
         t = i / 3
-        items.append(Ln(f"M{640 + 320*t:.0f},{760 - 60*t:.0f} L{760 + 200*t:.0f},{1060 - 20*t:.0f}", sw=SWD - 2))
-        items.append(Ln(f"M{640 + 120*t:.0f},{760 + 300*t:.0f} L960,{700 + 340*t:.0f}", sw=SWD - 2))
+        items.append(Ln(f"M{720 + 240*t:.0f},{770 - 40*t:.0f} L{820 + 140*t:.0f},{1055 - 15*t:.0f}", sw=SWD - 2))
+        items.append(Ln(f"M{720 + 100*t:.0f},{770 + 285*t:.0f} L960,{730 + 310*t:.0f}", sw=SWD - 2))
     items.append(ground(1040, 40, 960, 10))
-    items.append(ant(350, 1010, 1.8, carry=True))
+    items.append(ant(370, 1010, 1.75, carry=True))
     items.append(ant(110, 1030, 0.6, eyes="closed"))
     items.append(grass(600, 1040, 1.1) + flower(120, 560, 1.3, stem=0))
     return page(items)
@@ -213,7 +213,7 @@ def grasshopper_jump():
         x = 80 + 220 * t
         yy = 900 - 240 * math.sin(t * math.pi * 0.6)
         items.append(Ln(f"M{x:.0f},{yy:.0f} l20,-12", sw=SWD))
-    items.append(grasshopper(560, 760, 1.45, rot=-12))
+    items.append(grasshopper(560, 640, 1.35, rot=-12))
     for gx, h, lean in ((60, 340, 30), (120, 260, -20), (840, 300, -30), (900, 250, 25), (950, 200, -15),
                         (400, 190, 20), (470, 150, -18), (680, 170, 22)):
         items.append(tall_grass(gx, 1060, 1.0, h, lean))
@@ -300,7 +300,7 @@ def millipede_page():
     items.append(P("M600,1000 Q590,820 720,780 Q860,740 930,860 Q960,940 950,1000 Z"))        # big rock
     items.append(Ln("M680,840 Q730,810 790,815", sw=SWD - 3))
     items.append(Ln("M40,1000 L960,1000", sw=SW))
-    cx, cy = 360, 790
+    cx, cy = 360, 845
     segs = []
     for i in range(16):
         t = 0.6 + i * 0.36

@@ -286,14 +286,13 @@ def firefly_night():
 
 
 def hoverfly_daisy():
-    items = [cloud(200, 150, 1.0), cloud(800, 230, 0.7)]
-    items += [daisy(330, 1040, 1.7, stem=330, petals=12),
+    items = [cloud(200, 150, 1.0), cloud(850, 560, 0.7)]
+    items += [daisy(230, 1040, 1.25, stem=330, petals=12),
               daisy(820, 1040, 0.9, stem=280, petals=8),
               daisy(120, 1040, 0.7, stem=240, petals=7),
               ground(1040, 40, 960, 10), grass_tufts(1050, [480, 650, 940], 1.0)]
-    items.append(hoverfly(690, 470, 0.95, flip=True))
-    items += [Ln("M820,330 Q850,300 880,330", sw=SWD - 2), Ln("M840,370 Q880,330 920,370", sw=SWD - 2),
-              Ln("M520,380 L470,380 M520,420 L460,420", sw=SWD - 1)]
+    items.append(hoverfly(670, 640, 1.8, flip=True))
+    items += [Ln("M760,190 Q800,150 840,190", sw=SWD - 2), Ln("M790,230 Q840,180 890,230", sw=SWD - 2)]
     return page(items)
 
 
@@ -341,11 +340,11 @@ def cicada_tree():
               E(470, 900, 18, 30, fill="none", sw=SWD - 2)]
     for lx, ly, rt in ((800, 180, 40), (760, 240, 120), (700, 210, 10), (840, 250, 90)):
         items.append(big_leaf(lx, ly, 0.45, rot=rt))
-    items.append(cicada(420, 760, 0.8))
+    items.append(cicada(422, 880, 1.3))
     for k in range(3):
         rr = 60 + k * 40
-        items.append(Ln(f"M{620 + k*10},{560 - rr*0.6} Q{620 + rr*0.7},560 {620 + k*10},{560 + rr*0.6}", sw=SWD - 1))
-        items.append(Ln(f"M{220 - k*10},{560 - rr*0.6} Q{220 - rr*0.7},560 {220 - k*10},{560 + rr*0.6}", sw=SWD - 1))
+        items.append(Ln(f"M{660 + k*14},{620 - rr*0.6} Q{660 + rr*0.7},620 {660 + k*14},{620 + rr*0.6}", sw=SWD - 1))
+        items.append(Ln(f"M{185 - k*14},{620 - rr*0.6} Q{185 - rr*0.7},620 {185 - k*14},{620 + rr*0.6}", sw=SWD - 1))
     items += [ground(1060, 40, 960, 8), grass_tufts(1065, [150, 700, 880], 1.0), G(mushroom(0, 0, 1.0), 760, 1060)]
     return page(items)
 
