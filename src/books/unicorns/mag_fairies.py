@@ -6,6 +6,11 @@ from mag_common import *
 
 # ------------------------------------------------------------ local helpers
 
+def fairy(x, y, s=1.0, ws=0.9, **kw):
+    """Standing fairy: wings correctly placed at the shoulders, then girl()."""
+    return wings(x, y - 215 * s, s * ws) + girl(x, y, s, **kw)
+
+
 def heart_dots(pts, s=0.7):
     return "".join(heart(x, y, s) for x, y in pts)
 
@@ -154,7 +159,7 @@ def petal_fairy():
         tulip(150, 1110, 1.1), tulip(860, 1110, 1.0),
         ground(1110, 40, 960, 10),
         big_flower(500, 690, 1.25),
-        wings(500, 440, 0.95),
+        wings(500, 690 - 205*0.95, 0.9),
         sit_girl(500, 690, 0.95, hair="pigtails", arms="wave", extra_head=flower_crown(),
                  skirt_deco=heart_dots([(-60, -60), (60, -60), (0, -30)], 0.6)),
     ]
@@ -164,24 +169,21 @@ def petal_fairy():
 def tooth_fairy():
     items = [
         # window with moon
-        R(80, 110, 300, 330, rx=20), Ln("M230,110 L230,440 M80,275 L380,275", sw=SWD),
-        moon(170, 190, 45), star(310, 200, 24), star(150, 360, 18), star(310, 370, 22),
-        P("M60,100 Q130,170 70,460 L40,460 L40,100 Z", sw=SWD), P("M400,100 Q330,170 390,460 L420,460 L420,100 Z", sw=SWD),
+        R(60, 110, 250, 290, rx=20), Ln("M185,110 L185,400 M60,255 L310,255", sw=SWD),
+        moon(125, 180, 38), star(250, 185, 22), star(120, 330, 16), star(250, 335, 20),
         # bed
-        R(470, 690, 60, 330, rx=20), R(940, 830, 40, 190, rx=16),
-        P("M500,1000 L500,820 L960,820 L960,1000 Z"),
-        P("M520,820 Q520,760 600,760 L700,770 Q740,780 730,820 Z"),
-        P("M600,840 L965,840 L965,960 Q780,990 600,960 Z"),
-        Ln("M640,880 L930,880 M640,920 L930,920", sw=SWD - 3),
-        heart(800, 900, 0.8),
-        Ln("M40,1040 L960,1040", sw=SW),
-        # fairy flying with a tooth
-        wings(560, 420, 0.85),
-        girl(560, 620, 0.8, hair="bun", arms="up", extra_head=crown(0, -110, 0.8),
-             ).replace("", ""),
-        tooth(720, 330, 0.9),
-        sparkle(840, 230, 26), sparkle(650, 180, 20), sparkle(870, 470, 18),
-        wand(420, 380, 0.75, rot=-35),
+        R(300, 760, 56, 300, rx=20), R(930, 880, 40, 180, rx=16),
+        P("M320,1040 L320,880 L950,880 L950,1040 Z"),
+        P("M340,880 Q340,815 430,815 L560,825 Q600,835 590,880 Z"),
+        P("M470,900 L955,900 L955,1010 Q720,1040 470,1010 Z"),
+        Ln("M510,940 L920,940 M510,975 L920,975", sw=SWD - 3),
+        heart(740, 955, 0.8),
+        Ln("M40,1080 L960,1080", sw=SW),
+        # fairy flying with a tooth and a wand
+        fairy(600, 760, 1.05, hair="bun", arms="up", extra_head=crown(0, -110, 0.8)),
+        tooth(760, 300, 0.95),
+        wand(455, 410, 0.8, rot=-25),
+        sparkle(880, 190, 26), sparkle(900, 470, 20), sparkle(380, 560, 18), sparkle(110, 560, 22),
     ]
     return page(items)
 
@@ -191,7 +193,6 @@ def butterfly_fairy():
         cloud(170, 130, 0.8), cloud(820, 170, 0.7), sun(860, 380, 45),
         bfly_wings(500, 440, 1.2),
         girl(500, 700, 1.0, hair="long", arms="up", extra_head=Ln("M-30,-105 Q-50,-170 -80,-185 M30,-105 Q50,-170 80,-185", sw=SWD) + C(-82, -188, 14, sw=SWD - 2) + C(82, -188, 14, sw=SWD - 2)),
-        P("M-80,-60 L80,-60 L80,-20 L-80,-20 Z", sw=0)[:0],
         butterfly(150, 600, 0.9, rot=-20), butterfly(860, 640, 0.8, rot=20), butterfly(200, 300, 0.6, rot=10),
         ground(1040, 40, 960, 12),
         flower(150, 1040, 1.1), flower(860, 1040, 1.0), tulip(290, 1040, 0.9), tulip(720, 1040, 0.9),
@@ -219,8 +220,7 @@ def mushroom_fairy():
         P("M370,960 Q330,1040 300,1110 L480,1110 Q460,1040 470,960 Z", sw=SWD),
         ground(960, 30, 970, 8),
         flower(110, 960, 1.0), mushroom(860, 960, 1.0),
-        wings(790, 630, 0.75),
-        girl(790, 960, 0.85, hair="curly", arms="wave", extra_head=flower_crown()),
+        fairy(790, 960, 0.9, hair="curly", arms="wave", extra_head=flower_crown()),
         grass_row(1080, [120, 620, 880]),
     ]
     return page(items)
@@ -257,10 +257,8 @@ def magic_wand_fairy():
         moon(140, 140, 55), star(330, 120, 26), star(880, 180, 30), star(700, 90, 20),
         tree(110, 1050, 1.3), tree(890, 1050, 1.3),
         ground(1050, 30, 970, 12),
-        wings(500, 420, 1.1),
-        girl(500, 720, 1.1, hair="long", arms="wave", extra_head=crown(0, -110, 0.8),
-             ).replace("", ""),
-        wand(650, 400, 1.1, rot=20),
+        fairy(500, 760, 1.15, hair="long", arms="wave", extra_head=crown(0, -110, 0.8)),
+        wand(655, 430, 1.1, rot=20),
         Ln("M760,230 Q850,300 800,380 Q760,440 830,500", sw=SWD),
         sparkle(830, 300, 28), sparkle(760, 470, 22), sparkle(870, 560, 18), sparkle(220, 420, 24), sparkle(280, 600, 18),
         heart(160, 600, 0.8), heart(830, 680, 0.7),
@@ -293,29 +291,31 @@ def fairy_friends():
 
 
 def moon_fairy():
+    moon_boat = G([P("M-330,-90 Q-330,330 0,330 Q330,330 330,-90 Q240,150 0,150 Q-240,150 -330,-90 Z"),
+                   sleepy_eye(-120, 245, 1.0), sleepy_eye(120, 245, 1.0), smile(0, 280, 24),
+                   cheek(-185, 270, 0.8), cheek(185, 270, 0.8)], 500, 700, 1.25)
     items = [
-        star(140, 150, 30), star(860, 160, 34), star(800, 420, 24), star(170, 470, 22), star(560, 110, 20),
-        sparkle(880, 700, 24), sparkle(110, 760, 22),
-        crescent(460, 640, 1.45),
-        cloud(250, 1080, 1.2), cloud(700, 1090, 1.1),
-        wings(560, 520, 0.8),
-        sit_girl(560, 780, 0.85, hair="long", eyes="closed", arms="up", extra_head=star(0, -118, 34, sw=SWD),
+        star(140, 150, 30), star(860, 160, 34), star(840, 470, 24), star(150, 470, 22), star(560, 100, 20),
+        sparkle(880, 700, 24), sparkle(110, 720, 22), sparkle(330, 230, 18),
+        cloud(130, 1090, 0.9), cloud(870, 1090, 0.9),
+        wings(500, 700 + 150*1.25 - 215*0.9, 0.85),
+        sit_girl(500, 700 + 150*1.25, 0.9, hair="long", eyes="closed", arms="up", extra_head=star(0, -118, 34, sw=SWD),
                  skirt_deco="".join(star(px, py, 15, sw=SWD - 2) for px, py in [(-70, -60), (70, -60), (0, -35)])),
     ]
-    return page(items)
+    # moon drawn first so the fairy sits in it
+    return page([moon_boat] + items)
 
 
 def sunshine_fairy():
     items = [
-        smiley_sun(830, 170, 85),
-        rainbow(430, 640, 360, bands=4, band=46),
-        cloud(150, 150, 0.7),
-        ground(1060, 30, 970, 10),
-        wings(700, 690, 0.8),
-        girl(700, 1060, 0.9, hair="bob", arms="up", extra_head=flower_crown()),
-        paintbrush(590, 720, 0.85, rot=-40),
-        sparkle(560, 560, 22), sparkle(210, 780, 20),
-        flower(150, 1060, 1.0), tulip(330, 1060, 0.9), grass(450, 1060), grass(900, 1060),
+        smiley_sun(840, 160, 80),
+        rainbow(360, 640, 320, bands=4, band=46),
+        cloud(150, 140, 0.7),
+        ground(1070, 30, 970, 10),
+        fairy(760, 1070, 1.05, hair="bob", arms="wave", flip=True, extra_head=flower_crown()),
+        paintbrush(525, 632, 0.85, rot=-35),
+        sparkle(560, 400, 22), sparkle(130, 780, 20), sparkle(480, 830, 18),
+        flower(130, 1070, 1.0), tulip(300, 1070, 0.9), grass(450, 1070), grass(950, 1070),
     ]
     return page(items)
 

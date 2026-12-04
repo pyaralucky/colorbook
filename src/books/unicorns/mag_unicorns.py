@@ -17,15 +17,15 @@ def _swap_leg(svg, new_leg):
     return svg.replace(old, new_leg)
 
 
-def raised_hoof_leg(tip=(235, -250)):
+def raised_hoof_leg(tip=(270, -175)):
     """Near front leg lifted forward/up, ending in a hoof at `tip`."""
     tx, ty = tip
     ang = math.degrees(math.atan2(ty - (-130), tx - 110))
-    return (tube(f"M108,-130 Q{(108 + tx) / 2 + 10},{-130 + 10} {tx},{ty}", 58) +
+    return (tube(f"M108,-125 Q{(108 + tx) / 2},{-125 + 25} {tx},{ty}", 58) +
             G(R(-26, -34, 52, 68, rx=15), tx, ty, 1, rot=ang + 90))
 
 
-def unicorn_wave(tip=(235, -250), **kw):
+def unicorn_wave(tip=(270, -175), **kw):
     """Standing unicorn with the near front hoof raised (waving / holding)."""
     kw.setdefault("pose", "stand")
     return _swap_leg(unicorn(**kw), raised_hoof_leg(tip))
@@ -98,15 +98,15 @@ def balloon(x, y, r=60, string_to=None, heart_shape=False):
 
 
 def hills(y, x0=40, x1=960):
-    return P(f"M{x0},{y} Q{x0 + 160},{y - 120} {x0 + 330},{y - 40} Q{x0 + 480},{y - 140} "
-             f"{x0 + 650},{y - 50} Q{x1 - 120},{y - 120} {x1},{y - 30} L{x1},{y + 60} L{x0},{y + 60} Z")
+    return Ln(f"M{x0},{y} Q{x0 + 160},{y - 120} {x0 + 330},{y - 40} Q{x0 + 480},{y - 140} "
+             f"{x0 + 650},{y - 50} Q{x1 - 120},{y - 120} {x1},{y - 30}", sw=SW)
 
 
 def scarf():
     """Scarf round a standing unicorn's neck (unicorn coordinates, by = -190)."""
     return (P("M48,-350 Q130,-300 222,-352 L214,-300 Q130,-252 58,-300 Z") +
-            P("M92,-298 L66,-178 Q86,-172 104,-176 L126,-290 Z") +
-            Ln("M72,-178 L70,-158 M86,-176 L86,-156 M100,-176 L102,-156", sw=SWD - 2) +
+            P("M80,-316 Q20,-300 -30,-250 L-12,-226 Q40,-268 96,-292 Z") +
+            Ln("M-30,-250 L-46,-262 M-21,-238 L-38,-246 M-12,-226 L-26,-230", sw=SWD - 2) +
             Ln("M100,-336 L96,-288 M150,-326 L148,-276", sw=SWD - 3))
 
 
@@ -127,11 +127,11 @@ def unicorn_hello():
     """Unicorn waving a hoof hello, a tree, hearts and a butterfly."""
     return page([
         hills(1000, 20, 980),
-        tree(830, 960, 1.3),
+        tree(900, 980, 1.0),
         bush(130, 1000, 1.1),
-        cloud(200, 180, 0.9), sun(820, 170, 55),
-        G(unicorn_wave(tip=(250, -290), mouth="open"), 420, 1000, 1.0),
-        heart(730, 400, 1.6), heart(800, 300, 1.0),
+        cloud(200, 180, 0.9), sun(800, 150, 55),
+        G(unicorn_wave(tip=(270, -175), mouth="open"), 420, 1000, 1.0),
+        heart(760, 420, 1.5), heart(850, 330, 1.0),
         butterfly(150, 420, 1.1, rot=-10),
         flower(170, 1090, 0.9), flower(610, 1090, 0.9), tulip(900, 1085, 0.9),
     ])
@@ -141,7 +141,7 @@ def rainbow_jump():
     """Unicorn leaping high in front of a big rainbow."""
     return page([
         rainbow(500, 760, r=440, bands=4, band=52),
-        P("M40,1080 Q250,960 480,1040 Q720,1110 960,1000 L960,1110 L40,1110 Z"),
+        Ln("M40,1080 Q250,960 480,1040 Q720,1110 960,1000", sw=SW),
         G(unicorn(mouth="open"), 470, 880, 0.95, rot=-14),
         Ln("M120,900 L40,900 M140,960 L60,960 M120,1020 L60,1020", sw=SWD),
         sparkle(150, 220, 34), sparkle(860, 230, 28), sparkle(880, 600, 22), sparkle(110, 600, 24),
@@ -150,14 +150,14 @@ def rainbow_jump():
 
 
 def sleepy_cloud():
-    """Unicorn asleep in a nightcap on a big fluffy cloud, with zzz shapes and a moon."""
+    """Unicorn asleep, sinking into a big fluffy cloud, with zzz shapes, moon and stars."""
     return page([
-        moon(820, 190, 85),
-        star(170, 160, 30), star(300, 300, 20), star(640, 120, 22),
-        cloud(500, 900, 3.6),
-        G(unicorn(pose="lie", eyes="sleepy", mouth="none", extra_head=nightcap()), 440, 720, 0.9),
-        cloud(250, 925, 1.3), cloud(760, 935, 1.2),
-        zee(720, 330, 1.2), zee(800, 250, 0.9), zee(860, 330, 0.7),
+        moon(190, 200, 85),
+        star(420, 140, 26), star(860, 170, 30), star(640, 260, 20), star(120, 430, 20),
+        cloud(200, 820, 1.5), cloud(780, 810, 1.5),
+        G(unicorn(pose="lie", eyes="sleepy", mouth="none", extra_head=bow()), 440, 800, 0.95),
+        cloud(270, 880, 2.0), cloud(560, 900, 2.0), cloud(830, 870, 1.6),
+        zee(790, 330, 1.2), zee(870, 250, 0.9), zee(780, 200, 0.7),
     ])
 
 
@@ -176,11 +176,11 @@ def flower_crown_unicorn():
 def royal_castle():
     """Unicorn wearing a crown in front of a fairy-tale castle."""
     return page([
-        castle(690, 900, 0.95),
+        castle(740, 900, 0.9),
         cloud(190, 160, 0.9),
-        P("M20,900 Q300,850 560,900 Q800,940 980,890 L980,1110 L20,1110 Z"),
-        P("M560,1110 Q620,980 690,900 Q700,1000 820,1110 Z"),            # path to the door
-        G(unicorn(extra_head=crown(x=-40, y=-105, s=0.85)), 300, 1030, 0.95),
+        Ln("M20,900 Q300,850 560,900 Q800,940 980,890", sw=SW),
+        Ln("M20,1040 Q300,1005 560,1040 Q800,1070 980,1025", sw=SW),
+        G(unicorn(extra_head=crown(x=-40, y=-105, s=0.85)), 270, 1030, 0.92),
         sparkle(120, 400, 26), sparkle(470, 160, 22),
     ])
 
@@ -188,7 +188,7 @@ def royal_castle():
 def star_wish():
     """Unicorn sitting with eyes closed, wishing on a big shooting star."""
     return page([
-        P("M20,1000 Q250,900 520,980 Q760,1050 980,960 L980,1110 L20,1110 Z"),
+        Ln("M20,1000 Q250,900 520,980 Q760,1050 980,960", sw=SW),
         Ln("M300,330 Q500,250 640,200", sw=SWD), Ln("M330,380 Q520,300 650,250", sw=SWD - 2),
         star(760, 200, 115, sw=SW, rot=10),
         sparkle(340, 340, 26), sparkle(420, 270, 18), sparkle(900, 420, 24), sparkle(140, 220, 28),
@@ -205,7 +205,7 @@ def mommy_baby():
         cloud(160, 170, 0.8), sun(850, 160, 50),
         tree(880, 820, 1.0),
         G(unicorn(), 280, 1000, 0.9),
-        G(unicorn(mouth="smile"), 820, 1000, 0.55, flip=True),
+        G(unicorn(mouth="smile"), 810, 1000, 0.62, flip=True),
         heart(612, 520, 2.0),
         flower(120, 1090, 0.8), flower(560, 1095, 0.8), tulip(950, 1090, 0.8),
     ])
@@ -215,7 +215,7 @@ def winter_snow():
     """Unicorn in a cosy scarf beside a snowman, with snowflakes."""
     flakes = [(130, 160), (330, 110), (560, 170), (800, 120), (170, 450), (900, 420), (520, 330), (720, 300)]
     return page([
-        P("M20,960 Q260,880 520,950 Q760,1010 980,930 L980,1110 L20,1110 Z"),
+        Ln("M20,960 Q260,880 520,950 Q760,1010 980,930", sw=SW),
         P("M40,960 L110,820 L180,960 Z"), P("M60,880 L110,760 L160,880 Z"),       # snowy pine
         snowman(820, 1000, 0.95),
         G([unicorn(), scarf()], 360, 1030, 0.92),
@@ -230,7 +230,7 @@ def goodnight_stars():
         star(160, 140, 34), star(830, 150, 36), star(280, 330, 22), star(720, 340, 24),
         star(120, 480, 20), star(900, 470, 22),
         sparkle(380, 120, 22), sparkle(640, 110, 20),
-        P("M20,960 Q280,860 540,930 Q780,990 980,900 L980,1110 L20,1110 Z"),
+        Ln("M20,960 Q280,860 540,930 Q780,990 980,900", sw=SW),
         G(unicorn(pose="lie", eyes="sleepy"), 470, 980, 1.0),
         flower(120, 1080, 0.8), tulip(880, 1080, 0.8),
     ])
@@ -238,15 +238,15 @@ def goodnight_stars():
 
 def balloon_float():
     """Unicorn holding a bunch of heart and round balloons."""
-    hx, hy = 470 + 250 * 0.92, 1010 - 280 * 0.92          # raised hoof position on the page
+    hx, hy = 470 + 270 * 0.92, 1010 - 175 * 0.92          # raised hoof position on the page
     return page([
-        P("M20,1000 Q280,930 520,990 Q760,1050 980,970 L980,1110 L20,1110 Z"),
+        Ln("M20,1000 Q280,930 520,990 Q760,1050 980,970", sw=SW),
         cloud(150, 400, 0.8), cloud(880, 560, 0.7),
         balloon(560, 220, 70, (hx, hy - 10)),
         balloon(720, 160, 75, (hx, hy - 10), heart_shape=True),
         balloon(860, 300, 65, (hx, hy - 10)),
         balloon(690, 380, 60, (hx, hy - 10), heart_shape=True),
-        G(unicorn_wave(tip=(250, -280), mouth="open"), 470, 1010, 0.92),
+        G(unicorn_wave(tip=(270, -175), mouth="open"), 470, 1010, 0.92),
         sparkle(150, 200, 26), sparkle(330, 120, 20),
         flower(140, 1085, 0.8), tulip(860, 1080, 0.8),
     ])
