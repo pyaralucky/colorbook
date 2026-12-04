@@ -46,6 +46,81 @@ def hand(x, y, r=17):
     return C(x, y, r, sw=SWD)
 
 
+def lighthouse(x, y, s=1.0):
+    """Striped lighthouse on a rock; (x, y) = base of the rock."""
+    return G([
+        Ln("M-34,-395 L-90,-430 M34,-395 L90,-430 M-38,-365 L-100,-365 M38,-365 L100,-365", sw=SWD),
+        P("M-50,-40 L-34,-300 L34,-300 L50,-40 Z"),
+        Ln("M-45,-120 L45,-120 M-41,-185 L41,-185 M-38,-240 L38,-240", sw=SWD),
+        R(-30, -380, 60, 70, rx=8, sw=SWD), R(-14, -366, 28, 40, rx=6, sw=SWD - 3),
+        R(-58, -318, 116, 24, rx=8, sw=SWD),
+        P("M-44,-378 L0,-430 L44,-378 Z", sw=SWD),
+        P("M-130,10 Q-125,-45 -60,-45 Q-10,-80 50,-50 Q120,-55 130,10 Z"),
+        R(-14, -96, 28, 56, rx=12, sw=SWD - 2),
+    ], x, y, s)
+
+
+def buoy(x, y, s=1.0):
+    """Floating marker buoy with a light cage; (x, y) = water line."""
+    return G([
+        Ln("M-26,-110 L-12,-168 M26,-110 L12,-168 M-16,-168 L16,-168", sw=SWD),
+        C(0, -182, 15, sw=SWD),
+        Ln("M-30,-196 L-48,-212 M30,-196 L48,-212 M0,-204 L0,-226", sw=SWD - 2),
+        P("M-58,0 L-36,-112 L36,-112 L58,0 Z"),
+        Ln("M-47,-56 L47,-56", sw=SWD),
+        E(0, 0, 72, 20),
+        Ln("M-120,16 q14,-14 28,0 q14,14 28,0 M92,16 q14,-14 28,0 q14,14 28,0", sw=SWD),
+    ], x, y, s)
+
+
+def palm_island(x, y, s=1.0):
+    """Small sandy island with one palm tree; (x, y) = water line, centre."""
+    fronds = []
+    for rot in (-150, -110, -60, -20, 15):
+        fronds.append(G(P("M0,0 Q50,-42 120,-12 Q96,-6 84,8 Q60,-6 46,10 Q24,-4 0,0 Z", sw=SWD),
+                        28, -232, 1, rot=rot + 90 - 90))
+    return G([
+        P("M-14,-40 Q-10,-140 18,-230 L40,-226 Q16,-140 16,-40 Z", sw=SWD),
+        Ln("M-8,-90 L14,-86 M-2,-140 L22,-136 M8,-185 L30,-182", sw=SWD - 3),
+    ] + fronds + [
+        C(20, -222, 13, sw=SWD - 2), C(42, -216, 13, sw=SWD - 2),
+        P("M-150,0 Q-90,-62 0,-58 Q90,-62 150,0 Z"),
+        Ln("M-90,-18 q8,-8 16,0 M40,-26 q8,-8 16,0", sw=SWD - 3),
+    ], x, y, s)
+
+
+def pier(x, y, w=340):
+    """Wooden harbour pier from the left: plank deck on posts; (x, y) = deck top-left."""
+    out = []
+    for px in range(int(x + 30), int(x + w - 20), 105):
+        out.append(R(px, y + 30, 30, 150, rx=6))
+        out.append(Ln(f"M{px - 26},{y + 150} q10,-10 20,0 M{px + 36},{y + 150} q10,-10 20,0", sw=SWD - 2))
+    out.append(R(x, y, w, 36, rx=8))
+    for pxl in range(int(x + 60), int(x + w), 60):
+        out.append(Ln(f"M{pxl},{y + 6} L{pxl},{y + 30}", sw=SWD - 3))
+    bx = x + w - 60
+    out += [R(bx, y - 44, 34, 46, rx=8, sw=SWD), E(bx + 17, y - 46, 26, 10, sw=SWD),
+            Ln(f"M{bx + 34},{y - 28} Q{bx + 120},{y - 10} {bx + 170},{y - 100}", sw=SWD)]
+    return "".join(out)
+
+
+def jumping_fish(x, y, s=1.0):
+    """Fish leaping out of the water in an arc with a splash; (x, y) = splash point."""
+    return G([
+        Ln("M-140,0 Q-120,-150 -40,-190", sw=SWD - 3),
+        Ln("M-150,-30 Q-140,-120 -90,-170", sw=0.1),
+        G(fish(0, 0, 0.95), -20, -190, 1, rot=-30),
+        drop(-150, -20, 0.7, -40), drop(-110, -50, 0.55, -10), drop(-185, -40, 0.5, -60),
+        E(-150, 6, 70, 16, sw=SWD),
+    ], x, y, s)
+
+
+def drop(x, y, s=1.0, rot=0):
+    """Round water droplet with its tip at the top (rotate to aim it)."""
+    return G(P("M0,-46 C14,-22 26,-6 26,10 A26,26 0 0,1 -26,10 C-26,-6 -14,-22 0,-46 Z", sw=SWD),
+             x, y, s, rot)
+
+
 def small_car(x, y, s=1.0, flip=False):
     """Tiny car for the ferry deck; (x, y) = road level, centre."""
     return G([P("M-80,-22 Q-82,-50 -50,-52 L-30,-52 Q-15,-82 15,-82 Q40,-82 52,-52 Q80,-50 82,-22 Z", sw=SWD),
@@ -59,7 +134,9 @@ def small_car(x, y, s=1.0, flip=False):
 def sailboat():
     """Sailboat with two big triangle sails; bunny sailor on deck."""
     return page([
-        sun(830, 210, 55), cloud(220, 230, 0.85), gull(650, 190, 0.9), gull(730, 260, 0.7),
+        sun(140, 200, 55), cloud(760, 210, 0.85),
+        lighthouse(890, 800, 0.62),
+        G([
         # sails and mast
         P("M520,170 Q640,380 820,650 L520,650 Z"),
         Ln("M520,400 Q600,470 650,520", sw=0.1),
@@ -70,14 +147,14 @@ def sailboat():
         P("M500,105 L590,128 L500,152 Z", sw=SWD),
         Ln("M500,100 L500,152", sw=SWD),
         # sailor
-        driver("bunny", 330, 655, 0.72, hat="cap"),
+        driver("bunny", 320, 630, 1.05, hat="cap"),
         # hull
         P("M110,672 L890,672 Q860,770 770,830 L240,830 Q150,770 110,672 Z"),
         Ln("M128,715 L872,715", sw=SWD),
         C(320, 770, 22, sw=SWD), C(500, 770, 22, sw=SWD), C(680, 770, 22, sw=SWD),
+        ], -70, 0),
         water(800, depth=240),
         ripple(200, 900), ripple(520, 960, 1.2), ripple(820, 900),
-        fish(780, 990, 0.7, flip=True),
     ])
 
 
@@ -106,9 +183,12 @@ def tugboat():
         C(790, 716, 26, sw=SWD), C(790, 716, 11, sw=SWD - 3),
         C(880, 712, 26, sw=SWD), C(880, 712, 11, sw=SWD - 3),
     ]
-    rope = [Ln("M548,585 Q585,640 612,640", sw=SW), C(612, 640, 10, sw=SWD)]
-    return page([cloud(820, 230, 0.8), gull(450, 220, 0.8)] + ship + rope + tug +
-                [water(745, depth=220), ripple(250, 860), ripple(620, 900, 1.2), ripple(870, 850)])
+    rope = [tube("M552,590 Q650,690 742,652", 14),
+            Ln("M590,622 l10,10 M625,648 l10,10 M662,662 l10,10 M700,664 l10,10", sw=4),
+            C(552, 590, 14, sw=SWD), C(742, 652, 14, sw=SWD)]
+    return page([G([cloud(830, 230, 0.8), sun(470, 210, 45)] + ship + rope + [G(tug, 130, 0)] +
+                   [water(745, x1=1100, depth=260), buoy(330, 900, 0.85),
+                    ripple(640, 870), ripple(880, 930, 1.2), ripple(120, 960)], 14, 60, 0.88)])
 
 
 def submarine():
@@ -144,7 +224,8 @@ def submarine():
 
 def cargo_ship():
     """Cargo ship carrying stacks of containers; panda captain on the bridge."""
-    items = [sun(870, 170, 50), gull(470, 180, 0.9), gull(560, 230, 0.7)]
+    items = [sun(870, 170, 50), gull(430, 170, 1.4), gull(560, 230, 1.1), gull(680, 150, 1.25),
+             gull(330, 260, 0.9), gull(760, 900, 1.2), gull(420, 960, 1.0)]
     # funnel and bridge
     items += [R(125, 290, 64, 90, rx=10), Ln("M125,320 L189,320", sw=SWD), puff(150, 250, 0.7)]
     items += [R(80, 370, 170, 240, rx=16), window(100, 395, 130, 95, rx=18),
@@ -192,41 +273,44 @@ def canoe():
         Ln("M90,1000 L90,850 M120,1000 L130,870 M60,1000 L50,880", sw=SWD),
         E(90, 840, 12, 34, sw=SWD), E(130, 862, 11, 30, sw=SWD, rot=10),
         G([P("M-50,0 Q-50,-40 0,-36 Q10,-80 40,-70 Q60,-64 58,-46 L80,-40 L56,-32 Q50,-10 50,0 Q0,22 -50,0 Z", sw=SWD),
-           eye(35, -56, 0.5), Ln("M-20,-14 Q0,-2 20,-14", sw=SWD - 3)], 820, 930, 1.0),
-        ripple(300, 920), ripple(520, 980),
+           eye(35, -56, 0.5), Ln("M-20,-14 Q0,-2 20,-14", sw=SWD - 3)], 850, 960, 1.0),
+        jumping_fish(610, 1010, 1.2)
     ])
-
-
-def drop(x, y, s=1.0, rot=0):
-    return G(P("M0,-40 Q28,0 0,16 Q-28,0 0,-40 Z", sw=SWD), x, y, s, rot)
 
 
 def speedboat():
-    """Speedboat zooming with a big wake and splashes; fox driver."""
-    return page([
-        cloud(720, 250, 0.8), sun(230, 230, 50),
-        driver("fox", 440, 490, 0.95, hat="helmet"),
+    """Speedboat zooming past a palm island, with spray and a curling wake; fox driver."""
+    return page([G([
+        cloud(250, 250, 0.8), sun(470, 220, 45),
+        Ln("M30,420 L980,420", sw=SWD),
+        palm_island(720, 420, 0.95),
+        driver("fox", 430, 548, 0.92, hat="helmet"),
         # outboard motor
-        R(115, 490, 75, 220, rx=18), Ln("M115,540 L190,540", sw=SWD),
+        R(115, 500, 75, 220, rx=18), Ln("M115,550 L190,550", sw=SWD),
         # hull
-        P("M170,560 L700,560 Q840,558 920,480 Q910,670 820,760 L230,760 Q170,730 170,560 Z"),
-        Ln("M190,630 L900,600", sw=SWD),
-        star(340, 695, 28), star(600, 695, 28),
+        P("M170,570 L700,570 Q840,568 920,490 Q910,680 820,765 L230,765 Q170,735 170,570 Z"),
+        Ln("M190,640 L900,610", sw=SWD),
+        star(340, 705, 28), star(600, 705, 28),
         # windscreen
-        P("M560,560 L640,440 L685,440 L625,560 Z", sw=SWD),
-        water(745, depth=260, amp=14),
-        # splashes
-        P("M800,755 Q915,735 955,640 Q985,745 905,790 Z", sw=SWD),
-        drop(85, 650, 1.6, -35), drop(50, 540, 1.2, -50), drop(60, 430, 1.0, -20),
-        drop(975, 560, 1.2, 30), drop(950, 470, 0.9, 20),
-        ripple(150, 840), ripple(400, 860, 0.9), ripple(780, 870), ripple(580, 950, 1.2), ripple(240, 950),
-    ])
+        P("M555,570 L630,455 L675,455 L620,570 Z", sw=SWD),
+        water(750, x0=-60, x1=1040, depth=260, amp=14),
+        # curling wake wave behind the boat
+        P("M180,760 L-50,760 Q-62,712 -20,700 Q-18,652 30,650 Q50,610 95,625 "
+          "Q140,618 150,665 Q185,680 180,760 Z"),
+        Ln("M20,700 Q10,670 40,666 Q62,666 58,686", sw=SWD - 2),
+        Ln("M90,690 Q84,660 110,658 Q128,660 124,676", sw=SWD - 2),
+        # spray droplets flying up and away
+        drop(-10, 560, 1.15, -40), drop(55, 520, 0.95, -20), drop(-60, 620, 0.85, -60),
+        P("M800,760 Q915,740 955,650 Q985,750 905,795 Z", sw=SWD),
+        drop(985, 600, 1.1, 40), drop(950, 520, 0.9, 20), drop(1030, 660, 0.8, 60),
+        ripple(250, 850), ripple(460, 870, 0.9), ripple(780, 880), ripple(600, 960, 1.2), ripple(300, 960),
+    ], 70, 40, 0.85)])
 
 
 def ferry():
     """Ferry with cars on its open deck; mouse captain on the bridge."""
     return page([
-        gull(150, 200, 0.9), gull(250, 160, 0.7), cloud(820, 190, 0.7),
+        cloud(170, 220, 0.8), cloud(850, 200, 0.7),
         # funnel and bridge
         R(300, 290, 76, 110, rx=12), Ln("M300,325 L376,325", sw=SWD), puff(325, 250, 0.7),
         R(560, 300, 210, 120, rx=18), window(580, 318, 170, 84, rx=16),
@@ -240,7 +324,7 @@ def ferry():
         R(120, 595, 690, 130, rx=20),
         small_car(250, 718, 1.0), small_car(450, 718, 1.0, flip=True), small_car(650, 718, 1.0),
         Ln("M100,760 L900,760", sw=SWD),
-        water(780, depth=220), ripple(220, 900), ripple(520, 950, 1.2), ripple(820, 900),
+        water(780, depth=260), pier(20, 870, 380), ripple(560, 920), ripple(820, 980, 1.2), ripple(880, 880)
     ])
 
 
@@ -253,9 +337,13 @@ def steam_train():
         # smoke
         puff(625, 345, 0.9), puff(500, 280, 1.15), puff(340, 225, 1.3), cloud(160, 300, 0.6),
         # tender
-        P("M45,560 Q60,520 95,535 Q120,500 150,530 Q180,505 205,545 L205,560 Z", sw=SWD),
-        R(30, 555, 190, 165, rx=14), Ln("M30,600 L220,600", sw=SWD),
-        wheel(80, rl - 42, 42), wheel(175, rl - 42, 42),
+        P("M30,440 Q45,395 85,410 Q110,370 145,400 Q175,375 200,412 Q215,420 215,440 Z", sw=SWD),
+        C(80, 420, 9, sw=SWD - 3), C(140, 410, 9, sw=SWD - 3), C(175, 424, 8, sw=SWD - 3),
+        R(15, 430, 210, 262, rx=16),
+        R(40, 470, 160, 180, rx=14, sw=SWD),
+        R(5, 690, 230, 44, rx=12),
+        R(222, 700, 30, 20, rx=6, sw=SWD),
+        wheel(70, rl - 52, 52, 6), wheel(175, rl - 52, 52, 6),
         # cab
         R(235, 400, 190, 320, rx=16),
         window(258, 430, 140, 110, rx=18),
