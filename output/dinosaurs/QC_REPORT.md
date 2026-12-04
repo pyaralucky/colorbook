@@ -17,9 +17,9 @@ Interior: 108 pages - Cover: 17.4932 x 11.2500 in (spine 0.2432 in)
 | No grey shading areas on colouring pages | PASS | [] |
 | All 50 illustrations are visually distinct (perceptual hash) | PASS | closest pair pages (7, 9): distance 50/256 |
 | All 50 titles unique | PASS |  |
-| No repeated animal species | PASS | [] |
+| No repeated dinosaurs | PASS | [] |
 | No text, signatures or watermarks inside illustrations | PASS | [] |
-| Illustration SVGs only use #000 / #fff / none | PASS | {'#000', 'none', '#fff'} |
+| Illustration SVGs only use #000 / #fff / none | PASS | {'none', '#000', '#fff'} |
 | 50 PNG exports at 300 dpi of printed size | PASS | 50 files {(2190, 2518)} |
 | Interior fonts all embedded | PASS | 115 fonts |
 | Cover fonts all embedded | PASS | 2 fonts |

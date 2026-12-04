@@ -15,11 +15,11 @@ Interior: 108 pages - Cover: 17.4932 x 11.2500 in (spine 0.2432 in)
 | Reverse-side pages are completely blank | PASS | [] |
 | Ink stays inside safe margins (>= 0.375 in gutter / 0.25 in outside) | PASS | closest ink to any edge: 0.55 in |
 | No grey shading areas on colouring pages | PASS | [] |
-| All 50 illustrations are visually distinct (perceptual hash) | PASS | closest pair pages (83, 91): distance 51/256 |
+| All 50 illustrations are visually distinct (perceptual hash) | PASS | closest pair pages (83, 91): distance 50/256 |
 | All 50 titles unique | PASS |  |
-| No repeated animal species | PASS | [] |
+| No repeated animals | PASS | [] |
 | No text, signatures or watermarks inside illustrations | PASS | [] |
-| Illustration SVGs only use #000 / #fff / none | PASS | {'#fff', 'none', '#000'} |
+| Illustration SVGs only use #000 / #fff / none | PASS | {'none', '#fff', '#000'} |
 | 50 PNG exports at 300 dpi of printed size | PASS | 50 files {(2190, 2518)} |
 | Interior fonts all embedded | PASS | 65 fonts |
 | Cover fonts all embedded | PASS | 2 fonts |

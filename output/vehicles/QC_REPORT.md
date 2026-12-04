@@ -19,7 +19,7 @@ Interior: 108 pages - Cover: 17.4932 x 11.2500 in (spine 0.2432 in)
 | All 50 titles unique | PASS |  |
 | No repeated vehicles | PASS | [] |
 | No text, signatures or watermarks inside illustrations | PASS | [] |
-| Illustration SVGs only use #000 / #fff / none | PASS | {'#fff', '#000', 'none'} |
+| Illustration SVGs only use #000 / #fff / none | PASS | {'#000', '#fff', 'none'} |
 | 50 PNG exports at 300 dpi of printed size | PASS | 50 files {(2190, 2518)} |
 | Interior fonts all embedded | PASS | 115 fonts |
 | Cover fonts all embedded | PASS | 2 fonts |
