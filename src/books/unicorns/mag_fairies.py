@@ -169,21 +169,23 @@ def petal_fairy():
 def tooth_fairy():
     items = [
         # window with moon
-        R(60, 110, 250, 290, rx=20), Ln("M185,110 L185,400 M60,255 L310,255", sw=SWD),
-        moon(125, 180, 38), star(250, 185, 22), star(120, 330, 16), star(250, 335, 20),
+        R(50, 100, 220, 260, rx=20), Ln("M160,100 L160,360 M50,230 L270,230", sw=SWD),
+        moon(105, 165, 34), star(215, 170, 20), star(100, 300, 15), star(215, 300, 18),
         # bed
-        R(300, 760, 56, 300, rx=20), R(930, 880, 40, 180, rx=16),
-        P("M320,1040 L320,880 L950,880 L950,1040 Z"),
-        P("M340,880 Q340,815 430,815 L560,825 Q600,835 590,880 Z"),
-        P("M470,900 L955,900 L955,1010 Q720,1040 470,1010 Z"),
-        Ln("M510,940 L920,940 M510,975 L920,975", sw=SWD - 3),
-        heart(740, 955, 0.8),
-        Ln("M40,1080 L960,1080", sw=SW),
-        # fairy flying with a tooth and a wand
-        fairy(600, 760, 1.05, hair="bun", arms="up", extra_head=crown(0, -110, 0.8)),
-        tooth(760, 300, 0.95),
-        wand(455, 410, 0.8, rot=-25),
-        sparkle(880, 190, 26), sparkle(900, 470, 20), sparkle(380, 560, 18), sparkle(110, 560, 22),
+        R(170, 700, 60, 380, rx=22), R(930, 840, 44, 240, rx=18),
+        P("M195,1060 L195,860 L955,860 L955,1060 Z"),
+        P("M215,860 Q215,780 320,780 L470,792 Q520,805 505,860 Z"),                      # pillow
+        G([R(-45, -40, 90, 50, rx=10, sw=SWD), P("M-52,-40 L52,-40 L46,-62 L-46,-62 Z", sw=SWD),
+           heart(0, -18, 0.55)], 360, 792),                                               # tooth box
+        P("M500,880 L960,880 L960,1030 Q730,1060 500,1030 Z"),                            # blanket
+        Ln("M540,925 L925,925 M540,970 L925,970", sw=SWD - 3),
+        heart(735, 1000, 0.8),
+        Ln("M30,1100 L970,1100", sw=SW),
+        # fairy flying above the bed with a tooth and a wand
+        fairy(610, 770, 1.3, hair="bun", arms="up", extra_head=crown(0, -110, 0.8)),
+        tooth(800, 300, 1.05),
+        wand(430, 420, 0.9, rot=-25),
+        sparkle(930, 180, 26), sparkle(940, 520, 20), sparkle(330, 600, 18), sparkle(110, 520, 22),
     ]
     return page(items)
 
@@ -226,28 +228,54 @@ def mushroom_fairy():
     return page(items)
 
 
+def lantern(x, y, top, s=1.0):
+    return (Ln(f"M{x},{top} L{x},{y - 70*s}", sw=SWD - 2) +
+            G([R(-26, -78, 52, 16, rx=4, sw=SWD - 2), E(0, 0, 70, 66), Ln("M-35,-58 Q-50,0 -35,58 M35,-58 Q50,0 35,58", sw=SWD - 3),
+               R(-26, 62, 52, 16, rx=4, sw=SWD - 2)], x, y, s))
+
+
+def cup(x, y):
+    return G([P("M-45,0 L-50,-60 L50,-60 L45,0 Z"), P("M50,-45 Q80,-45 75,-20 Q70,-5 46,-10", fill="none", sw=SWD),
+              E(0, 2, 70, 12, sw=SWD)], x, y)
+
+
+def cupcake(x, y, s=1.0):
+    return G([P("M-38,0 L-46,-50 L46,-50 L38,0 Z", sw=SWD), Ln("M-20,-48 L-16,0 M0,-50 L0,0 M20,-48 L16,0", sw=SWD - 3),
+              P("M-52,-50 Q-60,-95 -10,-98 Q0,-130 20,-98 Q62,-95 52,-50 Z", sw=SWD), C(8, -126, 10, sw=SWD - 2)], x, y, s)
+
+
 def tea_party():
+    T = 700   # table top
     items = [
-        bunting(90),
-        # chair for teddy
-        R(700, 520, 30, 420, rx=12), R(890, 520, 30, 420, rx=12), R(700, 520, 220, 60, rx=20),
-        teddy(800, 760, 0.9),
-        # princess
+        bunting(80),
+        # window with curtains behind the table
+        R(330, 200, 340, 330, rx=24), Ln(f"M500,200 L500,530 M330,365 L670,365", sw=SWD),
+        sun(415, 280, 34, rays=8), cloud(590, 450, 0.45),
+        P("M300,180 Q380,300 330,560 L285,560 L285,180 Z", sw=SWD), P("M700,180 Q620,300 670,560 L715,560 L715,180 Z", sw=SWD),
+        R(275, 160, 450, 30, rx=15, sw=SWD),
+        lantern(150, 290, 125, 0.9), lantern(850, 290, 125, 0.9),
+        # chair + teddy
+        R(735, 450, 32, 450, rx=12), R(925, 450, 32, 450, rx=12), R(725, 450, 245, 64, rx=22),
+        teddy(845, 700, 1.05),
+        # princess standing behind the left end of the table
         G([gown(heart_dots([(-80, -60), (80, -60), (0, -40)], 0.6)),
            girl(0, 0, 1.0, hair="pigtails", body="none", arms="down", extra_head=crown(0, -110, 0.9))],
-          260, 1060, 1.0),
+          215, 1020, 1.2),
         # table
-        R(380, 820, 26, 260, rx=10), R(800, 820, 26, 260, rx=10),
-        P("M300,770 L900,770 L920,880 " + "".join(f"Q{920 - i*62.5 - 31},{930} {920 - (i+1)*62.5},880 " for i in range(10)) + "L300,770 Z"),
-        # teapot
+        R(330, T + 50, 28, 330, rx=10), R(850, T + 50, 28, 330, rx=10),
+        P(f"M260,{T} L940,{T} L960,{T+120} " + "".join(f"Q{960 - i*70 - 35},{T+175} {960 - (i+1)*70},{T+120} " for i in range(10)) + f"L260,{T} Z"),
+        # cake stand
+        Ln(f"M640,{T} L640,{T-330}", sw=SW),
+        E(640, T - 8, 120, 18), cupcake(590, T - 26, 0.9), cupcake(690, T - 26, 0.9),
+        E(640, T - 180, 95, 16), cupcake(640, T - 196, 0.85),
+        C(640, T - 345, 16, sw=SWD),
+        # teapot + cups
         G([P("M-80,0 Q-100,-110 0,-115 Q100,-110 80,0 Z"), E(0, -125, 50, 14, sw=SWD), C(0, -148, 14, sw=SWD),
            P("M80,-70 Q150,-90 150,-130 L130,-130 Q125,-90 80,-90 Z", sw=SWD),
            P("M-80,-30 Q-140,-40 -125,-80 Q-110,-100 -82,-80", fill="none", sw=SWD + 4), heart(0, -55, 0.7)],
-          600, 770, 1.0),
-        G([P("M-45,0 L-50,-60 L50,-60 L45,0 Z"), P("M50,-45 Q80,-45 75,-20 Q70,-5 46,-10", fill="none", sw=SWD)], 440, 770),
-        G([P("M-45,0 L-50,-60 L50,-60 L45,0 Z"), P("M50,-45 Q80,-45 75,-20 Q70,-5 46,-10", fill="none", sw=SWD)], 790, 770),
-        E(440, 772, 70, 12, sw=SWD), E(790, 772, 70, 12, sw=SWD),
-        Ln("M40,1080 L960,1080", sw=SW),
+          460, T, 1.0),
+        cup(340, T), cup(830, T),
+        Ln("M30,1090 L970,1090", sw=SW),
     ]
     return page(items)
 
