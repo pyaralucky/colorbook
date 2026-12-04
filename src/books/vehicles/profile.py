@@ -37,7 +37,7 @@ WELCOME_GROWN = [
     "•  Crayons and coloured pencils work best; slip card behind for markers.",
 ]
 THANKS_LINES = ["We hope you had a beeping good time", "colouring these vehicles."]
-BACK_HEADING = "Beep Beep! Colouring Fun!"
+BACK_HEADING = "Vroom! Colouring Fun!"
 BACK_LINES = ["Cars, trucks, diggers, planes, rockets,",
               "boats and trains - with animal drivers!"]
 BACK_BULLETS = [

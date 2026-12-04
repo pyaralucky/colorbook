@@ -412,16 +412,20 @@ def crane():
 
 def road_roller():
     """Road roller: bumpy new road ahead, smooth flat road behind."""
-    items = [sun(870, 150, 50), cloud(560, 160, 0.75),
-             bush(140, 760, 0.8), tree(940, 760, 0.75), bush(420, 760, 0.7)]
-    items.append(Ln("M20,760 L980,760", sw=SWD))                       # verge behind the road
-    # road surface: bumpy (ahead, left) then smooth (behind, right)
-    items.append(Ln("M20,860 Q45,835 70,858 Q95,830 120,856 Q140,840 160,856 L980,856", sw=SW))
-    items += [C(40, 885, 12, sw=SWD - 2), C(95, 900, 16, sw=SWD - 2), C(70, 935, 10, sw=SWD - 2),
-              C(130, 925, 13, sw=SWD - 2), C(30, 950, 14, sw=SWD - 2), C(150, 885, 9, sw=SWD - 2)]
-    items.append(Ln("M20,980 L980,980", sw=SW))                         # road edge
-    for xd in (420, 600, 780):
+    items = [sun(870, 150, 50), cloud(470, 160, 0.75),
+             P("M-230,760 Q-100,520 120,600 Q330,470 560,620 Q760,520 980,640 L980,760 Z"),
+             tree(-120, 760, 0.8), tree(380, 760, 0.65), bush(560, 760, 0.6)]
+    items.append(Ln("M-230,760 L980,760", sw=SWD))                      # verge behind the road
+    # road surface: bumpy gravel ahead (left), smooth fresh road behind (right)
+    items.append(Ln("M-230,858 Q-205,826 -180,856 Q-150,820 -120,854 Q-95,832 -70,856 Q-40,822 -10,854 "
+                    "Q15,834 40,856 Q70,826 100,854 Q125,840 150,856 L980,856", sw=SW))
+    for (px, py, r) in ((-200, 890, 14), (-150, 925, 18), (-95, 895, 12), (-60, 945, 15), (-20, 900, 17),
+                        (30, 940, 12), (70, 895, 14), (120, 935, 10), (-180, 955, 10), (5, 960, 9)):
+        items.append(C(px, py, r, sw=SWD - 2))
+    items.append(Ln("M-230,985 L980,985", sw=SW))                       # road edge
+    for xd in (430, 610, 790):
         items.append(R(xd, 905, 110, 22, rx=11, sw=SWD - 2))             # fresh road markings
+    items += [cone(-150, 1110, 0.8), cone(150, 1110, 0.8), cone(450, 1110, 0.8), cone(750, 1110, 0.8)]
     # flattened-road streaks right behind the drum
     items.append(Ln("M250,880 L380,880 M280,905 L360,905", sw=SWD - 2))
     # canopy posts + roof
@@ -443,7 +447,7 @@ def road_roller():
     items += [P("M90,640 Q90,560 170,560 L330,560 L330,640 L300,640 L300,610 L180,610 Q140,610 140,650 Z"),
               P("M190,600 L270,600 L262,722 Q230,756 198,722 Z"),
               C(230, 722, 26, sw=SWD), C(230, 722, 9, sw=SWD - 3)]
-    return page(items)
+    return page([G(items, 209, 0, 0.777)])
 
 
 def tractor():

@@ -173,5 +173,6 @@ def bw(svg_fragment):
     import re
     from lib import SWD
     s = re.sub(r'fill="#(?!000"|fff"|ffffff")[0-9A-Fa-f]{3,6}"', 'fill="#fff"', svg_fragment)
+    s = re.sub(r'stroke="#(?!000"|fff"|ffffff")[0-9A-Fa-f]{3,6}"', 'stroke="#fff"', s)
     s = re.sub(r'stroke-width="0"', f'stroke-width="{SWD}"', s)
     return s
