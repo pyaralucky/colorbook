@@ -11,15 +11,15 @@ Interior: 108 pages - Cover: 17.4932 x 11.2500 in (spine 0.2432 in)
 | Every colouring page is followed by a blank reverse side | PASS |  |
 | Front/back matter order (title, copyright, belongs-to, welcome ... certificate, thank-you) | PASS |  |
 | All interior pages are 8.5 x 11 in (612 x 792 pt), no bleed | PASS | {(612.0, 792.0)} |
-| Interior uses only pure black & white vectors (no grey, no colour, no rasters) | FAIL | 1 issues [(6, 'fill', (0.9490200281143188, 0.8235290050506592, 0.6627449989318848))] |
+| Interior uses only pure black & white vectors (no grey, no colour, no rasters) | PASS | 0 issues [] |
 | Reverse-side pages are completely blank | PASS | [] |
-| Ink stays inside safe margins (>= 0.375 in gutter / 0.25 in outside) | FAIL | closest ink to any edge: 0.23 in |
+| Ink stays inside safe margins (>= 0.375 in gutter / 0.25 in outside) | PASS | closest ink to any edge: 0.55 in |
 | No grey shading areas on colouring pages | PASS | [] |
 | All 50 illustrations are visually distinct (perceptual hash) | PASS | closest pair pages (83, 91): distance 51/256 |
 | All 50 titles unique | PASS |  |
 | No repeated animal species | PASS | [] |
 | No text, signatures or watermarks inside illustrations | PASS | [] |
-| Illustration SVGs only use #000 / #fff / none | PASS | {'#000', 'none', '#fff'} |
+| Illustration SVGs only use #000 / #fff / none | PASS | {'#fff', '#000', 'none'} |
 | 50 PNG exports at 300 dpi of printed size | PASS | 50 files {(2190, 2518)} |
 | Interior fonts all embedded | PASS | 65 fonts |
 | Cover fonts all embedded | PASS | 2 fonts |
