@@ -54,6 +54,17 @@ def dragonfly(x, y, s=1.0, rot=0):
     return G(p, x, y, s, rot=rot)
 
 
+def dragonfly_side(x, y, s=1.0, flip=False):
+    """Side-view dragonfly flying level, head to the right, ~360 wide."""
+    p = [E(-60, -78, 125, 42, rot=-38), E(-10, -70, 125, 40, rot=-12),
+         tube("M-270,6 L0,0", 24),
+         E(10, 0, 44, 30),
+         C(78, -8, 44),
+         antenna(68, -48, 52, -86, bend=-10, knob=9), antenna(92, -48, 110, -84, bend=10, knob=9),
+         bug_face(88, -10, 0.45)]
+    return G(p, x, y, s, flip=flip)
+
+
 def drop(x, y, s=1.0):
     """Raindrop, centre (x, y)."""
     return P(f"M{x},{y - 34*s} Q{x + 6*s},{y - 16*s} {x + 18*s},{y + 2*s} "
@@ -142,10 +153,10 @@ def bug_hotel():
     x0, y0 = cells[5]
     it += [leaf(x0 + 52, y0 + 130, 1.25, rot=-30), leaf(x0 + 118, y0 + 132, 1.25, rot=28), leaf(x0 + 86, y0 + 136, 1.1)]
     # friends
-    it.append(G(ladybird(0, 0, 0.32), 618, 300, 1, rot=41))
+    it.append(G(ladybird(0, 0, 0.6), 640, 335, 1, rot=41))
     it.append(bee(170, 360, 0.55))
     it.append(butterfly_c(840, 330, 0.42, rot=14))
-    it.append(snail(165, 995, 0.52))
+    it.append(snail(160, 995, 0.88))
     it.append(daisy(820, 995, 0.62, stem=210) + daisy(915, 995, 0.42, stem=200))
     it.append(grass(270, 985, 0.8) + grass(720, 985, 0.8))
     return page(it)
@@ -153,7 +164,7 @@ def bug_hotel():
 
 def tea_party():
     it = [bunting(60, 940, 110, 55)]
-    it.append(Ln("M40,1010 Q500,985 960,1010", sw=SW))
+    it.append(Ln("M40,1062 Q500,1040 960,1062", sw=SW))
     it += [R(232, 880, 30, 120), R(738, 880, 30, 120)]
     it.append(P("M178,700 L150,900 Q240,930 330,900 Q420,930 500,900 Q580,930 670,900 Q760,930 850,900 L822,700 Z"))
     it.append(E(500, 700, 330, 64))
@@ -170,10 +181,10 @@ def tea_party():
                  P("M-44,-55 Q-50,-95 -10,-98 Q0,-125 20,-100 Q52,-98 44,-55 Z", sw=SWD),
                  C(4, -118, 11, sw=SWD - 2)], 405, 745, 0.75))
     # guests
-    it.append(butterfly_c(500, 455, 0.5))
-    it.append(ladybird(150, 1005, 0.48))
-    it.append(bee(855, 560, 0.52, flip=True))
-    it.append(snail(845, 1008, 0.48, flip=True))
+    it.append(butterfly_c(500, 465, 0.6))
+    it.append(ladybird(185, 1062, 0.85))
+    it.append(bee(845, 560, 0.66, flip=True))
+    it.append(snail(815, 1062, 0.85, flip=True))
     return page(it)
 
 
@@ -231,9 +242,9 @@ def flower_garden():
     it.append(tulip(380, 900, 1.0) + tulip(660, 920, 0.9) + tulip(920, 930, 0.8))
     it.append(bee(345, 400, 0.4))
     it.append(butterfly_c(805, 410, 0.4))
-    it.append(ladybird(160, 725, 0.2))
-    it.append(caterpillar(470, 1095, 0.36, n=5))
-    it.append(snail(820, 1100, 0.36, flip=True))
+    it.append(ladybird(545, 1132, 0.45))
+    it.append(caterpillar(300, 1132, 0.78, n=4))
+    it.append(snail(845, 1132, 0.72, flip=True))
     it.append(grass(70, 1035, 0.6) + grass(960, 1035, 0.6))
     return page(it)
 
@@ -311,8 +322,8 @@ def pond_life():
     it.append(G([E(-40, -20, 22, 46, rot=-35, sw=SWD), E(40, -20, 22, 46, rot=35, sw=SWD),
                  E(0, -36, 24, 54, sw=SWD), E(0, 4, 60, 16, sw=SWD)], 210, 850))
     it.append(snail(810, 885, 0.24, flip=True))
-    it.append(dragonfly(620, 420, 0.6, rot=60))
-    it.append(butterfly_c(330, 470, 0.32, rot=-10))
+    it.append(dragonfly_side(620, 430, 1.0))
+    it.append(butterfly_c(230, 450, 0.36, rot=-10))
     return page(it)
 
 
@@ -329,7 +340,7 @@ def bug_band():
     it.append(ladybird(400, 925, 0.55))
     it.append(E(690, 800, 140, 38) + P("M550,800 L550,925 Q690,965 830,925 L830,800 Q690,840 550,800 Z"))
     it.append(Ln("M560,835 L620,925 L690,838 L760,926 L820,835", sw=SWD - 2))
-    it.append(Ln("M500,840 L640,790 M515,868 L730,800", sw=SW))
+    it.append(Ln("M548,848 L640,790 M554,878 L730,800", sw=SW))
     it.append(C(640, 790, 14, sw=SWD) + C(730, 800, 14, sw=SWD))
     # bee with a trumpet
     it.append(tube("M555,488 L660,470", 18))
@@ -348,16 +359,16 @@ def goodnight():
     for lx, ly, rot in ((200, 540, -150), (380, 505, 150), (560, 520, -160), (760, 560, 160), (300, 500, -20),
                         (650, 520, 20)):
         it.append(big_leaf(lx, ly, 0.55, rot=rot))
-    it.append(ladybird(330, 500, 0.3, eyes="closed"))
-    it.append(caterpillar(760, 560, 0.3, n=4, eyes="closed", flip=True))
-    it.append(zz(400, 380, 1.0) + zz(800, 430, 0.9))
+    it.append(ladybird(320, 508, 0.6, eyes="closed"))
+    it.append(caterpillar(760, 575, 0.6, n=4, eyes="closed", flip=True))
+    it.append(zz(450, 300, 1.0) + zz(560, 360, 0.9))
     # ground: mushroom, snail, sleepy butterfly on a flower
     it.append(Ln("M40,1020 Q500,995 960,1020", sw=SW))
     it.append(mushroom(840, 1015, 1.4))
-    it.append(snail(250, 1020, 0.48, eyes="closed"))
-    it.append(daisy(590, 1015, 0.75, stem=330))
-    it.append(butterfly_c(590, 790, 0.3, eyes="sleep"))
-    it.append(zz(390, 860, 0.8))
+    it.append(snail(230, 1020, 0.75, eyes="closed"))
+    it.append(daisy(600, 1015, 0.75, stem=230))
+    it.append(butterfly_c(600, 830, 0.45, eyes="sleep"))
+    it.append(zz(410, 800, 0.9))
     it.append(grass(450, 1012, 0.7) + grass(720, 1012, 0.7))
     return page(it)
 
