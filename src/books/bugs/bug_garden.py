@@ -60,13 +60,13 @@ def ant(x=0, y=0, s=1.0, flip=False, carry=False, eyes="open"):
 
 def crumb(x, y, s=1.0):
     """Round cookie with a bite out of it and chocolate-chip circles."""
-    return G([P("M-95,0 A95,95 0 1,1 60,74 Q40,40 70,20 Q50,-10 82,-40 Q60,-60 70,-80 A95,95 0 0,0 -95,0 Z"),
+    return G([P("M61.1,-72.8 A95,95 0 1,0 93.6,-16.5 A34,34 0 0,1 61.1,-72.8 Z"),
               C(-40, -35, 13, sw=SWD - 1), C(10, -55, 11, sw=SWD - 1), C(-50, 25, 12, sw=SWD - 1),
               C(5, 10, 14, sw=SWD - 1), C(-5, 60, 10, sw=SWD - 1), C(40, -15, 9, sw=SWD - 1)], x, y, s)
 
 
 def loose_crumbs(pts):
-    return "".join(P(f"M{x - 14},{y} Q{x - 10},{y - 18} {x + 2},{y - 16} Q{x + 16},{y - 10} {x + 12},{y} Z", sw=SWD - 1)
+    return "".join(P(f"M{x - 24},{y} Q{x - 18},{y - 30} {x + 4},{y - 28} Q{x + 28},{y - 18} {x + 22},{y} Z", sw=SWD - 1)
                    for x, y in pts)
 
 
@@ -85,16 +85,16 @@ def worm_body(pts, w=70):
 
 def grasshopper(x=0, y=0, s=1.0, flip=False, rot=0):
     """Chunky grasshopper facing right, feet on y=0, ~430 wide."""
-    p = [tube("M-70,-140 L-130,-245", 36), tube("M-130,-245 L-175,-12", 16),     # far hind leg (behind)
-         E(-185, -8, 20, 10, sw=SWD),
+    p = [tube("M-70,-140 L-185,-245", 36), tube("M-185,-245 L-120,-14", 16),     # far hind leg (behind)
+         E(-112, -8, 20, 10, sw=SWD),
          tube("M30,-95 L10,-8", 14), tube("M80,-98 L105,-8", 14)]
     p.append(E(-40, -125, 135, 66))                                              # chunky abdomen
     for bx in (-130, -90, -50, -10):
         p.append(Ln(f"M{bx},-68 Q{bx - 10},-125 {bx},-182", sw=SWD - 2))         # segment lines
     p.append(E(85, -130, 62, 54))                                                # thorax
     p.append(P("M-150,-150 Q-40,-215 100,-170 Q0,-160 -150,-150 Z", sw=SWD))    # folded wing
-    p.append(tube("M-50,-130 L-150,-260", 44))                                   # near thigh (up)
-    p.append(tube("M-150,-260 L-205,-14", 20) + E(-218, -8, 24, 11, sw=SWD))     # near shin (down) + foot
+    p.append(tube("M-40,-125 L-200,-260", 44))                                   # near thigh (up)
+    p.append(tube("M-200,-260 L-140,-14", 20) + E(-128, -8, 24, 11, sw=SWD))     # near shin (down) + foot
     p.append(tube("M130,-105 L160,-8", 15))
     p.append(Ln("M165,-215 Q135,-300 55,-330", sw=SWD) + Ln("M197,-218 Q190,-310 130,-355", sw=SWD))
     p.append(C(185, -160, 64))
@@ -283,15 +283,15 @@ def woodlouse_ball_page():
 
 def centipede_page():
     items = [cloud(420, 150, 0.9), sun(830, 150, 60)]
-    items.append(pot(150, 760, 0.55))
-    items.append(tube("M150,585 Q145,520 150,470", 14))
-    items.append(G(big_leaf(0, 0, 0.45), 150, 560, 1.0, rot=-50) + G(big_leaf(0, 0, 0.45), 150, 540, 1.0, rot=50))
-    items.append(daisy(150, 480, 0.6, stem=1))
+    items.append(pot(120, 1060, 0.5))
+    items.append(tube("M120,900 Q115,830 120,770", 14))
+    items.append(G(big_leaf(0, 0, 0.45), 120, 880, 1.0, rot=-50) + G(big_leaf(0, 0, 0.45), 120, 860, 1.0, rot=50))
+    items.append(daisy(120, 780, 0.6, stem=1))
     items.append(Ln("M40,1060 L960,1060", sw=SW))
     segs = []
-    for i in range(12):
-        sx = 110 + i * 64
-        sy = 900 - 70 * math.sin((sx - 110) / 700 * 2 * math.pi)
+    for i in range(11):
+        sx = 290 + i * 54
+        sy = 900 - 70 * math.sin((sx - 290) / 560 * 2 * math.pi)
         segs.append((sx, sy))
     for sx, sy in segs:
         items.append(tube(f"M{sx - 18},{sy + 30} Q{sx - 30},{sy + 80} {sx - 32},1056", 13) +
@@ -305,7 +305,7 @@ def centipede_page():
     items.append(antenna(hx - 25, hy - 60, hx - 60, hy - 140, bend=-20) + antenna(hx + 25, hy - 62, hx + 55, hy - 140, bend=20))
     items.append(C(hx, hy, 80))
     items.append(bug_face(hx + 4, hy - 6, 0.95))
-    items.append(grass(560, 1060, 0.9) + grass(940, 1060, 0.8))
+    items.append(grass(240, 1060, 0.8) + grass(950, 1060, 0.8))
     return page(items)
 
 
