@@ -109,33 +109,172 @@ def scene(ground_y=860, sun_xy=(870, 150), cloud_xy=(210, 170)):
     return [sun(sun_xy[0], sun_xy[1], 55), cloud(cloud_xy[0], cloud_xy[1], 0.9), ground(ground_y, 30, 970, 8)]
 
 
-def foreground(kind="site", y=990, skip=()):
-    """Row of small details below the ground line so the scene fills the page."""
+
+# ------------------------------------------------------------ backgrounds
+
+def tower_crane(x, base, top=200, jib=360, back=130):
+    """Distant tower crane: lattice tower, jib, counterweight and hook."""
+    out = [lattice(x, base, x, top + 30, w=24, n=12),
+           lattice(x - back, top, x + jib, top, w=16, n=12),
+           R(x - back - 10, top + 10, 70, 50, rx=6),
+           R(x - 30, top + 10, 60, 55, rx=8), window(x - 18, top + 20, 36, 28, rx=6),
+           Ln(f"M{x},{top - 10} L{x},{top - 70} L{x - back + 10},{top - 12} "
+              f"M{x},{top - 70} L{x + jib - 10},{top - 12}", sw=SWD - 2),
+           Ln(f"M{x + jib - 60},{top + 16} L{x + jib - 60},{top + 170}", sw=SWD - 2),
+           Ln(f"M{x + jib - 60},{top + 170} Q{x + jib - 60},{top + 205} {x + jib - 84},{top + 196}", sw=SWD)]
+    return "".join(out)
+
+
+def house_frame(x0, x1, base, wall_h=300, roof_h=170):
+    """Half-built wooden house: posts, beams and an open roof truss."""
     out = []
-    xs = [90, 230, 380, 520, 660, 800, 920]
-    for i, x in enumerate(xs):
-        if any(a <= x <= b for a, b in skip):
-            continue
-        if kind == "farm":
-            out.append(flower(x, y, 0.55) if i % 2 == 0 else grass(x, y - 10, 1.1))
-        else:
-            if i % 3 == 0:
-                out.append(rock(x, y, 0.45))
-            elif i % 3 == 1:
-                out.append(grass(x, y - 10, 1.1))
-            else:
-                out.append(E(x, y - 20, 24, 14, sw=SWD) + E(x + 40, y - 8, 16, 10, sw=SWD - 2))
-    return out
+    top = base - wall_h
+    mid = (x0 + x1) / 2
+    # roof truss (behind the wall plate)
+    out.append(Ln(f"M{x0 - 20},{top} L{mid},{top - roof_h} L{x1 + 20},{top}", sw=SW))
+    out.append(Ln(f"M{mid},{top} L{mid},{top - roof_h} "
+                  f"M{(x0 + mid)/2},{top} L{mid},{top - roof_h*0.5} M{(x1 + mid)/2},{top} L{mid},{top - roof_h*0.5}",
+                  sw=SWD))
+    n = max(2, int((x1 - x0) // 95))
+    for i in range(n + 1):
+        px = x0 + i * (x1 - x0) / n
+        out.append(R(px - 11, top, 22, wall_h, rx=3))
+    out.append(R(x0 - 20, top - 12, x1 - x0 + 40, 26, rx=5))
+    out.append(R(x0 - 20, top + wall_h*0.5, x1 - x0 + 40, 22, rx=5))
+    out.append(Ln(f"M{x0},{base} L{x0 + (x1 - x0)/n},{top + wall_h*0.5}", sw=SWD - 2))
+    return "".join(out)
+
+
+def brick_wall(x0, base, rows, bw=86, bh=42, step=1):
+    """Half-built brick wall that steps down towards the right.
+    rows: list of brick counts per row, bottom row first."""
+    out = []
+    for r, n in enumerate(rows):
+        off = (bw / 2) if r % 2 else 0
+        y = base - (r + 1) * bh
+        for i in range(n):
+            out.append(R(x0 + off + i * bw, y, bw, bh, rx=4, sw=SWD))
+    return "".join(out)
+
+
+def building_frame(x0, x1, base, floors=3, fh=210):
+    """Concrete building under construction: slabs, columns, rebar on top."""
+    out = []
+    cols = [x0, (2*x0 + x1) / 3, (x0 + 2*x1) / 3, x1 - 34]
+    for f in range(floors):
+        yb = base - f * fh
+        for cx in cols:
+            out.append(R(cx, yb - fh + 26, 34, fh - 26, rx=3))
+        out.append(R(x0 - 20, yb - fh, x1 - x0 + 40, 28, rx=5))
+    ytop = base - floors * fh
+    for cx in cols:
+        out.append(Ln(f"M{cx + 9},{ytop} L{cx + 9},{ytop - 50} M{cx + 25},{ytop} L{cx + 25},{ytop - 50}", sw=SWD - 3))
+    return "".join(out)
+
+
+def scaffolding(x0, x1, base, top):
+    """Scaffold tower: poles, planks and cross braces."""
+    out = []
+    poles = [x0, (x0 + x1) / 2, x1]
+    levels = [top + 40 + i * (base - top - 40) / 3 for i in range(3)]
+    for i in range(len(poles) - 1):
+        for j in range(len(levels)):
+            y1 = levels[j]
+            y2 = levels[j + 1] if j + 1 < len(levels) else base
+            out.append(Ln(f"M{poles[i]},{y2} L{poles[i + 1]},{y1}", sw=SWD - 3))
+    for px in poles:
+        out.append(R(px - 9, top, 18, base - top, rx=4))
+    for ly in levels:
+        out.append(R(x0 - 26, ly, x1 - x0 + 52, 24, rx=5))
+    out.append(Ln(f"M{x0 - 20},{top + 18} L{x1 + 20},{top + 18}", sw=SWD))
+    return "".join(out)
+
+
+def flag_hill(x0, x1, base, h, flag_x):
+    """Big dirt hill with a little flag on top."""
+    mid = (x0 + x1) / 2
+    peak_y = base - h
+    out = [Ln(f"M{flag_x},{peak_y + 30} L{flag_x},{peak_y - 120}", sw=SW),
+           P(f"M{flag_x},{peak_y - 120} L{flag_x + 90},{peak_y - 95} L{flag_x},{peak_y - 70} Z", sw=SWD),
+           P(f"M{x0},{base} Q{x0 + (mid - x0)*0.5},{peak_y + 10} {mid},{peak_y} "
+             f"Q{mid + (x1 - mid)*0.5},{peak_y - 10} {x1},{base} Z"),
+           Ln(f"M{x0 + 90},{base - 60} Q{x0 + 140},{base - 90} {x0 + 190},{base - 70}", sw=SWD - 3),
+           Ln(f"M{x1 - 160},{base - 110} Q{x1 - 110},{base - 140} {x1 - 70},{base - 115}", sw=SWD - 3)]
+    return "".join(out)
+
+
+def barrier(x0, x1, base, h=150):
+    """Striped site barrier on two legs."""
+    out = [R(x0 + 20, base - h, 22, h, rx=5), R(x1 - 42, base - h, 22, h, rx=5),
+           R(x0, base - h, x1 - x0, 46, rx=10)]
+    for bx in range(int(x0) + 30, int(x1) - 30, 70):
+        out.append(Ln(f"M{bx},{base - h + 46} L{bx + 36},{base - h}", sw=SWD - 2))
+    return "".join(out)
+
+
+def barn(x0, x1, base, wall_h=230, roof_h=150):
+    w = x1 - x0
+    top = base - wall_h
+    out = [P(f"M{x0},{base} L{x0},{top} L{x0 + w*0.16},{top - roof_h*0.62} L{x0 + w/2},{top - roof_h} "
+             f"L{x1 - w*0.16},{top - roof_h*0.62} L{x1},{top} L{x1},{base} Z"),
+           Ln(f"M{x0 - 16},{top + 6} L{x0 + w*0.16},{top - roof_h*0.62} L{x0 + w/2},{top - roof_h} "
+              f"L{x1 - w*0.16},{top - roof_h*0.62} L{x1 + 16},{top + 6}", sw=SW + 4),
+           R(x0 + w*0.3, base - wall_h*0.62, w*0.4, wall_h*0.62, rx=6),
+           Ln(f"M{x0 + w*0.3},{base - wall_h*0.62} L{x0 + w*0.7},{base} "
+              f"M{x0 + w*0.7},{base - wall_h*0.62} L{x0 + w*0.3},{base} M{x0 + w/2},{base - wall_h*0.62} L{x0 + w/2},{base}",
+              sw=SWD - 2),
+           R(x0 + w*0.4, top - roof_h*0.55, w*0.2, roof_h*0.4, rx=6, sw=SWD)]
+    return "".join(out)
+
+
+def hay_bale(x, base, r=70):
+    """Round hay bale with a spiral end."""
+    return (C(x, base - r, r) +
+            Ln(f"M{x},{base - r} m-8,0 a8,8 0 1,1 16,0 a20,20 0 1,1 -36,0 a32,32 0 1,1 60,0 a46,46 0 1,1 -86,0",
+               sw=SWD - 2))
+
+
+def silo(x, base, h=420, w=120):
+    return (R(x - w/2, base - h, w, h, rx=8) +
+            P(f"M{x - w/2 - 8},{base - h + 10} Q{x - w/2},{base - h - w*0.7} {x},{base - h - w*0.7} "
+              f"Q{x + w/2},{base - h - w*0.7} {x + w/2 + 8},{base - h + 10} Z") +
+            Ln("".join(f"M{x - w/2},{base - h + k*h/5} L{x + w/2},{base - h + k*h/5} " for k in range(1, 5)),
+               sw=SWD - 3))
+
+
+def stubble(y, x0=50, x1=950, gap=60, h=34):
+    """Row of short cut stalks (field after harvesting)."""
+    out = []
+    for x in range(int(x0), int(x1), gap):
+        out.append(Ln(f"M{x},{y} L{x - 8},{y - h} M{x + 8},{y} L{x + 10},{y - h - 6} M{x + 18},{y} L{x + 26},{y - h}",
+                      sw=SWD - 3))
+    return "".join(out)
+
+
+def rack(x0, x1, base, top, shelves=(380, 580)):
+    """Warehouse shelf with boxes sitting on it."""
+    out = []
+    for px in (x0, x1 - 26):
+        out.append(R(px, top, 26, base - top, rx=4))
+    for sy in shelves:
+        out.append(R(x0 - 10, sy, x1 - x0 + 20, 26, rx=5))
+    return "".join(out)
+
+
+def box(x, y, w, h):
+    """Cardboard box with a tape strip; (x, y) top-left."""
+    return R(x, y, w, h, rx=8) + R(x + w/2 - 14, y, 28, h*0.35, rx=3, sw=SWD - 3)
 
 
 # ================================================================ vehicles
 
 def digger():
-    """Excavator on tracks digging a hole, boom and arm raised."""
-    items = [sun(150, 150, 50), cloud(490, 160, 0.8),
+    """Excavator on tracks scooping a dirt pile, tower crane in the distance."""
+    items = [tower_crane(150, 860, top=170, jib=380, back=110), cloud(770, 140, 0.8),
              ground(860, 30, 970, 0)]
+    items += [cone(930, 860, 0.7)]
     # dirt pile on the right that the bucket scoops from
-    items.append(mound(870, 860, 220, 120))
+    items.append(mound(820, 860, 230, 130))
     # boom + arm (behind body)
     items += [tube("M520,620 Q600,380 720,330", 70),
               tube("M720,330 Q800,440 810,680", 52),
@@ -151,14 +290,15 @@ def digger():
     # cab
     items += [R(180, 380, 210, 260, rx=34), cab_window(205, 405, 160, 140, "bear", "helmet"),
               Ln("M200,585 L370,585", sw=SWD - 2)]
-    items += foreground()
     return page(items)
 
 
 def bulldozer():
-    """Bulldozer pushing a pile of dirt with its blade."""
-    items = scene(860, (870, 150), (260, 200))
-    items.append(rock_pile(900, 860, 0.8))
+    """Bulldozer pushing dirt past a half-built brick wall."""
+    items = [sun(850, 170, 52), cloud(560, 150, 0.8)]
+    items.append(brick_wall(40, 860, [11] * 8 + [9, 7, 5, 3], bw=86, bh=44))
+    items.append(ground(860, 30, 970, 0))
+    items.append(rock_pile(910, 860, 0.7))
     # dirt in front of blade
     items.append(mound(110, 860, 200, 110))
     # blade arms
@@ -177,13 +317,14 @@ def bulldozer():
     items += [R(590, 360, 230, 260, rx=34),
               cab_window(615, 385, 180, 150, "panda", "helmet"),
               Ln("M610,570 L800,570", sw=SWD - 2)]
-    items += foreground()
     return page(items)
 
 
 def dump_truck():
-    """Dump truck tipping its bed so rocks tumble out the back."""
-    items = scene(860)
+    """Dump truck tipping rocks next to a half-built wooden house."""
+    items = [sun(150, 170, 52), cloud(370, 150, 0.7)]
+    items.append(house_frame(540, 950, 860, wall_h=440, roof_h=200))
+    items.append(ground(860, 30, 970, 0))
     # rocks spilling out + pile
     items += [rock_pile(120, 860, 1.1), C(175, 680, 26), C(215, 740, 22), C(150, 760, 18)]
     # piston (behind bed)
@@ -201,14 +342,16 @@ def dump_truck():
               headlight(855, 655, 18), R(840, 690, 50, 30, rx=8, sw=SWD)]
     # wheels
     items += [wheel(330, 790, 78), wheel(500, 790, 78), wheel(760, 790, 78)]
-    items += foreground()
     return page(items)
 
 
 def cement_mixer():
-    """Cement mixer truck with a big striped spinning drum."""
-    items = scene(860)
-    items += [cone(110, 860, 0.9), cone(930, 860, 0.8)]
+    """Cement mixer truck delivering to a new concrete building."""
+    items = [sun(150, 180, 52), cloud(420, 150, 0.75)]
+    items.append(building_frame(560, 950, 860, floors=3, fh=200))
+    items.append(barrier(40, 300, 860, 160))
+    items.append(ground(860, 30, 970, 0))
+    items += [cone(110, 860, 0.8), cone(940, 860, 0.75)]
     # chute at back
     items.append(P("M150,600 L60,700 L90,715 L180,620 Z"))
     # drum stands
@@ -231,13 +374,14 @@ def cement_mixer():
               headlight(865, 655, 18)]
     # wheels
     items += [wheel(270, 790, 72), wheel(430, 790, 72), wheel(770, 790, 72)]
-    items += foreground()
     return page(items)
 
 
 def crane():
     """Mobile crane truck lifting a crate on its hook."""
-    items = [sun(170, 160, 50), cloud(420, 130, 0.75), ground(860, 30, 970, 8)]
+    items = [sun(560, 170, 50), cloud(300, 150, 0.7)]
+    items.append(scaffolding(60, 300, 860, 300))
+    items.append(ground(860, 30, 970, 0))
     # boom
     items.append(lattice(470, 540, 860, 170, w=34, n=10))
     items.append(C(860, 170, 22, sw=SWD))
@@ -263,14 +407,23 @@ def crane():
               headlight(160, 680, 14)]
     # wheels
     items += [wheel(230, 800, 64), wheel(420, 800, 64), wheel(580, 800, 64)]
-    items += foreground()
     return page(items)
 
 
 def road_roller():
-    """Road roller with a big front drum, smoothing a fresh road."""
-    items = [sun(150, 160, 50), cloud(420, 170, 0.8)]
-    items.append(road(850, 30, 970))
+    """Road roller: bumpy new road ahead, smooth flat road behind."""
+    items = [sun(870, 150, 50), cloud(560, 160, 0.75),
+             bush(140, 760, 0.8), tree(940, 760, 0.75), bush(420, 760, 0.7)]
+    items.append(Ln("M20,760 L980,760", sw=SWD))                       # verge behind the road
+    # road surface: bumpy (ahead, left) then smooth (behind, right)
+    items.append(Ln("M20,860 Q45,835 70,858 Q95,830 120,856 Q140,840 160,856 L980,856", sw=SW))
+    items += [C(40, 885, 12, sw=SWD - 2), C(95, 900, 16, sw=SWD - 2), C(70, 935, 10, sw=SWD - 2),
+              C(130, 925, 13, sw=SWD - 2), C(30, 950, 14, sw=SWD - 2), C(150, 885, 9, sw=SWD - 2)]
+    items.append(Ln("M20,980 L980,980", sw=SW))                         # road edge
+    for xd in (420, 600, 780):
+        items.append(R(xd, 905, 110, 22, rx=11, sw=SWD - 2))             # fresh road markings
+    # flattened-road streaks right behind the drum
+    items.append(Ln("M250,880 L380,880 M280,905 L360,905", sw=SWD - 2))
     # canopy posts + roof
     items += [R(540, 350, 22, 260, rx=6), R(760, 350, 22, 260, rx=6),
               R(510, 320, 300, 50, rx=20)]
@@ -282,24 +435,25 @@ def road_roller():
               R(560, 650, 200, 70, rx=16, sw=SWD),
               Ln("M590,670 L730,670 M590,700 L730,700", sw=SWD - 3),
               exhaust(820, 600, 60)]
-    # front yoke + drum
-    items += [P("M330,600 L190,600 Q150,600 150,650 L150,700 L230,700 Z"),
-              C(230, 730, 125), C(230, 730, 85, sw=SWD), C(230, 730, 22, sw=SWD)]
     # back wheel
-    items.append(wheel(770, 760, 92))
-    items += foreground("site", y=1010)
+    items.append(wheel(770, 762, 92))
+    # front drum: wide heavy cylinder (back rim peeks out), inner ring only
+    items += [C(262, 718, 134), C(230, 722, 134), C(230, 722, 96, fill="none", sw=SWD)]
+    # chunky yoke frame over the drum, holding the axle
+    items += [P("M90,640 Q90,560 170,560 L330,560 L330,640 L300,640 L300,610 L180,610 Q140,610 140,650 Z"),
+              P("M190,600 L270,600 L262,722 Q230,756 198,722 Z"),
+              C(230, 722, 26, sw=SWD), C(230, 722, 9, sw=SWD - 3)]
     return page(items)
 
 
 def tractor():
-    """Farm tractor with a giant back wheel, out in the field."""
-    items = [sun(130, 150, 55), cloud(620, 170, 0.8)]
-    # fence behind
-    for fx in (60, 200, 760, 900):
-        items.append(R(fx, 680, 26, 220, rx=6))
-    items += [R(40, 720, 220, 24, rx=8), R(40, 800, 220, 24, rx=8),
-              R(740, 720, 220, 24, rx=8), R(740, 800, 220, 24, rx=8)]
-    items.append(ground(900, 30, 970, 8))
+    """Farm tractor with a giant back wheel, red-barn farm behind."""
+    items = [sun(130, 150, 55), cloud(520, 150, 0.75)]
+    items.append(barn(600, 950, 900, wall_h=260, roof_h=170))
+    items.append(ground(900, 30, 970, 0))
+    items.append(hay_bale(85, 900, 72))
+    # ploughed furrows in front
+    items.append(Ln("M40,960 Q500,935 960,960 M80,1010 Q500,985 920,1010", sw=SWD - 1))
     # exhaust pipe
     items.append(exhaust(720, 520, 110))
     # hood (engine)
@@ -318,17 +472,23 @@ def tractor():
     items.append(wheel(320, 730, 165))
     items.append(C(320, 730, 132, fill="none", sw=SWD))
     items.append(wheel(760, 820, 80))
-    items += foreground("farm", y=1010)
     return page(items)
 
 
 def combine_harvester():
     """Combine harvester with its spinning reel cutting wheat."""
-    items = [sun(870, 165, 48), cloud(650, 220, 0.7)]
-    # wheat field behind
-    for wx in (40, 80, 120, 820, 870, 920, 960):
-        items.append(wheat(wx, 860, 1.0))
-    items.append(ground(860, 30, 970, 6))
+    items = [sun(870, 165, 48), cloud(650, 210, 0.7)]
+    items.append(silo(110, 700, 380, 120))
+    items.append(Ln("M20,700 L980,700", sw=SWD))                       # far field edge
+    # tall wheat still standing behind (back row) and to the right
+    for wx in range(250, 960, 45):
+        items.append(wheat(wx, 860, 1.05))
+    for wx in (820, 865, 910, 955):
+        items.append(wheat(wx, 870, 1.15))
+    items.append(ground(860, 30, 970, 0))
+    # cut stubble rows in front (already harvested)
+    items.append(stubble(930, 50, 950, 60))
+    items.append(stubble(1000, 80, 920, 70))
     # unloading auger pipe
     items += [tube("M680,420 L900,300", 46), R(890, 280, 50, 60, rx=10, rot=0)]
     # grain tank
@@ -354,43 +514,44 @@ def combine_harvester():
     items.append(G(reel, 210, 620))
     # wheels
     items += [wheel(480, 750, 110), wheel(730, 790, 70)]
-    items += foreground("farm")
     return page(items)
 
 
 def forklift():
-    """Forklift lifting a stack of boxes on its forks."""
-    items = [sun(150, 160, 50), cloud(470, 150, 0.7)]
-    items.append(ground(860, 30, 970, 0))
-    # boxes stacked on the ground behind
-    items += [R(60, 700, 150, 160, rx=10), Ln("M60,740 L210,740", sw=SWD - 2),
-              R(80, 560, 120, 140, rx=10), Ln("M80,595 L200,595", sw=SWD - 2)]
+    """Forklift lifting a box in a warehouse, shelves behind."""
+    items = [rack(40, 600, 860, 180, shelves=(360, 580))]
+    # boxes on the shelves (top shelf + middle shelf)
+    items += [box(70, 230, 150, 130), box(240, 260, 120, 100), box(380, 220, 170, 140),
+              box(80, 470, 130, 110), box(230, 450, 160, 130)]
+    items.append(Ln("M20,860 L980,860", sw=SW))
+    items += [box(860, 740, 110, 120)]                               # box waiting on the floor
     # overhead guard
     items += [R(330, 400, 20, 240, rx=6), R(590, 400, 20, 220, rx=6),
               R(300, 370, 330, 44, rx=16)]
     # seat + driver
     items += [R(330, 480, 50, 140, rx=18),
               driver("bunny", 460, 520, 0.85)]
-    # mast (two rails)
-    items += [R(640, 260, 34, 590, rx=8), R(690, 260, 34, 590, rx=8),
-              Ln("M640,420 L724,420 M640,600 L724,600", sw=SWD)]
-    # forks + boxes
-    items += [R(724, 520, 30, 160, rx=6), R(724, 660, 230, 22, rx=6)]
-    items += [R(750, 520, 200, 140, rx=10), Ln("M750,560 L950,560", sw=SWD - 2),
-              R(770, 380, 160, 140, rx=10), Ln("M770,420 L930,420", sw=SWD - 2)]
+    # lifted boxes sit ON the forks
+    items += [box(770, 360, 170, 150), box(790, 230, 130, 130)]
     # body with counterweight
     items += [P("M260,620 L630,620 L630,800 L250,800 Q200,800 200,740 L200,680 Q200,620 260,620 Z"),
               Ln("M260,660 L260,770", sw=SWD - 2),
               headlight(600, 650, 14)]
+    # mast (two rails) in front, carriage plate and forks under the box
+    items += [R(640, 220, 34, 630, rx=8), R(690, 220, 34, 630, rx=8),
+              Ln("M640,380 L724,380 M640,640 L724,640", sw=SWD),
+              R(722, 330, 38, 200, rx=8),
+              R(722, 508, 250, 24, rx=8)]
     # wheels
     items += [wheel(300, 800, 60), wheel(560, 800, 70)]
-    items += foreground()
     return page(items)
 
 
 def wheel_loader():
-    """Wheel loader scooping into a big sand pile."""
-    items = scene(860)
+    """Wheel loader scooping sand, a big dirt hill with a flag behind."""
+    items = [sun(150, 170, 52), cloud(400, 160, 0.7)]
+    items.append(flag_hill(600, 990, 860, 520, 795))
+    items.append(ground(860, 30, 970, 0))
     items.append(mound(150, 860, 300, 190))
     # loader arms to the bucket
     items += [tube("M460,600 L250,700", 44), tube("M450,690 L270,760", 26)]
@@ -405,7 +566,6 @@ def wheel_loader():
               window(525, 385, 170, 150) + driver("lion", 610, 462, 0.72)]
     # wheels
     items += [wheel(480, 780, 95), wheel(770, 780, 95)]
-    items += foreground()
     return page(items)
 
 
