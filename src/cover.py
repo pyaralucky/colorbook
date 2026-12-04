@@ -22,13 +22,16 @@ def dims(page_count):
     return spine, w, h
 
 
+from xml.sax.saxutils import escape
+
+
 def text(x, y, s, size, family="Fredoka", weight=700, fill=NAVY, anchor="middle",
          stroke=None, sw=0, rot=0, spacing=0):
     tf = f'transform="rotate({rot} {x} {y})"' if rot else ""
     st = f'stroke="{stroke}" stroke-width="{sw}" stroke-linejoin="round"' if stroke else ""
     ls = f'letter-spacing="{spacing}"' if spacing else ""
     return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="{family}" font-weight="{weight}" '
-            f'font-size="{size:.1f}" text-anchor="{anchor}" fill="{fill}" {st} {ls} {tf}>{s}</text>')
+            f'font-size="{size:.1f}" text-anchor="{anchor}" fill="{fill}" {st} {ls} {tf}>{escape(str(s))}</text>')
 
 
 def outlined(x, y, s, size, fill, outline=NAVY, ow=None, **kw):

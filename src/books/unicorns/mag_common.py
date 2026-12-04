@@ -11,11 +11,11 @@ import math
 from lib import *
 
 
-def tube(d, w, sw=SW):
+def tube(d, w, sw=SW, fill="#fff"):
     """Outlined tube along a path (rounded ends): legs, arms, necks, tails."""
     return (f'<path d="{d}" fill="none" stroke="#000" stroke-width="{w + 2*sw}" '
             f'stroke-linecap="round" stroke-linejoin="round"/>'
-            f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w}" '
+            f'<path d="{d}" fill="none" stroke="{fill}" stroke-width="{w}" '
             f'stroke-linecap="round" stroke-linejoin="round"/>')
 
 
@@ -38,9 +38,9 @@ def rainbow(x, y, r=260, bands=4, band=40, sw=SW):
     return "".join(out)
 
 
-def horn(x, y, s=1.0, rot=12):
+def horn(x, y, s=1.0, rot=12, fill=PAPER):
     """Spiral unicorn horn, base centre at (x, y)."""
-    return G([P("M-26,0 L0,-120 L26,0 Q0,10 -26,0 Z"),
+    return G([P("M-26,0 L0,-120 L26,0 Q0,10 -26,0 Z", fill=fill),
               Ln("M-20,-22 Q2,-14 21,-32 M-13,-52 Q3,-46 15,-60 M-7,-82 Q3,-78 9,-88", sw=SWD - 2)],
              x, y, s, rot=rot)
 
@@ -49,62 +49,64 @@ def _mane_curls(pts, r):
     return "".join(C(px, py, r) for px, py in pts)
 
 
-def unicorn(pose="stand", eyes="open", mouth="smile", s=1.0, x=0, y=0, flip=False, extra_head=""):
+def unicorn(pose="stand", eyes="open", mouth="smile", s=1.0, x=0, y=0, flip=False, extra_head="", col=None):
     """Chibi unicorn facing right. Ground at y=0 (for 'stand'), about 600 units tall.
     pose: 'stand' | 'sit' | 'lie'. (For flying/jumping, draw 'stand' tilted or add wings/clouds.)  eyes: 'open' | 'closed' | 'sleepy'.
     mouth: 'smile' | 'open'.  extra_head: SVG drawn in head coordinates
     (head centre (0, 0), head spans about x -115..180, y -120..105) - e.g. a flower crown."""
+    c = {"body": PAPER, "mane": PAPER, "mane2": PAPER, "horn": PAPER, "hoof": PAPER, "ear": PAPER}
+    c.update(col or {})
     p = []
     by = {"stand": -190, "sit": -165, "lie": -95, "leap": -240}[pose]
     # --- tail (behind everything): flowing, wavy
     p.append(G([P("M0,0 Q-60,-40 -110,0 Q-150,40 -130,100 Q-150,160 -95,200 Q-110,150 -80,125 "
-                  "Q-70,170 -30,175 Q-55,130 -40,95 Q-20,120 5,110 Q-25,70 -10,35 Z"),
+                  "Q-70,170 -30,175 Q-55,130 -40,95 Q-20,120 5,110 Q-25,70 -10,35 Z", fill=c["mane"]),
                 Ln("M-40,10 Q-95,40 -95,110 M-30,50 Q-60,80 -55,140", sw=SWD - 2)], -150, by - 30))
     # --- far legs
     if pose == "stand":
-        p += [tube(f"M-90,{by+40} L-92,-38", 56), R(-124, -44, 64, 44, rx=14),
-              tube(f"M70,{by+40} L74,-38", 56), R(42, -44, 64, 44, rx=14)]
+        p += [tube(f"M-90,{by+40} L-92,-38", 56, fill=c["body"]), R(-124, -44, 64, 44, rx=14, fill=c["hoof"]),
+              tube(f"M70,{by+40} L74,-38", 56, fill=c["body"]), R(42, -44, 64, 44, rx=14, fill=c["hoof"])]
     elif pose == "leap":
-        p += [tube(f"M-90,{by+40} Q-145,{by+90} -185,{by+125}", 52), tube(f"M75,{by+30} Q145,{by+40} 170,{by-10}", 52)]
+        p += [tube(f"M-90,{by+40} Q-145,{by+90} -185,{by+125}", 52, fill=c["body"]), tube(f"M75,{by+30} Q145,{by+40} 170,{by-10}", 52, fill=c["body"])]
     # --- body
     p.append(P(f"M-170,{by} Q-175,{by-95} -60,{by-100} L70,{by-100} Q170,{by-95} 165,{by} "
-               f"Q160,{by+85} 60,{by+90} L-70,{by+90} Q-170,{by+85} -170,{by} Z"))
+               f"Q160,{by+85} 60,{by+90} L-70,{by+90} Q-170,{by+85} -170,{by} Z", fill=c["body"]))
     # --- neck mane (behind neck/head)
     p.append(P(f"M20,{by-95} Q-10,{by-130} 30,{by-150} Q0,{by-185} 50,{by-205} Q30,{by-245} 90,{by-255} "
-               f"L140,{by-200} Q100,{by-150} 70,{by-80} Z"))
+               f"L140,{by-200} Q100,{by-150} 70,{by-80} Z", fill=c["mane"]))
     # --- neck (short, chunky)
-    p.append(P(f"M55,{by-85} Q70,{by-170} 120,{by-215} L215,{by-170} Q170,{by-110} 160,{by+10} Z"))
+    p.append(P(f"M55,{by-85} Q70,{by-170} 120,{by-215} L215,{by-170} Q170,{by-110} 160,{by+10} Z", fill=c["body"]))
     # hide the neck seam inside the body (fill-only copy of the body, slightly inset)
     p.append(f'<g transform="translate(0 {by}) scale(0.95) translate(0 {-by})">'
              f'<path d="M-170,{by} Q-175,{by-95} -60,{by-100} L70,{by-100} Q170,{by-95} 165,{by} '
-             f'Q160,{by+85} 60,{by+90} L-70,{by+90} Q-170,{by+85} -170,{by} Z" fill="#fff"/></g>')
+             f'Q160,{by+85} 60,{by+90} L-70,{by+90} Q-170,{by+85} -170,{by} Z" fill="{c["body"]}"/></g>')
     # --- near legs
     if pose == "stand":
-        p += [tube(f"M-122,{by+60} L-126,-40", 60), R(-160, -48, 68, 48, rx=15),
-              tube(f"M100,{by+60} L106,-40", 60), R(72, -48, 68, 48, rx=15)]
+        p += [tube(f"M-122,{by+60} L-126,-40", 60, fill=c["body"]), R(-160, -48, 68, 48, rx=15, fill=c["hoof"]),
+              tube(f"M100,{by+60} L106,-40", 60, fill=c["body"]), R(72, -48, 68, 48, rx=15, fill=c["hoof"])]
     elif pose == "sit":
-        p += [P(f"M-170,{by+20} Q-180,{by+150} -60,{by+160} Q20,{by+160} 10,{by+90} Z"),      # folded hind leg
-              R(-30, by + 120, 90, 42, rx=16),
-              tube(f"M95,{by+60} L102,-30", 58), R(68, -40, 68, 44, rx=14),
-              tube(f"M35,{by+70} L36,-30", 58), R(2, -40, 68, 44, rx=14)]
+        p += [P(f"M-170,{by+20} Q-180,{by+150} -60,{by+160} Q20,{by+160} 10,{by+90} Z", fill=c["body"]),      # folded hind leg
+              R(-30, by + 120, 90, 42, rx=16, fill=c["hoof"]),
+              tube(f"M95,{by+60} L102,-30", 58, fill=c["body"]), R(68, -40, 68, 44, rx=14, fill=c["hoof"]),
+              tube(f"M35,{by+70} L36,-30", 58, fill=c["body"]), R(2, -40, 68, 44, rx=14, fill=c["hoof"])]
     elif pose == "lie":
-        p += [R(-80, by + 62, 130, 44, rx=22), R(60, by + 62, 130, 44, rx=22)]
+        p += [R(-80, by + 62, 130, 44, rx=22, fill=c["body"]), R(60, by + 62, 130, 44, rx=22, fill=c["body"])]
     elif pose == "leap":
-        p += [tube(f"M-122,{by+50} Q-185,{by+110} -230,{by+145}", 56), tube(f"M105,{by+40} Q180,{by+60} 210,{by+10}", 56)]
+        p += [tube(f"M-122,{by+50} Q-185,{by+110} -230,{by+145}", 56, fill=c["body"]), tube(f"M105,{by+40} Q180,{by+60} 210,{by+10}", 56, fill=c["body"])]
     # --- head (big chibi head)
     hx, hy = 190, by - 245
     head = [
         # back-of-head mane
         P("M-20,-112 Q-95,-135 -128,-75 Q-165,-45 -140,0 Q-170,40 -135,78 Q-150,125 -95,135 "
-          "Q-60,140 -50,110 Q-95,70 -95,0 Q-95,-70 -20,-95 Z"),
+          "Q-60,140 -50,110 Q-95,70 -95,0 Q-95,-70 -20,-95 Z", fill=c["mane"]),
         Ln("M-120,-40 Q-110,10 -118,60 M-75,-100 Q-115,-70 -110,-30", sw=SWD - 2),
         # head shape with muzzle
         P("M-105,-10 Q-110,-112 -5,-118 Q100,-120 112,-30 Q172,-22 178,30 Q182,92 112,100 "
-          "Q40,108 -40,96 Q-108,80 -105,-10 Z"),
-        P("M-30,-108 L-12,-178 L28,-114 Z"), P("M-18,-118 L-10,-155 L10,-120 Z", sw=SWD - 3),   # ear
-        horn(48, -108, 1.05, rot=16),
+          "Q40,108 -40,96 Q-108,80 -105,-10 Z", fill=c["body"]),
+        P("M-30,-108 L-12,-178 L28,-114 Z", fill=c["body"]), P("M-18,-118 L-10,-155 L10,-120 Z", fill=c["ear"], sw=SWD - 3),   # ear
+        horn(48, -108, 1.05, rot=16, fill=c["horn"]),
         # forelock swoop over the forehead
-        P("M-60,-104 Q-10,-150 70,-108 Q20,-110 5,-60 Q-15,-100 -60,-104 Z"),
+        P("M-60,-104 Q-10,-150 70,-108 Q20,-110 5,-60 Q-15,-100 -60,-104 Z", fill=c["mane2"]),
         Dot(152, 40, 6), Dot(128, 46, 5),
     ]
     if eyes == "open":
