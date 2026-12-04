@@ -10,6 +10,7 @@ A series of original children's colouring books (ages 3–8), produced as print-
 | 4 | **My First Big Unicorn Colouring Book**: *50 Cute and Easy Unicorns and Magical Friends to Colour* | `output/unicorns/` | [docs/unicorns/PUBLISHING_GUIDE.md](docs/unicorns/PUBLISHING_GUIDE.md) |
 | 5 | **My First Big Christmas Colouring Book**: *50 Cute and Easy Christmas Pictures to Colour* | `output/christmas/` | [docs/christmas/PUBLISHING_GUIDE.md](docs/christmas/PUBLISHING_GUIDE.md) |
 | 6 | **My First Big Ocean Colouring Book**: *50 Cute and Easy Sea Animals to Colour* (AI-assisted art) | `output/ocean/` | [docs/ocean/PUBLISHING_GUIDE.md](docs/ocean/PUBLISHING_GUIDE.md) |
+| 7 | **My First Big Bug Colouring Book**: *50 Cute and Easy Bugs and Butterflies to Colour* | `output/bugs/` | [docs/bugs/PUBLISHING_GUIDE.md](docs/bugs/PUBLISHING_GUIDE.md) |
 
 Each publishing kit has the listing description, keywords, categories, age range, pricing and royalty, and a step-by-step KDP checklist.
 
@@ -54,9 +55,11 @@ Each publishing kit has the listing description, keywords, categories, age range
 
 **Book 6, Ocean:** 10 coral reef fish, 10 big sea animals, 10 seashore and rock pool pages, 10 polar and deep sea pages and 10 under-the-sea fun scenes, each with a fun fact. **The art in this book was generated with Higgsfield (GPT Image 2.6)** and traced to vector line art; KDP's AI disclosure must be answered "Yes" for images. Page briefs and facts are in `src/books/ocean/pages.py`.
 
+**Book 7, Bugs:** 10 butterflies and moths, 10 garden bugs, 10 buzzing and flying bugs, 10 bugs from around the world and 10 bug-friends fun scenes, each with a fun fact. Hand-drawn vector style like Books 1–5. Full list in `src/books/bugs/TITLES.md`.
+
 ## How the art is made
 
-**Books 1–5:** every illustration is original vector line art written as code, built from the shared toolkit in `src/lib.py`. No image-generation model, clip art or third-party artwork was used. This guarantees pure black outlines on white, with no grey, gradients or text inside the art, thick consistent lines, and infinite print resolution.
+**Books 1–5 and 7:** every illustration is original vector line art written as code, built from the shared toolkit in `src/lib.py`. No image-generation model, clip art or third-party artwork was used. This guarantees pure black outlines on white, with no grey, gradients or text inside the art, thick consistent lines, and infinite print resolution.
 
 **Book 6 (Ocean):** line art generated with Higgsfield (GPT Image 2.6) from the briefs in `src/books/ocean/pages.py`, stored as 1-bit PNGs in `src/books/ocean/art/`, and traced to pure black vector paths at build time by `src/linetrace.py`. Cover characters are Higgsfield colourings of the same line art (`art/colour/`).
 
@@ -78,6 +81,7 @@ src/
   books/unicorns/   profile.py + mag_*.py + mag_common.py + cover_chars.py + TITLES.md
   books/christmas/  profile.py + xmas_*.py + xmas_common.py + cover_chars.py + TITLES.md
   books/ocean/      profile.py + pages.py (briefs) + ocean_*.py + ai_art.py + art/ (Higgsfield line art)
+  books/bugs/       profile.py + bug_*.py + bug_common.py + cover_chars.py + TITLES.md
   linetrace.py      bitmap line art -> pure black vector paths
 ```
 
@@ -113,6 +117,11 @@ BOOK=christmas python build.py && BOOK=christmas python qc.py
 ```bash
 cd src
 BOOK=ocean python build.py && BOOK=ocean python qc.py
+```
+
+```bash
+cd src
+BOOK=bugs python build.py && BOOK=bugs python qc.py
 ```
 
 To change the author or imprint name, edit `AUTHOR` in `src/books/<book>/profile.py` and rebuild.
