@@ -8,6 +8,7 @@ A series of original children's colouring books (ages 3–8), produced as print-
 | 2 | **My First Big Dinosaur Colouring Book**: *50 Cute and Easy Dinosaurs to Colour* | `output/dinosaurs/` | [docs/dinosaurs/PUBLISHING_GUIDE.md](docs/dinosaurs/PUBLISHING_GUIDE.md) |
 | 3 | **My First Big Vehicle Colouring Book**: *50 Cute and Easy Vehicles to Colour* | `output/vehicles/` | [docs/vehicles/PUBLISHING_GUIDE.md](docs/vehicles/PUBLISHING_GUIDE.md) |
 | 4 | **My First Big Unicorn Colouring Book**: *50 Cute and Easy Unicorns and Magical Friends to Colour* | `output/unicorns/` | [docs/unicorns/PUBLISHING_GUIDE.md](docs/unicorns/PUBLISHING_GUIDE.md) |
+| 5 | **My First Big Christmas Colouring Book**: *50 Cute and Easy Christmas Pictures to Colour* | `output/christmas/` | [docs/christmas/PUBLISHING_GUIDE.md](docs/christmas/PUBLISHING_GUIDE.md) |
 
 Each publishing kit has the listing description, keywords, categories, age range, pricing and royalty, and a step-by-step KDP checklist.
 
@@ -34,7 +35,7 @@ Each publishing kit has the listing description, keywords, categories, age range
 | 4 | blank |
 | 5 | Welcome page + tips for grown-ups |
 | 6 | Test Your Colours |
-| 7–106 | 50 colouring pages, each on a right-hand page with a **blank reverse side** (the dinosaur and vehicle books add a fun fact under each title; the unicorn book adds a kind, positive message) |
+| 7–106 | 50 colouring pages, each on a right-hand page with a **blank reverse side** (the dinosaur and vehicle books add a fun fact under each title; the unicorn book adds a kind, positive message, and the Christmas book a holiday message) |
 | 107 | "Great Job!" certificate |
 | 108 | Thank-you page |
 
@@ -47,6 +48,8 @@ Each publishing kit has the listing description, keywords, categories, age range
 **Book 3, Vehicles:** 10 on the road, 10 construction and farm, 10 helpers and big trucks, 10 sky and space, and 10 boats and trains. That's 50 different vehicles, each with a fun fact and a friendly animal driver. Vehicles have no faces and no brand names, so the art stays clearly original. Full list in `src/books/vehicles/TITLES.md`.
 
 **Book 4, Unicorns:** 10 unicorns, 10 unicorn-fun activity pages, 10 fairies and princesses, 10 mermaids and 10 magical friends (pegasus, caticorn, narwhal, little dragons and more). Each page has a positive affirmation. All characters are original. Full list in `src/books/unicorns/TITLES.md`.
+
+**Book 5, Christmas:** 10 Santa and friends, 10 winter animals, 10 treats and decorations, 10 snowy fun and 10 Christmas morning pages, each with a holiday message. Traditional folklore only: no trademarked characters and no religious scenes. Full list in `src/books/christmas/TITLES.md`.
 
 ## How the art is made
 
@@ -68,6 +71,7 @@ src/
   books/dinosaurs/  profile.py + dino_*.py + cover_chars.py + TITLES.md
   books/vehicles/   profile.py + veh_*.py + veh_common.py + cover_chars.py + TITLES.md
   books/unicorns/   profile.py + mag_*.py + mag_common.py + cover_chars.py + TITLES.md
+  books/christmas/  profile.py + xmas_*.py + xmas_common.py + cover_chars.py + TITLES.md
 ```
 
 ## Rebuilding
@@ -92,6 +96,11 @@ BOOK=vehicles python build.py && BOOK=vehicles python qc.py
 ```bash
 cd src
 BOOK=unicorns python build.py && BOOK=unicorns python qc.py
+```
+
+```bash
+cd src
+BOOK=christmas python build.py && BOOK=christmas python qc.py
 ```
 
 To change the author or imprint name, edit `AUTHOR` in `src/books/<book>/profile.py` and rebuild.

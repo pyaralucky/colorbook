@@ -82,12 +82,16 @@ def ribbon(cx, cy, w, h, fill=A.RED):
               f"L{cx + w/2},{cy + h/2} Q{cx},{cy + h/2 - 26} {cx - w/2},{cy + h/2} Z", fill=fill, sw=7))
 
 
+HILLS = getattr(PR, "HILLS", (A.GREEN, A.DKGREEN))   # profile may override (e.g. snow)
+SKY = getattr(PR, "SKY", ("#7FD3F7", "#D4F3FF"))
+
+
 def hills(x0, x1, ybase, H):
     w = x1 - x0
     return (P(f"M{x0},{ybase} Q{x0 + w*0.25},{ybase - 160} {x0 + w*0.55},{ybase - 60} "
-              f"Q{x0 + w*0.8},{ybase - 10} {x1},{ybase - 120} L{x1},{H} L{x0},{H} Z", fill=A.GREEN, sw=0) +
+              f"Q{x0 + w*0.8},{ybase - 10} {x1},{ybase - 120} L{x1},{H} L{x0},{H} Z", fill=HILLS[0], sw=0) +
             P(f"M{x0},{ybase + 90} Q{x0 + w*0.3},{ybase - 10} {x0 + w*0.6},{ybase + 70} "
-              f"Q{x0 + w*0.85},{ybase + 120} {x1},{ybase + 40} L{x1},{H} L{x0},{H} Z", fill=A.DKGREEN, sw=0))
+              f"Q{x0 + w*0.85},{ybase + 120} {x1},{ybase + 40} L{x1},{H} L{x0},{H} Z", fill=HILLS[1], sw=0))
 
 
 def embed_svg(svg, x, y, w, h):
@@ -182,7 +186,7 @@ def build(page_count, thumbs, out_pdf, out_png, guides_png=None):
     sx = b + Wt
     fx = sx + sw_
     defs = (f'<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">'
-            f'<stop offset="0" stop-color="#7FD3F7"/><stop offset="0.75" stop-color="#D4F3FF"/>'
+            f'<stop offset="0" stop-color="{SKY[0]}"/><stop offset="0.75" stop-color="{SKY[1]}"/>'
             f'</linearGradient></defs>')
     back, barcode = back_cover(Wt, Hc, thumbs)
     body = back + front_cover(fx, Wt, Hc) + spine(sx, sw_, Hc, page_count)
