@@ -204,22 +204,22 @@ def drop(x, y, s=1.0, rot=0):
 def speedboat():
     """Speedboat zooming with a big wake and splashes; fox driver."""
     return page([
-        cloud(700, 230, 0.8), sun(200, 220, 50),
-        driver("fox", 440, 540, 0.8, hat="helmet"),
+        cloud(720, 250, 0.8), sun(230, 230, 50),
+        driver("fox", 440, 490, 0.95, hat="helmet"),
         # outboard motor
-        R(60, 540, 70, 170, rx=16), Ln("M60,585 L130,585", sw=SWD),
+        R(115, 490, 75, 220, rx=18), Ln("M115,540 L190,540", sw=SWD),
         # hull
-        P("M100,600 L740,600 Q880,598 960,540 Q940,690 840,745 L180,745 Q110,720 100,600 Z"),
-        Ln("M120,650 L920,630", sw=SWD),
-        star(320, 690, 24), star(600, 690, 24),
+        P("M170,560 L700,560 Q840,558 920,480 Q910,670 820,760 L230,760 Q170,730 170,560 Z"),
+        Ln("M190,630 L900,600", sw=SWD),
+        star(340, 695, 28), star(600, 695, 28),
         # windscreen
-        P("M560,600 L630,495 L672,495 L622,600 Z", sw=SWD),
-        water(730, depth=260, amp=14),
+        P("M560,560 L640,440 L685,440 L625,560 Z", sw=SWD),
+        water(745, depth=260, amp=14),
         # splashes
-        P("M860,738 Q945,720 978,650 Q992,725 935,765 Z", sw=SWD),
-        drop(60, 650, 1.0, -30), drop(25, 590, 0.8, -45), drop(110, 610, 0.7, -15),
-        drop(975, 590, 0.8, 30), drop(940, 520, 0.6, 20),
-        ripple(150, 820), ripple(380, 850, 0.9), ripple(780, 860), ripple(560, 950, 1.2), ripple(220, 940),
+        P("M800,755 Q915,735 955,640 Q985,745 905,790 Z", sw=SWD),
+        drop(85, 650, 1.6, -35), drop(50, 540, 1.2, -50), drop(60, 430, 1.0, -20),
+        drop(975, 560, 1.2, 30), drop(950, 470, 0.9, 20),
+        ripple(150, 840), ripple(400, 860, 0.9), ripple(780, 870), ripple(580, 950, 1.2), ripple(240, 950),
     ])
 
 

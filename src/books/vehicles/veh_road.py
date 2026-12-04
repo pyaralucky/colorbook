@@ -106,13 +106,12 @@ def school_bus():
         P(body),
         Ln("M110,600 L905,600 M110,640 L905,640", sw=SWD),
     ]
-    kinds = [("cat", None), ("pig", None), ("panda", None), ("mouse", None)]
-    for i, (k, h) in enumerate(kinds):
-        x0 = 140 + i * 140
-        d = f"M{x0+12},410 L{x0+113},410 Q{x0+125},410 {x0+125},422 L{x0+125},530 L{x0},530 L{x0},422 Q{x0},410 {x0+12},410 Z"
-        parts.append(win_driver(d, k, x0 + 62, 478, 0.55))
+    for i, k in enumerate(["cat", "pig", "panda"]):
+        x0, w = 140 + i * 180, 165
+        d = f"M{x0+14},400 L{x0+w-14},400 Q{x0+w},400 {x0+w},414 L{x0+w},548 L{x0},548 L{x0},414 Q{x0},400 {x0+14},400 Z"
+        parts.append(win_driver(d, k, x0 + w / 2, 485, 0.74))
     parts += [
-        win_driver("M700,412 L790,412 L798,540 L700,540 Z", "dog", 748, 480, 0.5),
+        win_driver("M688,400 L792,400 L800,548 L688,548 Z", "dog", 744, 488, 0.66),
         headlight(885, 680, 20), R(890, 610, 18, 34, rx=6, sw=SWD - 2),
         R(116, 670, 22, 42, rx=8, sw=SWD), bumper(860, 760, 70), bumper(90, 760, 60),
         arch_wheel(260, 790, 74), arch_wheel(720, 790, 74),
@@ -160,21 +159,20 @@ def double_decker():
         P(body),
         Ln("M150,480 L860,480 M150,520 L860,520", sw=SWD),
     ]
-    up = ["bunny", "panda", "monkey", "pig"]
-    for i, k in enumerate(up):
-        x0 = 185 + i * 165
-        d = f"M{x0+14},235 L{x0+126},235 Q{x0+140},235 {x0+140},249 L{x0+140},420 L{x0},420 L{x0},249 Q{x0},235 {x0+14},235 Z"
-        parts.append(win_driver(d, k, x0 + 70, 345, 0.62))
-    low = ["cat", "mouse"]
-    for i, k in enumerate(low):
-        x0 = 185 + i * 165
-        d = f"M{x0+14},560 L{x0+126},560 Q{x0+140},560 {x0+140},574 L{x0+140},670 L{x0},670 L{x0},574 Q{x0},560 {x0+14},560 Z"
-        parts.append(win_driver(d, k, x0 + 70, 625, 0.5))
+    def win(x0, y0, w, h):
+        return (f"M{x0+16},{y0} L{x0+w-16},{y0} Q{x0+w},{y0} {x0+w},{y0+16} "
+                f"L{x0+w},{y0+h} L{x0},{y0+h} L{x0},{y0+16} Q{x0},{y0} {x0+16},{y0} Z")
+    for i, k in enumerate(["bunny", "panda", "monkey"]):
+        x0 = 180 + i * 225
+        parts.append(win_driver(win(x0, 225, 200, 210), k, x0 + 100, 345, 0.82))
+    for i, k in enumerate(["cat", "mouse"]):
+        x0 = 175 + i * 185
+        parts.append(win_driver(win(x0, 548, 165, 150), k, x0 + 82, 630, 0.66))
     parts += [
         # door
-        R(530, 560, 110, 220, rx=12, sw=SWD), Ln("M585,570 L585,770", sw=SWD - 2),
+        R(548, 548, 100, 232, rx=12, sw=SWD), Ln("M598,558 L598,770", sw=SWD - 2),
         # driver window
-        win_driver("M680,560 L825,560 L825,690 L680,690 Z", "dog", 752, 630, 0.55, hat="cap"),
+        win_driver("M668,548 L830,548 L830,698 L668,698 Z", "dog", 749, 632, 0.66, hat="cap"),
         headlight(838, 735, 18), R(156, 720, 22, 44, rx=8, sw=SWD),
         bumper(830, 785, 50), bumper(130, 785, 50),
         arch_wheel(300, 810, 72), arch_wheel(720, 810, 72),
@@ -253,16 +251,16 @@ def race_car():
         cloud(560, 190, 0.8), sun(850, 170, 55),
         rod("M60,860 L60,220", 14), G("".join(flag), -50, 0),
         road(ROAD, 20, 980),
-        # rear wing on struts
-        R(180, 540, 26, 100, rx=6, sw=SWD), R(250, 550, 22, 90, rx=6, sw=SWD), R(130, 505, 170, 46, rx=12),
         # driver sits low in the cockpit
-        driver("bunny", 470, 588, 0.72, hat="helmet"),
-        P("M130,730 Q120,640 200,628 L560,622 Q600,580 650,600 L920,665 Q950,676 945,705 "
-          "Q940,735 900,735 L170,745 Q130,745 130,730 Z"),
-        P("M560,622 Q590,575 640,592 L650,624 Z", sw=SWD),
-        Ln("M220,680 L880,695", sw=SWD), C(390, 672, 36, sw=SWD), star(390, 672, 23, sw=SWD - 3),
-        R(860, 712, 110, 30, rx=10, sw=SWD),
-        wheel(270, 755, 100, 0), wheel(790, 770, 85, 0),
+        driver("bunny", 480, 540, 0.8, hat="helmet"),
+        P("M130,740 Q118,612 210,596 L540,585 Q590,520 660,552 L912,648 Q957,664 952,710 "
+          "Q947,756 900,756 L170,766 Q130,766 130,740 Z"),
+        P("M540,588 Q578,522 652,550 L662,592 Z", sw=SWD),
+        Ln("M200,662 L905,690", sw=SWD), C(560, 680, 44, sw=SWD), star(560, 680, 28, sw=SWD - 3),
+        # low wide spoiler: one short strut, slab and end plate
+        R(205, 545, 30, 60, rx=6, sw=SWD), R(100, 520, 250, 34, rx=12), R(92, 490, 34, 90, rx=10),
+        R(868, 726, 112, 32, rx=10, sw=SWD),
+        wheel(285, 770, 102, 0), wheel(800, 780, 88, 0),
     ])
 
 

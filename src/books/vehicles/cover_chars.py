@@ -143,17 +143,16 @@ def road_band(x0, x1, y, h):
 
 def front_scene(fx, Wf, b, cx):
     from cover import hills  # local import avoids a cycle
-    from lib import cloud
     return "".join([
-        G(balloon(), fx + 120, b + 720, 0.5),
-        G(plane(), fx + 470, b + 660, 0.48),
-        hills(fx - 12.5, fx + Wf + 12.5, b + 880, b * 2 + 1100),
-        road_band(fx - 12.5, fx + Wf + 12.5, b + 1010, 1100 + b - 1010 + 12.5),
-        G(digger(), fx + 190, b + 1000, 0.55),
-        G(fire_engine(), cx + 170, b + 1075, 0.66),
+        G(balloon(), fx + 120, b + 650, 0.4),
+        G(plane(), fx + 470, b + 660, 0.46),
+        hills(fx - 12.5, fx + Wf + 12.5, b + 850, b * 2 + 1100),
+        road_band(fx - 12.5, fx + Wf + 12.5, b + 925, 1100 + b - 925 + 12.5),
+        G(digger(), fx + 180, b + 945, 0.46),
+        G(fire_engine(), fx + Wf - 210, b + 965, 0.52),
     ])
 
 
 def back_scene(x0, b):
-    return (G(car(), x0 + 140, b + 1035, 0.38) + G(rocket(), x0 + 360, b + 990, 0.3) +
-            G(digger(), x0 + 560, b + 1035, 0.32))
+    return (G(car(), x0 + 130, b + 1035, 0.34) + G(rocket(), x0 + 315, b + 990, 0.28) +
+            G(digger(), x0 + 470, b + 1035, 0.28))

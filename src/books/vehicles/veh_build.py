@@ -133,10 +133,9 @@ def foreground(kind="site", y=990, skip=()):
 def digger():
     """Excavator on tracks digging a hole, boom and arm raised."""
     items = [sun(150, 150, 50), cloud(490, 160, 0.8),
-             Ln("M30,860 L720,860", sw=SW), Ln("M880,860 L970,860", sw=SW)]
-    # hole + dirt pile on the right
-    items.append(P("M720,860 Q800,980 880,860 Z"))
-    items.append(mound(935, 860, 110, 60))
+             ground(860, 30, 970, 0)]
+    # dirt pile on the right that the bucket scoops from
+    items.append(mound(870, 860, 220, 120))
     # boom + arm (behind body)
     items += [tube("M520,620 Q600,380 720,330", 70),
               tube("M720,330 Q800,440 810,680", 52),
@@ -152,7 +151,7 @@ def digger():
     # cab
     items += [R(180, 380, 210, 260, rx=34), cab_window(205, 405, 160, 140, "bear", "helmet"),
               Ln("M200,585 L370,585", sw=SWD - 2)]
-    items += foreground("site", skip=((690, 900),))
+    items += foreground()
     return page(items)
 
 
@@ -403,7 +402,7 @@ def wheel_loader():
               exhaust(780, 600, 70)]
     # cab
     items += [R(500, 360, 220, 250, rx=34),
-              cab_window(525, 385, 170, 150, "lion")]
+              window(525, 385, 170, 150) + driver("lion", 610, 462, 0.72)]
     # wheels
     items += [wheel(480, 780, 95), wheel(770, 780, 95)]
     items += foreground()
