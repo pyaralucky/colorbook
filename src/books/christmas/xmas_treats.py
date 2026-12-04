@@ -236,7 +236,7 @@ def stockings_by_the_fireplace():
     items = [
         # picture frame + garland on the wall
         R(380, 120, 240, 170, rx=10), R(400, 140, 200, 130, rx=6, sw=SWD),
-        tier(500, 160, 250, 70, 3), star(500, 158, 14, sw=SWD - 3),
+        P("M500,160 L560,245 L440,245 Z", sw=SWD - 1), R(490, 245, 20, 18, rx=3, sw=SWD - 3),
         Ln("M90,330 Q250,400 500,350 Q750,400 910,330", sw=SWD),
         bauble(250, 395, 22), bauble(500, 380, 22), bauble(750, 395, 22),
         # fireplace
@@ -323,16 +323,16 @@ def jingle_bells_ring_out():
         # garland with fairy lights across the top
         fairy_lights(110, 40, 960, 6, 60),
         # ribbons from the garland
-        Ln("M380,150 Q400,260 360,360", sw=SWD + 2), Ln("M620,150 Q600,260 640,380", sw=SWD + 2),
-        bell(330, 560, 1.15, rot=14), bell(670, 580, 1.15, rot=-14),
+        Ln("M500,150 Q420,240 330,350", sw=SWD + 2), Ln("M500,150 Q580,240 670,370", sw=SWD + 2),
+        bell(300, 580, 1.05, rot=12), bell(700, 600, 1.05, rot=-12),
         # bow + holly where the ribbons meet
         P("M500,300 Q380,200 360,290 Q380,370 500,300 Z"), P("M500,300 Q620,200 640,290 Q620,370 500,300 Z"),
         P("M485,320 L430,450 L470,435 L480,480 L500,330 Z"), P("M515,320 L570,450 L530,435 L520,480 L500,330 Z"),
         R(470, 270, 60, 60, rx=16),
         holly(500, 370, 0.9),
         # ringing lines + sparkles + music notes
-        Ln("M120,520 Q95,560 120,600 M85,500 Q50,560 85,620", sw=SWD),
-        Ln("M880,540 Q905,580 880,620 M915,520 Q950,580 915,640", sw=SWD),
+        Ln("M110,560 Q85,600 110,640 M75,540 Q40,600 75,660", sw=SWD),
+        Ln("M890,580 Q915,620 890,660 M925,560 Q960,620 925,680", sw=SWD),
         sparkle(140, 330, 28), sparkle(860, 330, 28), sparkle(200, 900, 30), sparkle(800, 920, 26),
         G([E(0, 0, 22, 16, rot=-20), Ln("M20,-4 L20,-80 Q42,-70 50,-48", sw=SWD)], 150, 820),
         G([E(0, 0, 22, 16, rot=-20), Ln("M20,-4 L20,-80 Q42,-70 50,-48", sw=SWD)], 860, 830),
@@ -348,6 +348,8 @@ def cookies_and_milk_for_santa():
         R(60, 700, 880, 30, rx=8),
         P("M60,730 L940,730 L940,820 " + "".join(f"Q{940 - 55 - i*110},{870} {940 - 110*(i + 1)},820 " for i in range(8)) + "Z"),
         R(110, 820, 40, 280, rx=8), R(850, 820, 40, 280, rx=8),
+        Ln("M30,1100 L970,1100", sw=SW),
+        present(250, 1100, 190, 140), present(500, 1100, 140, 110), present(680, 1100, 120, 160),
         # plate with cookies
         E(420, 690, 230, 34), E(420, 680, 190, 22, sw=SWD - 2),
         G([C(0, 0, 70), *[C(dx, dy, 9, sw=SWD - 3) for dx, dy in ((-30, -25), (25, -30), (-20, 25), (30, 18), (0, -2))]],
@@ -364,9 +366,9 @@ def cookies_and_milk_for_santa():
         G([P("M0,0 Q10,-30 40,-30 L200,-10 L40,20 Q10,20 0,0 Z"),
            Ln("M60,-25 L70,-5 M100,-20 L108,0 M140,-15 L146,0", sw=SWD - 3),
            P("M0,0 Q-50,-40 -60,-20 Q-40,0 0,0 Z", sw=SWD - 1), P("M0,0 Q-50,30 -70,10 Q-40,-5 0,0 Z", sw=SWD - 1)],
-          120, 950, 1.1, rot=-8),
+          150, 662, 0.75, rot=-4),
         # little card with a heart
-        R(220, 850, 150, 110, rx=8, sw=SWD), heart(295, 900, 0.6, sw=SWD - 2),
+        P("M840,700 L870,560 L960,580 L930,700 Z", sw=SWD), heart(900, 635, 0.55, sw=SWD - 2),
     ]
     return page(items)
 
@@ -422,7 +424,6 @@ def lollipops_and_candy_canes():
         Ln("M320,500 Q312,600 320,700", sw=SWD - 2),
         # sweets on the shelf
         wrapped_sweet(130, 950, 0.7, rot=10), wrapped_sweet(870, 950, 0.7, rot=-10),
-        cane(220, 985, 0.55, rot=80), cane(780, 985, 0.55, rot=-80, flip=True),
     ]
     return page(items)
 

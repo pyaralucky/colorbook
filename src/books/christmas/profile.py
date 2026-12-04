@@ -13,6 +13,7 @@ YEAR = 2026
 
 COVER_LINE1, COVER_WORD, COVER_LINE3 = "My First Big", "CHRISTMAS", "Colouring Book"
 RIBBON = "Santa, Reindeer, Snowmen & More!"
+TITLE_WORD_SIZE = 92                # "CHRISTMAS" is wide; keeps the title page inside the margins
 NOUN = "Christmas pictures"
 SKY = ("#3C7DD9", "#BFE6FA")
 HILLS = ("#FFFFFF", "#E1F0FA")
@@ -54,7 +55,7 @@ PW, PH = 850, 1100
 
 
 def title_art():
-    return (santa(x=PW/2, y=950, s=0.55, arms="wave") + xmas_tree(150, 950, 0.45) +
+    return (santa(x=PW/2, y=950, s=0.55, arms="wave") + xmas_tree(185, 950, 0.38) +
             snowman(x=PW - 150, y=950, s=0.4))
 
 

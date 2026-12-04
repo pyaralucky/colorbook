@@ -181,12 +181,11 @@ def sleigh_ride():
 
 
 def chimney_visit():
-    roof = ("M0,1110 L0,760 L1000,560 L1000,1110 Z")
     tiles = "".join(Ln(f"M0,{820 + i*90} L1000,{620 + i*90}", sw=SWD - 3) for i in range(4))
     return page([
         moon_c(140, 140, 80),
         stars([(330, 90), (840, 110), (600, 200), (930, 330)], 22),
-        P(roof), tiles,
+        Ln("M0,760 L1000,560", sw=SW), tiles,
         P("M0,760 L1000,560 L1000,600 Q900,630 800,610 Q700,650 600,630 Q500,670 400,650 "
           "Q300,690 200,670 Q100,710 0,700 Z", sw=SWD),
         santa(520, 690, 1.05, arms="up"),
@@ -234,12 +233,12 @@ def workshop_elf():
         present(90, 400, 90, 70), C(250, 355, 45, sw=SWD), Ln("M215,355 L285,355", sw=SWD - 3),
         # elf behind bench
         G([elf(0, 0, 1.0, arms="wave", hair="pigtails"),
-           tube("M135,-290 L160,-420", 16), R(110, -470, 110, 56, rx=10)], 470, 1000, 1.25),
+           tube("M135,-290 L160,-420", 16), R(110, -470, 110, 56, rx=10)], 380, 1000, 1.25),
         # bench
         R(150, 760, 700, 50, rx=10), R(190, 810, 40, 220, sw=SW), R(770, 810, 40, 220, sw=SW),
         R(230, 880, 540, 26, rx=6, sw=SWD),
-        toy_train(620, 760, 1.0),
-        R(250, 700, 70, 60, rx=6, sw=SWD), R(330, 715, 50, 45, rx=6, sw=SWD),
+        toy_train(720, 760, 0.95),
+        R(180, 700, 60, 60, rx=6, sw=SWD), R(560, 715, 50, 45, rx=6, sw=SWD),
         Ln("M60,1030 L940,1030", sw=SW),
     ])
 
@@ -264,18 +263,18 @@ def wrapping_presents():
 
 def list_time():
     # North Pole: striped pole with a ball and two blank arrow signs
-    pole = [R(80, 330, 44, 700, rx=8)]
-    pole += [Ln(f"M80,{380 + i*80} L124,{350 + i*80}", sw=SWD - 2) for i in range(8)]
-    pole += [C(102, 310, 34),
-             P("M124,420 L300,420 L330,455 L300,490 L124,490 Z"),
-             P("M80,560 L-60,560 L-90,595 L-60,630 L80,630 Z")]
+    pole = [R(150, 330, 44, 700, rx=8)]
+    pole += [Ln(f"M150,{380 + i*80} L194,{350 + i*80}", sw=SWD - 2) for i in range(8)]
+    pole += [C(172, 310, 34),
+             P("M194,420 L330,420 L360,455 L330,490 L194,490 Z"),
+             P("M150,560 L40,560 L10,595 L40,630 L150,630 Z")]
     return page([
         flakes([(400, 100), (880, 140), (620, 80)], 26),
         pine(820, 1030, 1.15), pine(950, 1030, 0.7),
         *pole,
         ground(1032, 20, 980, 10),
-        santa(480, 1030, 1.3, arms="hold"),
-        scroll(400, 760, 560, 962),
+        santa(530, 1030, 1.3, arms="hold"),
+        scroll(450, 760, 610, 962),
     ])
 
 
@@ -288,12 +287,11 @@ def reindeer_ready():
         P(f"M-120,{by-108} Q-40,{by-125} 40,{by-108} L40,{by-85} Q-40,{by-100} -120,{by-85} Z", sw=SWD),
     ]
     return page([
-        moon_c(860, 140, 70),
-        stars([(110, 110), (320, 80), (600, 160)], 22),
+        moon_c(150, 150, 70),
+        stars([(380, 90), (560, 200), (900, 120)], 22),
         G(sleigh(0, 0, 1.0, inside=present(-80, -150, 140, 120) + present(60, -170, 120, 140)), 210, 900, 0.62),
         ground(1012, 20, 980, 10),
         G([reindeer(0, 0, 1.0, pose="stand")] + harness, 560, 1010, 1.2),
-        Ln("M435,700 Q500,760 600,820", sw=SWD),
     ])
 
 

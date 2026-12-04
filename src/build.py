@@ -78,7 +78,7 @@ def nest(svg, x, y, w, h):
 # ------------------------------------------------------------- page bodies
 
 def p_title():
-    big = min(150, 640 / (0.68 * len(PR.COVER_WORD)))
+    big = getattr(PR, "TITLE_WORD_SIZE", min(150, 640 / (0.68 * len(PR.COVER_WORD))))
     b = [hollow(PW/2, 190, PR.COVER_LINE1, 70, sw=4),
          hollow(PW/2, 330, PR.COVER_WORD, big, sw=6),
          hollow(PW/2, 440, PR.COVER_LINE3, 84, sw=4),
