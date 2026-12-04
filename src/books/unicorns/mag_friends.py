@@ -26,6 +26,31 @@ def fluffy(cx, cy, rx, ry, n=14, bump=0.16, sw=SW):
     return P(d + " Z", sw=sw)
 
 
+def scallop_poly(pts, bump=14, sw=SW):
+    """Closed woolly outline through pts (list of (x, y)), bumps pushed outward."""
+    cx = sum(p[0] for p in pts) / len(pts)
+    cy = sum(p[1] for p in pts) / len(pts)
+    d = f"M{pts[0][0]},{pts[0][1]}"
+    n = len(pts)
+    for i in range(n):
+        x0, y0 = pts[i]
+        x1, y1 = pts[(i + 1) % n]
+        mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+        nx, ny = -(y1 - y0), (x1 - x0)
+        L = math.hypot(nx, ny) or 1
+        nx, ny = nx / L, ny / L
+        if (mx - cx) * nx + (my - cy) * ny < 0:
+            nx, ny = -nx, -ny
+        d += f" Q{mx + nx*bump:.1f},{my + ny*bump:.1f} {x1},{y1}"
+    return P(d + " Z", sw=sw)
+
+
+def moon_c(x, y, r=60):
+    """Round moon with craters (prints as outline, never solid black)."""
+    return (C(x, y, r) + C(x - r*0.3, y - r*0.25, r*0.2, sw=SWD - 2) +
+            C(x + r*0.35, y + r*0.1, r*0.14, sw=SWD - 2) + C(x - r*0.05, y + r*0.42, r*0.11, sw=SWD - 2))
+
+
 def mane_tuft(x, y, s=1.0, rot=0):
     """Little swoosh of mane curls for the '-corn' animals."""
     return G([P("M0,0 Q-20,-55 20,-70 Q10,-40 35,-30 Q30,-60 65,-62 Q50,-30 60,0 Q30,15 0,0 Z"),
@@ -154,10 +179,11 @@ def pegasus_body(**kw):
 
 
 def pegasus():
-    body = pegasus_body(pose="stand", eyes="open", mouth="open")
+    body = pegasus_body(pose="stand", eyes="open", mouth="smile")
     horse = G([feather_wing(30, -300, 0.95, rot=-10), body, feather_wing(-10, -280, 1.05)], 0, 0, 1.0)
     items = [
-        rainbow(500, 560, r=340, bands=4, band=44),
+        # rainbow without its right-hand cloud (it peeked out under the muzzle)
+        rainbow(440, 500, r=320, bands=4, band=44).replace(cloud(672.0, 510, 0.7), ""),
         sun(140, 130, 50),
         sparkle(870, 150, 30), sparkle(120, 760, 24), sparkle(900, 820, 22),
         # big fluffy cloud the pegasus stands on
@@ -173,7 +199,7 @@ def caticorn():
     items = [
         # window with curtains
         R(120, 110, 360, 330, rx=20), Ln("M300,110 L300,440 M120,275 L480,275", sw=SWD),
-        moon(220, 190, 34), star(400, 200, 22), star(390, 360, 16),
+        moon_c(220, 190, 34), star(400, 200, 22), star(390, 360, 16),
         P("M90,90 Q110,250 90,470 Q150,460 170,430 Q150,250 190,90 Z"),
         P("M510,90 Q490,250 510,470 Q450,460 430,430 Q450,250 410,90 Z"),
         R(70, 70, 460, 34, rx=17),
@@ -282,7 +308,8 @@ def llamacorn():
         tube("M390,880 L385,985", 54), R(355, 975, 62, 36, rx=12),
         tube("M600,880 L608,985", 54), R(578, 975, 62, 36, rx=12),
         # woolly neck (short and chunky)
-        P("M585,750 Q595,620 605,470 L725,470 Q725,620 710,760 Z"),
+        scallop_poly([(585, 760), (580, 690), (585, 620), (595, 550), (612, 480), (660, 460), (712, 480),
+                      (722, 550), (722, 620), (718, 690), (712, 760)], bump=16),
         # ears
         P("M585,300 Q550,170 595,140 Q630,200 630,290 Z"), P("M596,280 Q584,195 600,172 Q614,215 616,280 Z", sw=SWD - 3),
         P("M745,300 Q780,170 735,140 Q700,200 700,290 Z"), P("M734,280 Q746,195 730,172 Q716,215 714,280 Z", sw=SWD - 3),
@@ -356,7 +383,7 @@ def wizard_owl():
         # arched window with moon and stars
         P("M180,760 L180,330 Q180,140 360,140 Q540,140 540,330 L540,760 Z"),
         Ln("M360,140 L360,760 M180,440 L540,440", sw=SWD),
-        moon(270, 280, 50), star(450, 240, 24), star(450, 560, 18), star(260, 600, 22),
+        moon_c(270, 280, 50), star(450, 240, 24), star(450, 560, 18), star(260, 600, 22),
         # shelf with candle
         R(680, 560, 260, 26, rx=8),
         R(720, 470, 40, 90, rx=6), P("M740,470 Q720,440 740,410 Q760,440 740,470 Z", sw=SWD),
@@ -391,7 +418,7 @@ def wizard_owl():
         # wizard hat
         P("M330,480 Q430,330 470,200 Q500,120 600,90 Q560,170 580,280 Q600,400 670,480 Z"),
         E(500, 485, 210, 38),
-        star(470, 380, 24), star(560, 300, 18), moon(520, 420, 20),
+        star(470, 380, 24), star(560, 300, 18), moon_c(520, 420, 20),
     ]
     return page(items)
 
@@ -477,7 +504,7 @@ def bunnycorn():
 
 def puppycorn():
     items = [
-        moon(500, 150, 60),
+        moon_c(500, 150, 60),
         star(160, 160, 26), star(320, 110, 18), star(640, 110, 22), star(760, 150, 16), star(930, 330, 18),
         # shooting-star trail to the star in its mouth
         Ln("M120,330 Q400,250 620,430", sw=SWD).replace('stroke-linecap', 'stroke-dasharray="4 26" stroke-linecap'),

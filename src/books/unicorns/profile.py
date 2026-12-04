@@ -57,8 +57,8 @@ def title_art():
 
 
 def belongs_art():
-    return (unicorn("sit", x=PW/2 - 170, y=1000, s=0.36, flip=True) +
-            unicorn("stand", x=PW/2 + 170, y=1000, s=0.36))
+    return (unicorn("sit", x=PW/2 - 170, y=905, s=0.32, flip=True) +
+            unicorn("stand", x=PW/2 + 170, y=905, s=0.32))
 
 
 def welcome_art():

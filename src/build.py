@@ -82,7 +82,7 @@ def p_title():
     b = [hollow(PW/2, 190, PR.COVER_LINE1, 70, sw=4),
          hollow(PW/2, 330, PR.COVER_WORD, big, sw=6),
          hollow(PW/2, 440, PR.COVER_LINE3, 84, sw=4),
-         t(PW/2, 520, K.SUBTITLE, 30, family="Nunito", weight=700),
+         t(PW/2, 520, K.SUBTITLE, min(30, 1250 / max(len(K.SUBTITLE), 1)), family="Nunito", weight=700),
          PR.title_art(),
          t(PW/2, 1010, K.AUTHOR, 26, family="Nunito", weight=700)]
     return page_svg("".join(b))
