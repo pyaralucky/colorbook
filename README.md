@@ -9,6 +9,7 @@ A series of original children's colouring books (ages 3–8), produced as print-
 | 3 | **My First Big Vehicle Colouring Book**: *50 Cute and Easy Vehicles to Colour* | `output/vehicles/` | [docs/vehicles/PUBLISHING_GUIDE.md](docs/vehicles/PUBLISHING_GUIDE.md) |
 | 4 | **My First Big Unicorn Colouring Book**: *50 Cute and Easy Unicorns and Magical Friends to Colour* | `output/unicorns/` | [docs/unicorns/PUBLISHING_GUIDE.md](docs/unicorns/PUBLISHING_GUIDE.md) |
 | 5 | **My First Big Christmas Colouring Book**: *50 Cute and Easy Christmas Pictures to Colour* | `output/christmas/` | [docs/christmas/PUBLISHING_GUIDE.md](docs/christmas/PUBLISHING_GUIDE.md) |
+| 6 | **My First Big Ocean Colouring Book**: *50 Cute and Easy Sea Animals to Colour* (AI-assisted art) | `output/ocean/` | [docs/ocean/PUBLISHING_GUIDE.md](docs/ocean/PUBLISHING_GUIDE.md) |
 
 Each publishing kit has the listing description, keywords, categories, age range, pricing and royalty, and a step-by-step KDP checklist.
 
@@ -51,9 +52,13 @@ Each publishing kit has the listing description, keywords, categories, age range
 
 **Book 5, Christmas:** 10 Santa and friends, 10 winter animals, 10 treats and decorations, 10 snowy fun and 10 Christmas morning pages, each with a holiday message. Traditional folklore only: no trademarked characters and no religious scenes. Full list in `src/books/christmas/TITLES.md`.
 
+**Book 6, Ocean:** 10 coral reef fish, 10 big sea animals, 10 seashore and rock pool pages, 10 polar and deep sea pages and 10 under-the-sea fun scenes, each with a fun fact. **The art in this book was generated with Higgsfield (GPT Image 2.6)** and traced to vector line art; KDP's AI disclosure must be answered "Yes" for images. Page briefs and facts are in `src/books/ocean/pages.py`.
+
 ## How the art is made
 
-Every illustration is original vector line art written as code, built from the shared toolkit in `src/lib.py`. No image-generation model, clip art or third-party artwork was used. This guarantees pure black outlines on white, with no grey, gradients or text inside the art, thick consistent lines, and infinite print resolution.
+**Books 1–5:** every illustration is original vector line art written as code, built from the shared toolkit in `src/lib.py`. No image-generation model, clip art or third-party artwork was used. This guarantees pure black outlines on white, with no grey, gradients or text inside the art, thick consistent lines, and infinite print resolution.
+
+**Book 6 (Ocean):** line art generated with Higgsfield (GPT Image 2.6) from the briefs in `src/books/ocean/pages.py`, stored as 1-bit PNGs in `src/books/ocean/art/`, and traced to pure black vector paths at build time by `src/linetrace.py`. Cover characters are Higgsfield colourings of the same line art (`art/colour/`).
 
 Fonts: **Fredoka** and **Nunito** (SIL Open Font License; licence files in `fonts/`). The licence permits embedding them in commercial PDFs.
 
@@ -72,6 +77,8 @@ src/
   books/vehicles/   profile.py + veh_*.py + veh_common.py + cover_chars.py + TITLES.md
   books/unicorns/   profile.py + mag_*.py + mag_common.py + cover_chars.py + TITLES.md
   books/christmas/  profile.py + xmas_*.py + xmas_common.py + cover_chars.py + TITLES.md
+  books/ocean/      profile.py + pages.py (briefs) + ocean_*.py + ai_art.py + art/ (Higgsfield line art)
+  linetrace.py      bitmap line art -> pure black vector paths
 ```
 
 ## Rebuilding
@@ -101,6 +108,11 @@ BOOK=unicorns python build.py && BOOK=unicorns python qc.py
 ```bash
 cd src
 BOOK=christmas python build.py && BOOK=christmas python qc.py
+```
+
+```bash
+cd src
+BOOK=ocean python build.py && BOOK=ocean python qc.py
 ```
 
 To change the author or imprint name, edit `AUTHOR` in `src/books/<book>/profile.py` and rebuild.

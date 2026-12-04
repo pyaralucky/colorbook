@@ -141,13 +141,13 @@ def back_cover(Wb, Hc, thumbs):
         out.append(text(cx, b + 215 + i * 40, l, 30, family="Nunito", weight=700, fill=NAVY))
     # thumbnails
     tw, th = 220, 253
-    pos = [(cx - 250, b + 420, -6), (cx, b + 400, 3), (cx + 250, b + 425, -3)]
+    pos = [(cx - 250, b + 445, -6), (cx, b + 428, 3), (cx + 250, b + 450, -3)]
     for (tx, ty, rot), svg in zip(pos, thumbs):
         card = (R(-tw/2 - 12, -th/2 - 12, tw + 24, th + 24, rx=14, fill=A.WHITE, sw=6) +
                 embed_svg(svg, -tw/2, -th/2, tw, th))
         out.append(G(card, tx, ty, 1.0, rot=rot))
     bullets = PR.BACK_BULLETS
-    by = b + 620
+    by = b + 640
     for i, t in enumerate(bullets):
         y = by + i * 46
         out.append(G(A.flower_c(A.PINK if i % 2 else A.ORANGE), x0 + 120, y - 10, 0.45))
