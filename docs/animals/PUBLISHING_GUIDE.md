@@ -13,7 +13,7 @@ Everything needed to list and publish the paperback on Amazon KDP (Amazon.com an
 | Subtitle | **50 Cute and Easy Animals to Colour** |
 | Series | *(optional)* My First Big Colouring Books, #1 |
 | Edition | 1 |
-| Author / contributor | Your name or imprint. Set `AUTHOR` in `src/config.py` and rebuild so the cover, spine and copyright page match |
+| Author / contributor | Your name or imprint. Set `AUTHOR` in `src/books/animals/profile.py` and rebuild so the cover, spine and copyright page match |
 | Primary audience | Not sexually explicit; reading age **3 to 8** |
 | Age range | **3 – 8 years** |
 | Grade range | **Preschool – Grade 3** |
@@ -21,7 +21,7 @@ Everything needed to list and publish the paperback on Amazon KDP (Amazon.com an
 | Low-content book | **No.** A 50-illustration colouring book is regular content. KDP's low-content designation is for journals and planners and gives no ISBN. Use a free KDP ISBN so the book is distributed normally. |
 
 ### Title tip
-Amazon.com shoppers search "**coloring**" (US spelling) and Amazon.in shoppers use both spellings. The title keeps the British "Colouring", and the keywords below cover "coloring". Optionally, for the US market, you can retitle to *My First Big Animal Coloring Book: 50 Cute and Easy Animals to Color*. Change `TITLE`/`SUBTITLE` in `src/config.py`, and replace "Colour" in the cover and page text, before rebuilding.
+Amazon.com shoppers search "**coloring**" (US spelling) and Amazon.in shoppers use both spellings. The title keeps the British "Colouring", and the keywords below cover "coloring". Optionally, for the US market, you can retitle to *My First Big Animal Coloring Book: 50 Cute and Easy Animals to Color*. Change `TITLE`/`SUBTITLE` in `src/books/animals/profile.py`, and replace "Colour" in the cover and page text, before rebuilding.
 
 ---
 
@@ -80,8 +80,8 @@ Alternates: *Children's Books › Early Learning › Basic Concepts › Animals*
 | Bleed | **No bleed** (all art sits ≥ 0.6 in inside the trim) |
 | Cover finish | **Matte** (premium feel, less glare) or Glossy (brighter colours). Both work. |
 | Page count | **108 pages** |
-| Interior file | `output/interior.pdf` (8.5 x 11 in pages, vector art, fonts embedded) |
-| Cover file | `output/cover.pdf` (**17.4932 x 11.25 in**, spine 0.2432 in, 0.125 in bleed) |
+| Interior file | `output/animals/interior.pdf` (8.5 x 11 in pages, vector art, fonts embedded) |
+| Cover file | `output/animals/cover.pdf` (**17.4932 x 11.25 in**, spine 0.2432 in, 0.125 in bleed) |
 | Spine | 108 × 0.002252 in = 0.2432 in; spine text allowed (≥ 79 pages) |
 | Barcode | Left clear: 2 x 1.2 in white box, lower right of the back cover; KDP prints the ISBN barcode there |
 
@@ -100,7 +100,7 @@ $1.00 fixed + 108 × $0.017 = **≈ $2.84 per copy**
 |---|---|---|
 | $7.99 | 50 % | $4.00 − $2.84 = **$1.16** |
 | $8.99 | 50 % | $4.50 − $2.84 = **$1.66** |
-| **$9.99 (recommended)** | 60 % | $5.99 − $2.84 = **$3.15** |
+| **$9.99 (recommended)** | 60 % | $5.99 − $2.84 = **$3.16** |
 | $10.99 | 60 % | $6.59 − $2.84 = **$3.75** |
 
 **Recommendation:** list at **$9.99**. It unlocks the 60 % rate, nearly doubling the royalty compared with $8.99, and it's competitive for a large-format 50-page book. For a launch push you can run at $8.99 for the first 2–3 weeks, then move to $9.99.
@@ -116,9 +116,9 @@ Expanded Distribution (bookstores/libraries) pays a lower rate. It's optional; e
 ## 7. Publishing checklist
 
 **Before upload**
-- [ ] Set `AUTHOR` in `src/config.py` to your real name or imprint, then run `python build.py && python qc.py` from `src/`
-- [ ] Confirm `output/QC_REPORT.md` shows all checks PASS
-- [ ] Flip through `output/interior.pdf` and look at `output/cover_preview.png`
+- [ ] Set `AUTHOR` in `src/books/animals/profile.py` to your real name or imprint, then run `python build.py && python qc.py` from `src/`
+- [ ] Confirm `output/animals/QC_REPORT.md` shows all checks PASS
+- [ ] Flip through `output/animals/interior.pdf` and look at `output/animals/cover_preview.png`
 
 **KDP: Paperback Details**
 - [ ] Title, subtitle, author exactly as printed on the cover
@@ -129,8 +129,8 @@ Expanded Distribution (bookstores/libraries) pays a lower rate. It's optional; e
 **KDP: Paperback Content**
 - [ ] Get a free KDP ISBN (or use your own)
 - [ ] Print options: Black & white interior, White paper, 8.5 x 11 in, **No bleed**, Matte or Glossy cover
-- [ ] Upload `output/interior.pdf`
-- [ ] Upload `output/cover.pdf` (choose "Upload a cover you already have")
+- [ ] Upload `output/animals/interior.pdf`
+- [ ] Upload `output/animals/cover.pdf` (choose "Upload a cover you already have")
 - [ ] Launch Previewer: check that every colouring page has a blank back, nothing is flagged outside margins, and the barcode area is clear
 - [ ] Confirm the spine width KDP shows equals 0.2432 in for 108 pages (if KDP reports a different page count, rebuild)
 
@@ -141,14 +141,14 @@ Expanded Distribution (bookstores/libraries) pays a lower rate. It's optional; e
 
 **After publishing**
 - [ ] Add the book to Amazon Author Central
-- [ ] Upload interior preview images (from `output/illustrations/png/`) to A+ Content and the listing
+- [ ] Upload interior preview images (from `output/animals/illustrations/png/`) to A+ Content and the listing
 - [ ] Consider Amazon Ads (sponsored products) on keywords: "animal coloring book toddler", "coloring book ages 3-5", etc.
 
 ---
 
 ## 8. Commercial notes
 
-- **Thumbnail appeal:** The front cover uses a huge rainbow "ANIMAL" word and five big-faced characters on a sky-blue and green background, so it stays readable at Amazon's small thumbnail size. Check `output/front_cover.png` scaled down.
+- **Thumbnail appeal:** The front cover uses a huge rainbow "ANIMAL" word and five big-faced characters on a sky-blue and green background, so it stays readable at Amazon's small thumbnail size. Check `output/animals/front_cover.png` scaled down.
 - **Parent appeal:** The age badge, the "50 Cute and Easy Animals" ribbon, single-sided pages and the certificate page are the purchase triggers parents look for.
 - **Educational value:** Animal names on every page support early reading, and the welcome page gives grown-ups conversation prompts.
 - **Series potential:** Reuse `src/lib.py` and the build pipeline for follow-ups such as *My First Big Dinosaur Colouring Book* or *My First Big Vehicles Colouring Book*.

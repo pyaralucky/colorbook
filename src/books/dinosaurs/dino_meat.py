@@ -274,10 +274,22 @@ def baryonyx():
         head(175, -250, 1.35, snout=80, mouth="open",
              extra=[P("M-10,-100 Q20,-135 50,-104 Z", sw=SWD)]),
     ]
+    def reed(x, y, h=150, s=1.0):
+        return G([Ln(f"M0,0 Q6,{-h/2} 0,{-h}", sw=SWD), E(2, -h - 22, 12, 30, sw=SWD),
+                  P(f"M0,{-h*0.3} Q34,{-h*0.6} 40,{-h*0.75} Q20,{-h*0.5} 0,{-h*0.4} Z", sw=SWD - 2)], x, y, s)
     water = [
-        P("M40,800 q55,-24 110,0 q55,24 110,0 q55,-24 110,0 q55,24 110,0 q55,-24 110,0 "
-          "q55,24 110,0 q55,-24 110,0 q55,24 110,0 L920,1040 Q920,1080 880,1080 L80,1080 Q40,1080 40,1040 Z"),
-        waves(900, 100, 900, amp=14, n=5), waves(1000, 120, 880, amp=14, n=5),
+        # white water body hides the dinosaur's lower half (no outline)
+        '<path d="M30,805 q55,-22 110,0 q55,22 110,0 q55,-22 110,0 q55,22 110,0 q55,-22 110,0 '
+        'q55,22 110,0 q55,-22 110,0 q55,22 110,0 q55,-22 110,0 L970,1090 L30,1090 Z" fill="#fff"/>',
+        # water surface
+        Ln("M60,805 q55,-22 110,0 q55,22 110,0 q55,-22 110,0 q55,22 110,0 q55,-22 110,0 "
+           "q55,22 110,0 q55,-22 110,0 q55,22 110,0", sw=SW),
+        waves(895, 140, 520, amp=12, n=3), waves(905, 600, 880, amp=12, n=2),
+        waves(975, 230, 760, amp=12, n=4),
+        # near bank (curved, open at the sides)
+        Ln("M40,1060 Q260,1010 480,1030 Q720,1050 960,1005", sw=SW),
+        rock(150, 1045, 0.8), rock(820, 1030, 0.6), pebble(470, 1060, 0.9),
+        reed(90, 800, 160), reed(130, 805, 120), reed(900, 800, 150), reed(860, 805, 110),
     ]
     splash = [
         P("M330,800 Q300,720 345,728 Q350,668 382,716 Q410,656 422,724 Q462,694 452,800 Z", sw=SWD),
@@ -285,7 +297,8 @@ def baryonyx():
         bubble(300, 650, 14), bubble(760, 620, 14), bubble(820, 700, 10), bubble(240, 730, 10),
     ]
     scene = [sun(830, 140, 55), cloud(220, 140, 0.9), cloud(520, 90, 0.55),
-             rock(860, 805, 0.9), fern(110, 800, 0.8)]
+             Ln("M40,770 Q200,740 330,760 M660,760 Q800,735 960,765", sw=SW),   # far bank
+             fern(200, 770, 0.8), fern(820, 770, 0.8, flip=True)]
     return page(scene + [G(dino, 470, 720, 1.0)] + water + splash)
 
 
@@ -333,29 +346,32 @@ def dilophosaurus():
 
 
 def compsognathus():
-    """Little Compsognathus chasing a bug."""
+    """Tiny Compsognathus mid-leap (facing left) after a bug, among towering ferns."""
     dino = [
-        tube("M40,110 L-30,220", 52), foot(-50, 240, 0.75),
-        body(nx=165, ny=-190, nw=60, tx=-420, ty=-40, curl=-30),
-        belly(80, 50, 70, 75),
-        E(-20, 70, 80, 95, rot=-20), tube("M10,130 L90,215", 58), foot(115, 238, 0.85),
-        arm("M150,10 Q200,-20 220,-60"), claws(218, -62, -70),
-        head(190, -235, 1.3, mouth="o", eyes="up", snout=20, hy=0.88),
+        # far leg tucked up under the body
+        tube("M40,110 Q100,160 60,205", 44), foot(70, 220, 0.6),
+        body(nx=165, ny=-200, nw=52, tx=-430, ty=-110, curl=-10),
+        belly(80, 50, 64, 70),
+        # near leg stretched back (pushing off)
+        E(-20, 70, 72, 86, rot=-20), tube("M-10,130 L-120,215", 50), foot(-140, 232, 0.65),
+        arm("M150,10 Q195,-25 215,-70", 24), claws(213, -72, -70),
+        head(190, -240, 1.25, rot=-25, mouth="o", eyes="up", snout=25, hy=0.82),
     ]
     bug = [G([E(0, 0, 20, 42, rot=90), C(-48, 0, 17),
               E(-10, -32, 36, 17, rot=-20, sw=SWD), E(22, -32, 36, 17, rot=20, sw=SWD),
               Ln("M-58,-12 Q-68,-36 -78,-38 M-50,-14 Q-52,-40 -58,-46", sw=SWD - 3),
-              Dot(-52, -4, 4)], 860, 150, 1.4, rot=-10)]
-    trail = [Ln("M800,190 Q760,230 730,200 Q700,170 660,200", sw=SWD - 2)]
+              Dot(-52, -4, 4)], 150, 140, 1.3, rot=10, flip=True)]
+    trail = [Ln("M215,180 Q250,230 280,200 Q310,170 330,215", sw=SWD - 2)]
+    leap = [Ln("M760,925 Q740,870 690,850", sw=SWD - 1), Ln("M810,925 Q795,880 755,862", sw=SWD - 1)]
     scene = [
-        sun(160, 140, 55), cloud(470, 120, 0.7),
-        ground(930),
-        fern(890, 935, 1.2, flip=True), fern(110, 935, 1.1),
-        mushroom(770, 935, 1.0),
-        pebble(340, 1010), grass(560, 1030), grass(760, 1040),
-        flower(450, 1000, 0.7, stem=0),
+        sun(830, 130, 55), cloud(560, 100, 0.7),
+        fern(90, 935, 2.4), fern(930, 935, 2.2, flip=True),
+        tulip(300, 845, 1.3), flower(250, 650, 1.3, stem=220),
+        ground(935),
+        E(560, 960, 110, 16, fill="none", sw=SWD - 2),   # little shadow on the ground
+        pebble(380, 1020), grass(620, 1040), grass(250, 1040), flower(470, 1010, 0.7, stem=0),
     ]
-    return page(scene + trail + bug + [G(dino, 470, 660, 1.0)])
+    return page(scene + trail + bug + leap + [G(dino, 560, 600, 0.95, flip=True)])
 
 
 def troodon():

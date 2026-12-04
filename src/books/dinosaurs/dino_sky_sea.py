@@ -390,16 +390,136 @@ def liopleurodon():
     return page(scene + l_)
 
 
+# ======================================================================
+# Redrawn pages (coordinator pass): one smooth silhouette per creature,
+# species-correct heads, creature filling most of the page.
+# ======================================================================
+
+def _teeth_row(x0, x1, y, n, h=12, up=False):
+    out = []
+    w = (x1 - x0) / n
+    for i in range(n):
+        a = x0 + i * w
+        tip = y - h if up else y + h
+        out.append(P(f"M{a + w*0.2:.1f},{y} L{a + w*0.5:.1f},{tip} L{a + w*0.8:.1f},{y} Z", sw=SWD - 3))
+    return "".join(out)
+
+
+def pteranodon_v2():
+    def wing(flip=False):
+        w = [P("M468,560 Q380,470 255,420 Q170,450 70,540 Q160,548 205,590 Q280,592 320,640 "
+               "Q400,640 468,690 Z"),
+             Ln("M460,566 Q370,490 262,430", sw=SWD - 2),
+             Ln("M255,420 Q246,392 226,384 M255,420 Q236,404 214,404", sw=SWD - 1)]
+        return G(w, 1000, 0, 1.0, flip=True) if flip else "".join(w)
+    head = [
+        P("M478,400 Q420,320 300,280 Q380,350 452,440 Z"),                      # swept-back crest
+        P("M440,445 Q438,382 500,374 Q545,370 566,396 L800,446 Q730,476 566,474 "
+          "Q505,486 468,474 Q440,464 440,445 Z"),                             # head + long beak
+        Ln("M566,452 Q680,456 770,450", sw=SWD - 2),                          # beak line
+        smile(536, 452, 18, 10), eye(506, 416, 1.15), cheek(478, 448, 0.8),
+    ]
+    body = [
+        wing(), wing(True),
+        P("M500,470 Q578,480 582,600 Q576,712 500,730 Q424,712 418,600 Q422,480 500,470 Z"),
+        E(500, 615, 44, 74, sw=SWD),
+        E(468, 744, 22, 14), E(532, 744, 22, 14),
+    ]
+    scene = [sun(150, 150, 55), cloud(780, 150, 0.9), cloud(560, 230, 0.55),
+             ground(980), palm(150, 990, 0.85), palm(860, 995, 0.75),
+             grass(360, 1035), grass(640, 1040)]
+    return page(scene + body + head)
+
+
+def quetzalcoatlus_v2():
+    far_arm = P("M470,652 Q540,720 550,800 Q560,880 580,948 L632,948 Q620,870 610,790 Q598,700 530,636 Z")
+    hind_far = P("M320,740 Q290,820 300,860 Q318,900 314,950 L366,950 Q372,900 358,860 Q348,820 380,760 Z")
+    body = P("M300,720 Q290,620 400,600 Q500,585 560,640 Q600,700 540,770 Q440,800 330,780 Q300,760 300,720 Z")
+    neck = P("M478,684 Q540,470 668,326 L752,368 Q640,490 612,692 Z")
+    near_arm = P("M540,650 Q612,720 622,800 Q632,880 652,948 L708,948 Q692,870 682,790 Q670,700 602,636 Z")
+    flap = P("M560,650 L630,820 Q520,760 440,640 Z", sw=SWD)
+    hind = P("M372,744 Q342,822 352,862 Q372,902 368,952 L422,952 Q426,902 412,862 Q402,822 442,764 Z")
+    crest = P("M700,300 Q650,230 580,212 Q630,270 682,322 Z")
+    head = P("M650,338 Q652,276 716,270 Q760,268 784,300 L960,388 Q890,398 784,370 "
+             "Q742,378 704,370 Q656,362 650,338 Z")
+    feet = [E(320, 958, 34, 13), E(400, 960, 36, 14), E(565, 956, 38, 13), E(670, 956, 40, 14)]
+    face = [Ln("M784,334 Q870,360 950,386", sw=SWD - 2), smile(752, 336, 16, 9),
+            eye(714, 306, 1.1), cheek(690, 340, 0.75)]
+    scene = [sun(860, 140, 55), cloud(470, 120, 0.8), volcano(150, 980, 0.62), smoke(150, 800, 0.6),
+             ground(985), grass(780, 1040), grass(240, 1045), flower(880, 1015, 0.7, stem=0)]
+    return page(scene + [far_arm, hind_far, crest, neck, body, flap, hind, near_arm, head] + feet + face)
+
+
+def rhamphorhynchus_v2():
+    far_wing = P("M430,610 Q350,690 256,766 Q228,752 246,724 Q282,712 290,690 Q330,680 336,652 Q366,640 380,600 Z")
+    tail = P("M392,604 Q270,660 156,724 L166,742 Q282,684 402,628 Z", sw=SWD)
+    vane = P("M162,732 L104,702 L80,752 L136,780 Z")
+    near_wing = [P("M455,545 Q380,440 300,330 Q236,300 196,324 Q236,372 256,414 Q300,430 302,466 Q342,482 342,520 Q374,540 372,600 Z"),
+                 Ln("M448,548 L306,346", sw=SWD - 2),
+                 Ln("M300,330 Q300,300 284,288 M300,330 Q284,312 262,310", sw=SWD - 1)]
+    body = P("M380,600 Q384,530 470,522 Q560,518 572,572 Q570,630 480,642 Q396,648 380,600 Z")
+    head = P("M540,548 Q538,494 592,488 Q626,486 646,504 L820,544 Q740,568 646,562 "
+             "Q596,576 564,570 Q540,566 540,548 Z")
+    teeth = _teeth_row(650, 800, 552, 6, 11)
+    face = [Ln("M646,552 L812,548", sw=SWD - 2), eye(588, 518, 1.1), cheek(566, 548, 0.7)]
+    legs = [Ln("M450,640 L436,690 M490,640 L486,692", sw=SWD), E(430, 696, 16, 9), E(482, 698, 16, 9)]
+    catch = G(fish(0, 0, 1.25), 846, 568, 1.0, rot=80)
+    scene = [sun(160, 150, 55), cloud(760, 150, 0.85), cloud(520, 250, 0.5),
+             waves(900, 60, 940, 18, 8), waves(970, 90, 910, 16, 7), fish(300, 1040, 0.9), bubble(700, 1035, 14),
+             splash(846, 900, 0.7)]
+    return page(scene + [far_wing, tail, vane] + near_wing + [body] + legs + [head, teeth] + face + [catch])
+
+
+def dimorphodon_v2():
+    cliff = [P("M60,1060 L60,730 Q120,700 220,705 L560,705 Q610,712 622,770 L650,1060 Z"),
+             Ln("M150,800 Q200,790 260,810 M380,880 Q430,870 500,890 M200,960 Q260,950 300,975", sw=SWD - 2)]
+    sea = [waves(860, 660, 940, 16, 3), waves(930, 660, 940, 16, 3), waves(1000, 660, 940, 16, 3)]
+    tail = [P("M300,640 Q200,610 120,560 L112,578 Q200,632 300,664 Z", sw=SWD),
+            P("M118,568 L70,540 L72,600 Z")]
+    legs = [P("M350,660 L344,700 L380,700 L384,660 Z", sw=SWD), P("M420,660 L418,700 L452,700 L454,660 Z", sw=SWD),
+            E(360, 706, 30, 11), E(436, 706, 30, 11)]
+    body = P("M290,610 Q300,520 400,515 Q500,512 500,600 Q496,680 400,685 Q300,688 290,610 Z")
+    wing = P("M330,560 Q250,600 268,690 Q330,662 392,612 Q372,576 330,560 Z", sw=SWD)
+    neck = P("M420,560 Q410,500 460,488 L500,540 Q470,580 440,600 Z")
+    head = P("M430,520 Q414,404 510,392 Q574,388 604,424 L720,466 Q712,526 630,548 "
+             "Q566,566 506,560 Q440,558 430,520 Z")
+    face = [Ln("M604,470 Q656,490 716,476", sw=SWD - 1), _teeth_row(616, 700, 476, 4, 11),
+            Ln("M604,424 Q614,446 604,470", sw=SWD - 2),
+            eye(512, 454, 1.35), cheek(486, 506, 0.85)]
+    scene = [sun(820, 150, 60), cloud(260, 150, 0.9), cloud(560, 250, 0.55), fish(800, 1030, 1.0)]
+    return page(scene + cliff + sea + tail + legs + [body, wing, neck, head] + face)
+
+
+def elasmosaurus_v2():
+    neck = P("M388,886 C296,700 470,520 302,342 L394,306 C562,520 422,700 524,870 Z")
+    head = P("M290,322 Q270,262 330,247 Q382,240 404,266 L486,288 Q476,318 404,324 "
+             "Q340,348 300,338 Z")
+    face = [Ln("M406,300 Q440,306 478,300", sw=SWD - 2), smile(380, 304, 14, 8), Dot(470, 285, 5),
+            eye(344, 284, 1.05), cheek(326, 312, 0.7)]
+    body = P("M380,890 Q404,786 600,780 Q790,786 820,890 Z")
+    tail = P("M800,880 Q860,860 920,890 Q860,896 810,892 Z", sw=SWD)
+    flipper_back = paddle(760, 850, 170, 70, rot=-40)
+    flipper_front = paddle(470, 860, 150, 64, rot=200)
+    spots = [C(560, 830, 16, sw=SWD - 2), C(640, 820, 12, sw=SWD - 2), C(700, 845, 14, sw=SWD - 2)]
+    water = [f'<rect x="60" y="890" width="880" height="200" fill="#fff"/>',
+             waves(890, 60, 940, 18, 8), waves(960, 90, 910, 16, 7), waves(1030, 60, 940, 16, 8)]
+    scene = [sun(820, 150, 60), cloud(560, 130, 0.85), cloud(800, 330, 0.55), fish(230, 1000, 1.0),
+             fish(760, 1065, 0.85, flip=True), bubble(330, 1060, 13)]
+    motion = Ln("M880,760 Q900,740 910,710 M860,740 Q876,720 880,696", sw=SWD - 2)
+    return page([scene[0], scene[1], scene[2]] + [flipper_front, flipper_back, neck, head, body, tail] + spots +
+                face + water + scene[3:] + [motion])
+
+
 ITEMS = [
-    ("Pteranodon Flies High", pteranodon,
+    ("Pteranodon Flies High", pteranodon_v2,
      "Pteranodon was a flying reptile, not a dinosaur."),
-    ("Quetzalcoatlus Over the Volcano", quetzalcoatlus,
+    ("Quetzalcoatlus Over the Volcano", quetzalcoatlus_v2,
      "Quetzalcoatlus was as tall as a giraffe!"),
-    ("Rhamphorhynchus Catches a Fish", rhamphorhynchus,
+    ("Rhamphorhynchus Catches a Fish", rhamphorhynchus_v2,
      "Rhamphorhynchus had a long tail with a diamond tip."),
     ("Archaeopteryx on a Branch", archaeopteryx,
      "Archaeopteryx had feathers, wings and teeth."),
-    ("Dimorphodon Sits on a Cliff", dimorphodon,
+    ("Dimorphodon Sits on a Cliff", dimorphodon_v2,
      "Dimorphodon had a big head and two kinds of teeth."),
     ("Plesiosaurus Swims Along", plesiosaurus,
      "Plesiosaurus swam with four big flippers."),
@@ -407,7 +527,7 @@ ITEMS = [
      "Mosasaurus was a giant sea lizard."),
     ("Ichthyosaurus Jumps the Waves", ichthyosaurus,
      "Ichthyosaurus was shaped a lot like a dolphin."),
-    ("Elasmosaurus Says Hi", elasmosaurus,
+    ("Elasmosaurus Says Hi", elasmosaurus_v2,
      "Elasmosaurus had a super long neck."),
     ("Liopleurodon in the Deep Sea", liopleurodon,
      "Liopleurodon had a huge head and strong jaws."),

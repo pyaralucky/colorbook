@@ -57,7 +57,7 @@ def title_art():
 
 
 def belongs_art():
-    return (G(bw(D.brachio()), PW/2 + 10, 800, 0.42) +
+    return (G(bw(D.brachio()), PW/2 + 150, 875, 0.38) +
             f'<rect x="100" y="900" width="{PW - 200}" height="120" fill="#fff"/>' +
             Ln(f"M110,900 Q{PW/2},870 {PW-110},900", sw=SW) +
             G(bw(D.stego()), 230, 850, 0.38) + G(bw(D.egg_baby()), PW - 230, 860, 0.42))
