@@ -1,0 +1,51 @@
+number,category,title,interior_page
+1,Butterflies and Moths,"Monarch Butterfly on a Flower",7
+2,Butterflies and Moths,"Swallowtail Sips Nectar",9
+3,Butterflies and Moths,"Peacock Butterfly Shows Its Eyespots",11
+4,Butterflies and Moths,"Morpho Butterfly in the Rainforest",13
+5,Butterflies and Moths,"Painted Lady Flutters By",15
+6,Butterflies and Moths,"Cabbage White in the Vegetable Patch",17
+7,Butterflies and Moths,"Luna Moth Under the Moon",19
+8,Butterflies and Moths,"Atlas Moth Spreads Its Wings",21
+9,Butterflies and Moths,"Caterpillar Munches a Leaf",23
+10,Butterflies and Moths,"Chrysalis Hangs From a Twig",25
+11,Garden Bugs,"Ladybird on a Leaf",27
+12,Garden Bugs,"Snail Takes a Slow Walk",29
+13,Garden Bugs,"Worm Wiggles Out of the Soil",31
+14,Garden Bugs,"Ant Carries a Crumb",33
+15,Garden Bugs,"Grasshopper Jumps High",35
+16,Garden Bugs,"Spider Spins a Web",37
+17,Garden Bugs,"Slug After the Rain",39
+18,Garden Bugs,"Woodlouse Rolls Into a Ball",41
+19,Garden Bugs,"Centipede Counts Its Legs",43
+20,Garden Bugs,"Millipede Curls Up",45
+21,Buzzing and Flying Bugs,"Bee Visits the Flowers",47
+22,Buzzing and Flying Bugs,"Bumblebee Naps in a Flower",49
+23,Buzzing and Flying Bugs,"Dragonfly Over the Pond",51
+24,Buzzing and Flying Bugs,"Firefly Lights Up the Night",53
+25,Buzzing and Flying Bugs,"Hoverfly Hovers by a Daisy",55
+26,Buzzing and Flying Bugs,"Damselfly on a Reed",57
+27,Buzzing and Flying Bugs,"Beehive Full of Honey",59
+28,Buzzing and Flying Bugs,"Cicada Sings in the Tree",61
+29,Buzzing and Flying Bugs,"Cricket Plays a Tune",63
+30,Buzzing and Flying Bugs,"Stag Beetle Takes Flight",65
+31,Bugs Around the World,"Praying Mantis Says Hello",67
+32,Bugs Around the World,"Stick Insect Hides on a Branch",69
+33,Bugs Around the World,"Leaf Insect in Disguise",71
+34,Bugs Around the World,"Rhinoceros Beetle Lifts a Leaf",73
+35,Bugs Around the World,"Tarantula Waves Hello",75
+36,Bugs Around the World,"Jewel Beetle Shines in the Sun",77
+37,Bugs Around the World,"Termite Mound in the Savanna",79
+38,Bugs Around the World,"Orchid Mantis Among the Flowers",81
+39,Bugs Around the World,"Weevil With a Long Nose",83
+40,Bugs Around the World,"Dung Beetle Rolls a Ball",85
+41,Bug Friends Fun,"Bug Hotel in the Garden",87
+42,Bug Friends Fun,"Tea Party With Bug Friends",89
+43,Bug Friends Fun,"Picnic Visitors",91
+44,Bug Friends Fun,"Explorer With a Magnifying Glass",93
+45,Bug Friends Fun,"Flower Garden Friends",95
+46,Bug Friends Fun,"Rainy Day Under a Mushroom",97
+47,Bug Friends Fun,"Underground Ant Tunnels",99
+48,Bug Friends Fun,"Pond Life",101
+49,Bug Friends Fun,"Music Band of Bugs",103
+50,Bug Friends Fun,"Goodnight, Little Bugs",105

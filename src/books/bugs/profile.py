@@ -51,7 +51,7 @@ PW, PH = 850, 1100
 
 
 def title_art():
-    return (butterfly_c(PW/2, 965, 0.62) + ladybird(170, 965, 0.5) + snail(PW - 170, 965, 0.45))
+    return (butterfly_c(PW/2, 965, 0.62) + ladybird(150, 965, 0.42) + snail(PW - 150, 965, 0.42))
 
 
 def belongs_art():
@@ -59,7 +59,7 @@ def belongs_art():
 
 
 def welcome_art():
-    return (caterpillar(185, 640, 0.36) + butterfly_c(PW/2, 645, 0.38) + bee(PW - 175, 640, 0.36))
+    return (caterpillar(215, 640, 0.3) + butterfly_c(PW/2, 645, 0.38) + bee(PW - 175, 640, 0.36))
 
 
 def cert_art():

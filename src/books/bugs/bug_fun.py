@@ -220,8 +220,8 @@ def explorer():
            Ln("M-112,-88 Q0,-70 112,-88", sw=SWD))
     it = [Ln("M40,1000 Q500,975 960,1000", sw=SW)]
     it.append(big_leaf(760, 1000, 0.9, rot=48))
-    it.append(ladybird(790, 915, 0.16, flip=True))
-    it.append(daisy(880, 1000, 0.5, stem=240) + daisy(120, 1000, 0.5, stem=200))
+    it.append(ladybird(835, 940, 0.33, flip=True))
+    it.append(daisy(948, 1000, 0.42, stem=230) + daisy(120, 1000, 0.5, stem=200))
     it.append(girl(290, 1000, 0.85, hair="bun", arms="wave", extra_head=hat))
     # magnifying glass from her raised hand
     it.append(tube("M412,745 L478,690", 26))
@@ -254,15 +254,15 @@ def rainy_day():
     for dx, dy in ((120, 300), (240, 380), (390, 290), (560, 300), (720, 320), (860, 280), (90, 520),
                    (900, 520), (140, 720), (870, 720), (310, 230), (800, 430)):
         it.append(drop(dx, dy, 1.0))
-    it.append(Ln("M40,1000 Q500,980 960,1000", sw=SW))
-    it.append(E(150, 1050, 90, 18, sw=SWD) + E(830, 1060, 110, 20, sw=SWD))
-    it.append(P("M440,1000 Q425,820 455,700 L560,700 Q590,820 575,1000 Z"))
-    it.append(P("M180,720 Q195,420 505,398 Q815,420 830,720 Q505,780 180,720 Z"))
-    for sx, sy, r in ((330, 560, 42), (500, 480, 34), (660, 570, 46), (420, 650, 24), (600, 660, 22), (250, 660, 20)):
+    it.append(Ln("M40,1060 Q500,1040 960,1060", sw=SW))
+    it.append(E(115, 1112, 70, 15, sw=SWD) + E(900, 1115, 80, 16, sw=SWD))
+    it.append(P("M445,1060 Q430,860 460,640 L555,640 Q585,860 570,1060 Z"))
+    it.append(P("M140,660 Q160,360 505,338 Q850,360 870,660 Q505,722 140,660 Z"))
+    for sx, sy, r in ((330, 500, 42), (500, 420, 34), (660, 510, 46), (420, 590, 24), (600, 600, 22), (250, 600, 20)):
         it.append(C(sx, sy, r, sw=SWD))
-    it.append(ladybird(300, 1000, 0.38))
-    it.append(caterpillar(560, 1000, 0.36, n=4, flip=True))
-    it.append(snail(720, 1000, 0.4, flip=True))
+    it.append(ladybird(255, 1060, 0.8))
+    it.append(snail(775, 1060, 0.8, flip=True))
+    it.append(caterpillar(615, 1138, 0.7, n=3, flip=True))
     return page(it)
 
 
