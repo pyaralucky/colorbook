@@ -43,9 +43,10 @@ def head_path(snout=0, open_mouth=False):
             f"Q{184+f},52 {115+f*0.6},64 Q20,82 -60,64 Q-100,50 -95,20 Z")
 
 
-def head(x, y, s=1.0, rot=0, mouth="smile", eyes="open", snout=0, teeth=False, extra=(), flip=False):
+def head(x, y, s=1.0, rot=0, mouth="smile", eyes="open", snout=0, teeth=False, extra=(), flip=False, hy=1.0):
+    """hy < 1 gives a slimmer, flatter skull; hy > 1 a deep, boxy jaw."""
     f = snout
-    parts = list(extra) + [P(head_path(snout, mouth == "open"))]
+    parts = list(extra) + [f'<g transform="scale(1 {hy})">', P(head_path(snout, mouth == "open"))]
     if mouth == "open":
         parts.append(Ln(f"M95,52 Q{125+f*0.5},40 {155+f},52", sw=SWD - 2))   # tongue
     elif mouth == "smile":
@@ -55,17 +56,18 @@ def head(x, y, s=1.0, rot=0, mouth="smile", eyes="open", snout=0, teeth=False, e
             parts.append(P(f"M{135+f*0.7},36 L{142+f*0.7},49 L{150+f*0.7},33 Z", sw=SWD - 4))
     elif mouth == "o":
         parts.append(E(140 + f, 34, 17, 19, sw=SWD))
-    parts.append(Dot(162 + f, -22, 7))
+    parts.append("</g>")
+    parts.append(Dot(162 + f, -22 * hy, 7))
     if eyes == "open":
-        parts.append(eye(5, -35, 1.5))
+        parts.append(eye(5, -35 * hy, 1.5))
     elif eyes == "closed":
-        parts.append(closed_eye(5, -32, 1.6))
+        parts.append(closed_eye(5, -32 * hy, 1.6))
     elif eyes == "sleep":
-        parts.append(sleepy_eye(5, -30, 1.6))
+        parts.append(sleepy_eye(5, -30 * hy, 1.6))
     elif eyes == "up":
         parts.append('<ellipse cx="14" cy="-46" rx="20" ry="26" fill="#000"/>'
                      '<circle cx="20" cy="-57" r="7" fill="#fff"/><circle cx="7" cy="-33" r="3.5" fill="#fff"/>')
-    parts.append(cheek(40, 16, 1.2))
+    parts.append(cheek(40, 16 * hy, 1.2))
     return G(parts, x, y, s, rot=rot, flip=flip)
 
 
@@ -135,7 +137,7 @@ def trex():
         # tiny arms: one waving
         arm("M150,20 Q195,30 210,5"), claws(208, 2, -20),
         arm("M175,-40 Q215,-70 228,-110"), claws(226, -112, -80),
-        head(175, -250, 1.42, mouth="open"),
+        head(175, -250, 1.42, mouth="open", hy=1.12),
     ]
     scene = [
         sun(850, 140, 55), cloud(560, 110, 0.8), cloud(200, 150, 0.8),
@@ -165,7 +167,7 @@ def velociraptor():
         # feathered arm
         P("M130,20 Q150,80 185,78 Q205,62 222,40 Q200,30 180,22 Z", sw=SWD),
         arm("M140,15 Q190,30 222,15"), claws(220, 12, -20),
-        head(200, -215, 1.25, snout=30, teeth=True, extra=[feathers_head]),
+        head(200, -215, 1.25, snout=45, teeth=True, extra=[feathers_head], hy=0.8),
     ]
     scene = [
         sun(160, 150, 55), cloud(800, 130, 0.9), cloud(470, 90, 0.55),
@@ -187,7 +189,7 @@ def spinosaurus():
         belly(),
         # sitting legs: big thigh, foot forward
         E(-40, 110, 120, 85), foot(80, 185, 1.15),
-        head(175, -255, 1.25, snout=55),
+        head(175, -255, 1.25, snout=55, hy=0.85),
         arm("M150,30 Q200,40 230,10"), claws(228, 6, -20),
     ]
     rod = [Ln("M720,640 L900,330", sw=SW), Ln("M900,330 Q925,560 900,820", sw=4)]
@@ -216,7 +218,7 @@ def allosaurus():
         # folded leg + foot
         E(-120, 30, 100, 75), foot(-30, 92, 1.0),
         arm("M120,50 Q160,70 190,60"),
-        head(300, 10, 1.4, eyes="sleep", extra=horns),
+        head(300, 10, 1.4, eyes="sleep", extra=horns, snout=15, hy=1.0),
     ]
     zz = [Ln("M820,470 L860,470 L820,510 L860,510", sw=SW),
           Ln("M870,380 L920,380 L870,430 L920,430", sw=SW),
@@ -234,7 +236,7 @@ def carnotaurus():
     """Carnotaurus proudly showing off its horns (front view)."""
     cx = 500
     dino = [
-        P("M600,700 Q800,690 900,600 Q920,640 880,680 Q800,760 620,790 Z"),
+        P("M600,700 Q790,690 870,600 Q890,640 855,680 Q790,760 620,790 Z"),
         tube("M430,760 L425,880", 86), tube("M570,760 L575,880", 86),
         foot(400, 925, 1.05), foot(600, 925, 1.05),
         E(cx, 690, 175, 165),
@@ -251,11 +253,12 @@ def carnotaurus():
         cheek(385, 440, 1.2), cheek(615, 440, 1.2),
         C(390, 770, 14, sw=SWD - 2), C(610, 770, 14, sw=SWD - 2), C(500, 590, 12, sw=SWD - 2),
     ]
+    dino = [G(dino, -75, -100, 1.15)]
     scene = [
-        sun(150, 140, 55), cloud(820, 130, 0.9), star(830, 330, 28), star(160, 360, 22),
-        volcano(160, 935, 0.8), fern(880, 935, 1.0, flip=True),
-        ground(935),
-        pebble(250, 1010), grass(700, 1020), grass(350, 1040), pebble(820, 1030, 0.7),
+        sun(150, 120, 55), cloud(830, 120, 0.9), star(850, 330, 28), star(140, 360, 22),
+        volcano(150, 962, 0.75), fern(890, 962, 0.9, flip=True),
+        ground(962),
+        pebble(250, 1040), grass(700, 1045), grass(350, 1055), pebble(820, 1050, 0.7),
     ]
     return page(scene + dino)
 
@@ -290,7 +293,7 @@ def giganotosaurus():
     """Giganotosaurus playing hide and seek behind a big rock."""
     dino = [
         body(nx=150, ny=-200, tx=-470, ty=-20, curl=-60),
-        head(175, -250, 1.65, teeth=True),
+        head(175, -250, 1.65, teeth=True, hy=1.15),
     ]
     rockbig = [P("M170,960 Q150,720 300,660 Q420,610 560,650 Q720,620 790,740 Q850,840 830,960 Z"),
                Ln("M320,780 Q360,760 400,780 M600,840 Q640,820 680,840 M450,900 Q480,885 510,900", sw=SWD)]
@@ -337,7 +340,7 @@ def compsognathus():
         belly(80, 50, 70, 75),
         E(-20, 70, 80, 95, rot=-20), tube("M10,130 L90,215", 58), foot(115, 238, 0.85),
         arm("M150,10 Q200,-20 220,-60"), claws(218, -62, -70),
-        head(190, -235, 1.3, mouth="o", eyes="up"),
+        head(190, -235, 1.3, mouth="o", eyes="up", snout=20, hy=0.88),
     ]
     bug = [G([E(0, 0, 20, 42, rot=90), C(-48, 0, 17),
               E(-10, -32, 36, 17, rot=-20, sw=SWD), E(22, -32, 36, 17, rot=20, sw=SWD),
@@ -364,7 +367,7 @@ def troodon():
         Ln("M110,-40 Q130,-15 112,10 M135,-20 Q155,5 138,30", sw=SWD - 2),
         E(-40, 110, 115, 85), foot(80, 185, 1.1),
         arm("M150,30 Q195,40 220,15"), claws(218, 12, -20),
-        head(195, -330, 1.35, rot=-28, eyes="up", extra=[tuft]),
+        head(195, -330, 1.35, rot=-28, eyes="up", extra=[tuft], snout=25, hy=0.85),
     ]
     sky = [moon(150, 170, 70), star(830, 120, 34), star(380, 90, 26), star(620, 170, 30),
            star(250, 310, 22), star(760, 360, 24), star(910, 520, 20), star(110, 470, 22)]
