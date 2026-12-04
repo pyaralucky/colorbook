@@ -124,7 +124,7 @@ def main():
     pref = "|".join(PR.STRIP_PREFIXES)
     species = [re.sub(rf"^({pref}) ", "", t).split()[0].strip("'s").lower() for t in titles]
     dup = sorted({s for s in species if species.count(s) > 1})
-    check("No repeated animal species", not dup, str(dup))
+    check(f"No repeated {getattr(PR, 'NOUN', 'subjects')}", not dup, str(dup))
 
     # ---- no text/watermarks inside illustrations
     svgdir = os.path.join(OUT, "illustrations", "svg")

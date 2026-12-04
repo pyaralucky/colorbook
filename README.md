@@ -6,6 +6,7 @@ A series of original children's colouring books (ages 3–8), produced as print-
 |---|---|---|---|
 | 1 | **My First Big Animal Colouring Book**: *50 Cute and Easy Animals to Colour* | `output/animals/` | [docs/animals/PUBLISHING_GUIDE.md](docs/animals/PUBLISHING_GUIDE.md) |
 | 2 | **My First Big Dinosaur Colouring Book**: *50 Cute and Easy Dinosaurs to Colour* | `output/dinosaurs/` | [docs/dinosaurs/PUBLISHING_GUIDE.md](docs/dinosaurs/PUBLISHING_GUIDE.md) |
+| 3 | **My First Big Vehicle Colouring Book**: *50 Cute and Easy Vehicles to Colour* | `output/vehicles/` | [docs/vehicles/PUBLISHING_GUIDE.md](docs/vehicles/PUBLISHING_GUIDE.md) |
 
 Each publishing kit has the listing description, keywords, categories, age range, pricing and royalty, and a step-by-step KDP checklist.
 
@@ -22,7 +23,7 @@ Each publishing kit has the listing description, keywords, categories, age range
 | `page_map.txt` | Page-by-page map of the interior |
 | `QC_REPORT.md` | Automated quality-control results |
 
-## Interior layout (both books, 108 pages)
+## Interior layout (every book, 108 pages)
 
 | Page | Content |
 |---|---|
@@ -32,7 +33,7 @@ Each publishing kit has the listing description, keywords, categories, age range
 | 4 | blank |
 | 5 | Welcome page + tips for grown-ups |
 | 6 | Test Your Colours |
-| 7–106 | 50 colouring pages, each on a right-hand page with a **blank reverse side** (the dinosaur book adds a fun fact under each title) |
+| 7–106 | 50 colouring pages, each on a right-hand page with a **blank reverse side** (the dinosaur and vehicle books add a fun fact under each title) |
 | 107 | "Great Job!" certificate |
 | 108 | Thank-you page |
 
@@ -41,6 +42,8 @@ Each publishing kit has the listing description, keywords, categories, age range
 **Book 1, Animals:** 10 farm, 10 wild, 10 jungle, 5 birds, 10 sea and 5 baby animals. Full list in `output/animals/illustration_list.csv`.
 
 **Book 2, Dinosaurs:** 10 plant-eaters, 10 meat-eaters, 10 flying and swimming reptiles, 10 baby dinosaurs and 10 prehistoric friends. That's 50 different species, each with a fun fact. Full list in `src/books/dinosaurs/TITLES.md` and `output/dinosaurs/illustration_list.csv`.
+
+**Book 3, Vehicles:** 10 on the road, 10 construction and farm, 10 helpers and big trucks, 10 sky and space, and 10 boats and trains. That's 50 different vehicles, each with a fun fact and a friendly animal driver. Vehicles have no faces and no brand names, so the art stays clearly original. Full list in `src/books/vehicles/TITLES.md`.
 
 ## How the art is made
 
@@ -60,6 +63,7 @@ src/
   book.py           selects the book via the BOOK environment variable
   books/animals/    profile.py (titles, text, characters) + art_*.py
   books/dinosaurs/  profile.py + dino_*.py + cover_chars.py + TITLES.md
+  books/vehicles/   profile.py + veh_*.py + veh_common.py + cover_chars.py + TITLES.md
 ```
 
 ## Rebuilding
@@ -74,6 +78,11 @@ BOOK=animals python build.py && BOOK=animals python qc.py
 ```bash
 cd src
 BOOK=dinosaurs python build.py && BOOK=dinosaurs python qc.py
+```
+
+```bash
+cd src
+BOOK=vehicles python build.py && BOOK=vehicles python qc.py
 ```
 
 To change the author or imprint name, edit `AUTHOR` in `src/books/<book>/profile.py` and rebuild.
