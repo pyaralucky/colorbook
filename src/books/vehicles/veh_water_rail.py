@@ -36,6 +36,12 @@ def gull(x, y, s=1.0):
     return G(Ln("M-40,0 Q-20,-24 0,0 Q20,-24 40,0", sw=SWD), x, y, s)
 
 
+def tube(d, w):
+    """Outlined tube along a path (arms, paddle shaft)."""
+    return (f'<path d="{d}" fill="none" stroke="#000" stroke-width="{w + 2*SW}" stroke-linecap="round"/>'
+            f'<path d="{d}" fill="none" stroke="#fff" stroke-width="{w}" stroke-linecap="round"/>')
+
+
 def hand(x, y, r=17):
     return C(x, y, r, sw=SWD)
 
@@ -59,7 +65,7 @@ def sailboat():
         Ln("M520,400 Q600,470 650,520", sw=0.1),
         star(640, 540, 36),
         P("M478,220 Q380,420 230,650 L478,650 Z"),
-        heart(390, 560, 1.4),
+        heart(410, 520, 1.3),
         R(487, 150, 26, 530, rx=10),
         P("M500,105 L590,128 L500,152 Z", sw=SWD),
         Ln("M500,100 L500,152", sw=SWD),
@@ -131,7 +137,6 @@ def submarine():
         Ln("M858,540 L920,510 M862,565 L935,565 M858,590 L920,620", sw=SWD),
         # bubbles and fish
         bubble(80, 470, 16), bubble(60, 400, 22), bubble(90, 320, 14),
-        bubble(540, 160, 0) if False else "",
         fish(830, 790, 0.85, flip=False), fish(250, 820, 0.7, flip=True),
         bubble(770, 760, 12), bubble(745, 720, 9),
     ])
@@ -156,8 +161,7 @@ def cargo_ship():
     items += [
         P("M40,600 L880,600 L960,560 Q945,700 890,790 L110,790 Q60,700 40,600 Z"),
         Ln("M55,640 L935,640", sw=SWD),
-        C(880, 625, 0) if False else "",
-        Ln("M820,690 Q860,700 880,740", sw=SWD), C(812, 682, 16, sw=SWD - 2),
+        C(830, 700, 24, sw=SWD), C(830, 700, 10, sw=SWD - 3),
         water(765, depth=220), ripple(230, 880), ripple(560, 930, 1.2), ripple(850, 880),
     ]
     return page(items)
@@ -166,21 +170,21 @@ def cargo_ship():
 def canoe():
     """Bear paddling a canoe down a river between grassy banks."""
     return page([
-        cloud(250, 220, 0.8), sun(820, 210, 50),
+        cloud(250, 220, 0.8), sun(560, 190, 48),
         # far bank
         Ln("M30,520 Q250,480 500,515 Q750,550 970,505", sw=SW),
-        tree(150, 515, 0.7), tree(820, 520, 0.8), bush(400, 510, 0.7), bush(640, 525, 0.6),
-        # bear body and arms (behind canoe)
-        E(470, 650, 78, 75),
-        E(470, 668, 44, 40, sw=SWD - 2),
-        driver("bear", 465, 560, 0.85),
+        tree(130, 515, 0.7), tree(850, 520, 0.8), bush(380, 512, 0.6),
+        # bear (behind canoe)
+        E(470, 610, 80, 82),
+        E(470, 630, 46, 44, sw=SWD - 2),
+        driver("bear", 465, 505, 0.85),
         # canoe
         P("M120,640 Q140,690 180,715 Q500,790 820,715 Q860,690 880,640 Q500,700 120,640 Z"),
         Ln("M190,690 Q500,750 810,690", sw=SWD),
-        # paddle
-        Ln("M600,470 L688,760", sw=SW + 6), Ln("M600,470 L688,760", sw=SW - 6) if False else "",
-        R(592, 452, 20, 30, rx=8, sw=SWD, rot=-17),
-        hand(540, 610), hand(630, 560),
+        # paddle and arms
+        tube("M600,430 L688,760", 10),
+        tube("M520,575 Q570,560 610,470", 26), tube("M525,620 Q590,640 640,608", 26),
+        hand(612, 470, 20), hand(642, 605, 20),
         water(740, depth=260, amp=14),
         E(700, 790, 28, 62, rot=-17, sw=SWD),
         ripple(640, 820, 0.8), ripple(780, 820, 0.8),
@@ -193,29 +197,29 @@ def canoe():
     ])
 
 
+def drop(x, y, s=1.0, rot=0):
+    return G(P("M0,-40 Q28,0 0,16 Q-28,0 0,-40 Z", sw=SWD), x, y, s, rot)
+
+
 def speedboat():
     """Speedboat zooming with a big wake and splashes; fox driver."""
     return page([
         cloud(700, 230, 0.8), sun(200, 220, 50),
-        # driver behind the windscreen
-        driver("fox", 470, 575, 0.75, hat="helmet"),
+        driver("fox", 440, 540, 0.8, hat="helmet"),
         # outboard motor
-        R(70, 560, 70, 150, rx=16), Ln("M70,600 L140,600", sw=SWD),
+        R(60, 540, 70, 170, rx=16), Ln("M60,585 L130,585", sw=SWD),
         # hull
-        P("M110,630 L760,630 Q880,628 960,585 Q930,690 840,740 L200,740 Q130,720 110,630 Z"),
-        Ln("M130,675 L900,665", sw=SWD),
-        star(330, 700, 22), star(620, 700, 22),
+        P("M100,600 L740,600 Q880,598 960,540 Q940,690 840,745 L180,745 Q110,720 100,600 Z"),
+        Ln("M120,650 L920,630", sw=SWD),
+        star(320, 690, 24), star(600, 690, 24),
         # windscreen
-        P("M560,630 L625,535 L665,535 L620,630 Z", sw=SWD),
-        # wake and splashes
-        water(720, depth=260, amp=14),
-        P("M140,720 Q90,640 30,660 Q70,690 60,740 Z", sw=SWD),
-        P("M200,725 Q160,600 80,610 Q140,660 130,725 Z", sw=SWD),
-        P("M880,730 Q960,690 975,630 Q985,700 930,750 Z", sw=SWD),
-        C(50, 590, 12, sw=SWD - 2), C(110, 560, 16, sw=SWD - 2), C(30, 520, 10, sw=SWD - 2),
-        C(960, 560, 11, sw=SWD - 2), C(930, 520, 8, sw=SWD - 2),
-        Ln("M40,800 Q300,790 560,810", sw=SWD), Ln("M60,860 Q320,850 640,870", sw=SWD),
-        ripple(780, 860), ripple(500, 950, 1.2), ripple(200, 940),
+        P("M560,600 L630,495 L672,495 L622,600 Z", sw=SWD),
+        water(730, depth=260, amp=14),
+        # splashes
+        P("M860,738 Q945,720 978,650 Q992,725 935,765 Z", sw=SWD),
+        drop(60, 650, 1.0, -30), drop(25, 590, 0.8, -45), drop(110, 610, 0.7, -15),
+        drop(975, 590, 0.8, 30), drop(940, 520, 0.6, 20),
+        ripple(150, 820), ripple(380, 850, 0.9), ripple(780, 860), ripple(560, 950, 1.2), ripple(220, 940),
     ])
 
 
@@ -247,7 +251,7 @@ def steam_train():
         sun(830, 170, 50),
         Ln("M30,700 Q250,640 500,690 Q760,740 970,680", sw=SWD),
         # smoke
-        puff(560, 300, 1.1), puff(400, 230, 1.3), cloud(220, 210, 0.75),
+        puff(625, 345, 0.9), puff(500, 280, 1.15), puff(340, 225, 1.3), cloud(160, 300, 0.6),
         # tender
         P("M45,560 Q60,520 95,535 Q120,500 150,530 Q180,505 205,545 L205,560 Z", sw=SWD),
         R(30, 555, 190, 165, rx=14), Ln("M30,600 L220,600", sw=SWD),
@@ -300,7 +304,6 @@ def bullet_train():
         wheel(100, yb + 20, 28), wheel(330, yb + 20, 28), wheel(560, yb + 20, 28), wheel(800, yb + 20, 28),
         R(20, yb - 2, 950, 24, rx=10, sw=SWD),
         rails(yb + 48, 20, 980),
-        speed_lines(10, 520, 0.0) if False else "",
     ])
 
 

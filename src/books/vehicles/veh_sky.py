@@ -106,7 +106,7 @@ def helicopter():
 
 def balloon():
     items = [cloud(160, 230, 0.8), cloud(850, 460, 0.7), bird(820, 220), bird(880, 260, 0.8),
-             hills(1070, 40, 960)]
+             hills(1120, 40, 960)]
     env = "M500,120 C800,120 840,430 650,600 L585,690 L415,690 L350,600 C160,430 200,120 500,120 Z"
     items.append(P(env))
     for d in ("M500,124 C300,240 330,480 455,690", "M500,124 C700,240 670,480 545,690",
@@ -116,11 +116,11 @@ def balloon():
     items.append(Ln("M250,330 Q500,400 750,330", sw=SWD))
     items.append(Ln("M318,540 Q500,595 682,540", sw=SWD))
     items += [R(420, 688, 160, 40, rx=10, sw=SWD),
-              Ln("M440,728 L425,820 M560,728 L575,820 M500,728 L500,820", sw=SWD - 2),
-              driver("bunny", 450, 800, 0.55), driver("fox", 560, 805, 0.5, flip=True),
-              R(380, 820, 240, 140, rx=16), Ln("M380,860 L620,860", sw=SWD - 2),
-              Ln("M440,860 L440,960 M500,860 L500,960 M560,860 L560,960", sw=SWD - 3),
-              R(370, 808, 260, 30, rx=14, sw=SWD)]
+              Ln("M440,728 L370,830 M560,728 L630,830", sw=SWD - 2),
+              driver("bunny", 430, 810, 0.75), driver("fox", 575, 815, 0.72, flip=True),
+              R(350, 840, 300, 160, rx=18), Ln("M350,890 L650,890", sw=SWD - 2),
+              Ln("M425,890 L425,1000 M500,890 L500,1000 M575,890 L575,1000", sw=SWD - 3),
+              R(338, 826, 324, 34, rx=16, sw=SWD)]
     return page(items)
 
 
@@ -174,26 +174,24 @@ def moon_buggy():
 
 def seaplane():
     items = [sun(830, 170, 50), cloud(220, 220, 0.8),
-             P("M40,640 Q200,560 360,620 Q500,540 680,610 Q820,560 960,620 L960,700 L40,700 Z"),
-             tree(110, 690, 0.45), tree(880, 680, 0.42),
-             Ln("M40,700 L960,700", sw=SW)]
+             tree(110, 790, 0.4), tree(890, 790, 0.38), bush(200, 790, 0.5)]
     # struts to floats
-    items += [Ln("M330,560 L280,750 M610,560 L660,750 M330,560 L420,750 M610,560 L540,750", sw=SW)]
+    items += [Ln("M330,560 L330,745 M610,575 L610,745", sw=SW)]
     # tail
     items += [P("M220,450 L150,300 Q148,282 168,282 L230,282 L300,450 Z")]
     # fuselage
     items += [P("M200,440 L700,420 Q790,425 800,500 Q800,575 700,580 L240,560 Q170,540 180,480 Z")]
-    items.append(cockpit("M560,445 L690,440 Q720,442 728,500 L560,500 Z", "panda", 640, 478, 0.48))
+    items.append(cockpit("M560,442 L690,436 Q722,438 730,505 L560,505 Z", "panda", 643, 478, 0.52))
     items += [R(420, 450, 100, 60, rx=14, sw=SWD), Ln("M200,520 L780,535", sw=SWD - 2),
               P("M130,470 L60,500 Q56,514 72,516 L230,500 Z", sw=SWD),
               # high wing
               R(300, 380, 400, 48, rx=24),
               propeller(815, 500, 0.9)]
+    items += [waves(790, 40, 960, 16, 7)]
     # floats
     for fy in (740,):
         items += [P(f"M200,{fy} L680,{fy} Q760,{fy} 790,{fy + 30} Q760,{fy + 60} 680,{fy + 60} L200,{fy + 60} Q170,{fy + 60} 170,{fy + 30} Q170,{fy} 200,{fy} Z")]
-    items += [waves(830, 40, 960, 16, 7), waves(900, 100, 900, 14, 6, sw=SWD), waves(960, 40, 960, 14, 7, sw=SWD),
-              P("M120,800 Q115,740 130,700 M150,800 Q150,730 165,690", sw=SWD)]
+    items += [waves(870, 100, 900, 14, 6, sw=SWD), waves(940, 40, 960, 14, 7, sw=SWD)]
     return page(items)
 
 
@@ -229,11 +227,11 @@ def airship():
         items.append(Ln(f"M{x},{420 - 165 + (b - 110) * -0.6} Q{x + (x - 520) * 0.18},420 {x},{420 + 165 - (b - 110) * -0.6}", sw=SWD))
     items.append(Ln("M115,420 L930,420", sw=SWD - 2))
     # gondola
-    items += [Ln("M450,586 L430,630 M610,586 L630,630", sw=SWD),
-              R(390, 625, 260, 90, rx=34)]
-    items.append(cockpit("M560,642 L615,642 Q632,642 632,662 L632,690 L560,690 Z", "pig", 596, 672, 0.4))
-    items += [R(420, 645, 50, 40, rx=10, sw=SWD), R(485, 645, 50, 40, rx=10, sw=SWD),
-              propeller(370, 670, 0.55), Ln("M380,670 L392,670", sw=SWD)]
+    items += [Ln("M440,586 L420,630 M640,586 L660,630", sw=SWD),
+              R(360, 625, 330, 130, rx=44)]
+    items.append(cockpit("M570,648 L650,648 Q672,648 672,672 L672,725 L570,725 Z", "pig", 621, 690, 0.58))
+    items += [R(395, 652, 70, 56, rx=14, sw=SWD), R(480, 652, 70, 56, rx=14, sw=SWD),
+              propeller(325, 690, 0.65), Ln("M338,690 L362,690", sw=SWD)]
     return page(items)
 
 
@@ -248,22 +246,22 @@ def biplane():
     items += [P("M235,600 L165,480 Q162,462 182,462 L240,462 L310,600 Z"),
               P("M180,660 L110,690 Q104,704 122,706 L270,680 Z", sw=SWD)]
     # lower wing behind the wheels struts
-    items += [Ln("M560,720 L520,830 M640,720 L680,830", sw=SW), wheel(510, 840, 42), wheel(690, 840, 42)]
+    items += [Ln("M560,740 L520,850 M640,740 L680,850", sw=SW), wheel(510, 860, 42), wheel(690, 860, 42),
+              Ln("M450,516 L450,730 M780,516 L780,730", sw=SW),
+              R(400, 712, 430, 46, rx=23)]
     # fuselage
     items += [P("M200,640 Q200,590 260,590 L720,575 Q820,580 820,650 Q820,715 720,720 L260,700 Q200,690 200,640 Z")]
     items.append(cockpit("M480,585 Q490,520 545,518 Q600,520 610,580 Z", "dog", 545, 560, 0.48, hat="helmet"))
     items += [Ln("M240,650 L800,645", sw=SWD - 2)]
     # wings + struts
-    items += [R(380, 470, 470, 46, rx=23),
-              Ln("M450,516 L450,690 M780,516 L780,690", sw=SW),
-              Ln("M450,516 L780,690", sw=SWD - 2),
-              R(420, 690, 400, 44, rx=22),
+    items += [Ln("M450,516 L450,590 M780,516 L780,580", sw=SW),
+              R(380, 470, 470, 46, rx=23),
               propeller(835, 645, 0.9)]
     return page(items)
 
 
 def satellite():
-    items = [earth(300, 840, 230), moon(870, 860, 60), star(130, 160, 28), star(880, 150, 24),
+    items = [moon(870, 860, 60), star(130, 160, 28), star(880, 150, 24),
              star(560, 110, 20), star(120, 480, 18), C(800, 560, 10, sw=SWD - 2), C(220, 330, 9, sw=SWD - 2)]
     # orbit path (dashed ring of short arcs)
     for i in range(18):
@@ -272,6 +270,7 @@ def satellite():
         p0 = (ox + math.cos(a0) * rx, oy + math.sin(a0) * ry)
         p1 = (ox + math.cos(a1) * rx, oy + math.sin(a1) * ry)
         items.append(Ln(f"M{p0[0]:.1f},{p0[1]:.1f} L{p1[0]:.1f},{p1[1]:.1f}", sw=SWD - 2))
+    items.append(earth(300, 840, 230))
     sat = []
     # arms + panels
     sat += [R(-260, -10, 520, 20, rx=8, sw=SWD)]

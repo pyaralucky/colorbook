@@ -105,25 +105,44 @@ def exhaust(x, y, h=90):
     return R(x, y - h, 26, h, rx=6) + puff(x - 10, y - h - 40, 0.9)
 
 
-def scene(ground_y=860):
-    return [sun(870, 150, 55), cloud(220, 160, 0.9), ground(ground_y, 30, 970, 8)]
+def scene(ground_y=860, sun_xy=(870, 150), cloud_xy=(210, 170)):
+    return [sun(sun_xy[0], sun_xy[1], 55), cloud(cloud_xy[0], cloud_xy[1], 0.9), ground(ground_y, 30, 970, 8)]
+
+
+def foreground(kind="site", y=990, skip=()):
+    """Row of small details below the ground line so the scene fills the page."""
+    out = []
+    xs = [90, 230, 380, 520, 660, 800, 920]
+    for i, x in enumerate(xs):
+        if any(a <= x <= b for a, b in skip):
+            continue
+        if kind == "farm":
+            out.append(flower(x, y, 0.55) if i % 2 == 0 else grass(x, y - 10, 1.1))
+        else:
+            if i % 3 == 0:
+                out.append(rock(x, y, 0.45))
+            elif i % 3 == 1:
+                out.append(grass(x, y - 10, 1.1))
+            else:
+                out.append(E(x, y - 20, 24, 14, sw=SWD) + E(x + 40, y - 8, 16, 10, sw=SWD - 2))
+    return out
 
 
 # ================================================================ vehicles
 
 def digger():
     """Excavator on tracks digging a hole, boom and arm raised."""
-    items = [sun(150, 150, 50), cloud(470, 140, 0.8),
-             ground(860, 30, 970, 0)]
+    items = [sun(150, 150, 50), cloud(490, 160, 0.8),
+             Ln("M30,860 L720,860", sw=SW), Ln("M880,860 L970,860", sw=SW)]
     # hole + dirt pile on the right
-    items.append(P("M720,860 Q790,960 900,860 Z"))
-    items.append(mound(930, 860, 130, 70))
+    items.append(P("M720,860 Q800,980 880,860 Z"))
+    items.append(mound(935, 860, 110, 60))
     # boom + arm (behind body)
     items += [tube("M520,620 Q600,380 720,330", 70),
-              tube("M720,330 Q800,420 830,600", 52),
+              tube("M720,330 Q800,440 810,680", 52),
               tube("M560,560 L680,400", 22),          # hydraulic ram
               C(720, 330, 22, sw=SWD)]
-    items.append(bucket(830, 600, 0.95, rot=-20, flip=True))
+    items.append(bucket(810, 680, 0.9, rot=-20, flip=True))
     # tracks
     items.append(tracks(150, 750, 480, 115))
     # turret / engine
@@ -133,13 +152,14 @@ def digger():
     # cab
     items += [R(180, 380, 210, 260, rx=34), cab_window(205, 405, 160, 140, "bear", "helmet"),
               Ln("M200,585 L370,585", sw=SWD - 2)]
+    items += foreground("site", skip=((690, 900),))
     return page(items)
 
 
 def bulldozer():
     """Bulldozer pushing a pile of dirt with its blade."""
-    items = scene(860)
-    items.append(rock_pile(870, 860, 0.9))
+    items = scene(860, (870, 150), (260, 200))
+    items.append(rock_pile(900, 860, 0.8))
     # dirt in front of blade
     items.append(mound(110, 860, 200, 110))
     # blade arms
@@ -158,6 +178,7 @@ def bulldozer():
     items += [R(590, 360, 230, 260, rx=34),
               cab_window(615, 385, 180, 150, "panda", "helmet"),
               Ln("M610,570 L800,570", sw=SWD - 2)]
+    items += foreground()
     return page(items)
 
 
@@ -181,6 +202,7 @@ def dump_truck():
               headlight(855, 655, 18), R(840, 690, 50, 30, rx=8, sw=SWD)]
     # wheels
     items += [wheel(330, 790, 78), wheel(500, 790, 78), wheel(760, 790, 78)]
+    items += foreground()
     return page(items)
 
 
@@ -210,12 +232,13 @@ def cement_mixer():
               headlight(865, 655, 18)]
     # wheels
     items += [wheel(270, 790, 72), wheel(430, 790, 72), wheel(770, 790, 72)]
+    items += foreground()
     return page(items)
 
 
 def crane():
     """Mobile crane truck lifting a crate on its hook."""
-    items = [sun(150, 150, 50), cloud(420, 110, 0.75), ground(860, 30, 970, 8)]
+    items = [sun(170, 160, 50), cloud(420, 130, 0.75), ground(860, 30, 970, 8)]
     # boom
     items.append(lattice(470, 540, 860, 170, w=34, n=10))
     items.append(C(860, 170, 22, sw=SWD))
@@ -241,12 +264,13 @@ def crane():
               headlight(160, 680, 14)]
     # wheels
     items += [wheel(230, 800, 64), wheel(420, 800, 64), wheel(580, 800, 64)]
+    items += foreground()
     return page(items)
 
 
 def road_roller():
     """Road roller with a big front drum, smoothing a fresh road."""
-    items = [sun(870, 150, 55), cloud(240, 170, 0.9)]
+    items = [sun(150, 160, 50), cloud(420, 170, 0.8)]
     items.append(road(850, 30, 970))
     # canopy posts + roof
     items += [R(540, 350, 22, 260, rx=6), R(760, 350, 22, 260, rx=6),
@@ -264,18 +288,19 @@ def road_roller():
               C(230, 730, 125), C(230, 730, 85, sw=SWD), C(230, 730, 22, sw=SWD)]
     # back wheel
     items.append(wheel(770, 760, 92))
+    items += foreground("site", y=1010)
     return page(items)
 
 
 def tractor():
     """Farm tractor with a giant back wheel, out in the field."""
-    items = [sun(150, 150, 55), cloud(520, 130, 0.8)]
+    items = [sun(130, 150, 55), cloud(620, 170, 0.8)]
     # fence behind
     for fx in (60, 200, 760, 900):
-        items.append(R(fx, 640, 26, 220, rx=6))
-    items += [R(40, 680, 220, 24, rx=8), R(40, 760, 220, 24, rx=8),
-              R(740, 680, 220, 24, rx=8), R(740, 760, 220, 24, rx=8)]
-    items.append(ground(870, 30, 970, 10))
+        items.append(R(fx, 680, 26, 220, rx=6))
+    items += [R(40, 720, 220, 24, rx=8), R(40, 800, 220, 24, rx=8),
+              R(740, 720, 220, 24, rx=8), R(740, 800, 220, 24, rx=8)]
+    items.append(ground(900, 30, 970, 8))
     # exhaust pipe
     items.append(exhaust(720, 520, 110))
     # hood (engine)
@@ -287,15 +312,20 @@ def tractor():
               R(210, 310, 290, 40, rx=16),
               cab_window(255, 370, 200, 170, "pig", "cap")]
     # wheels
-    items.append(wheel(320, 740, 170))
-    items.append(C(320, 740, 140, sw=SWD))
-    items.append(wheel(760, 800, 80))
+    for i in range(18):
+        a = 2 * math.pi * i / 18
+        items.append(G(R(-18, -10, 36, 26, rx=8), 320 + math.cos(a) * 166, 730 + math.sin(a) * 166,
+                       rot=math.degrees(a) + 90))
+    items.append(wheel(320, 730, 165))
+    items.append(C(320, 730, 132, fill="none", sw=SWD))
+    items.append(wheel(760, 820, 80))
+    items += foreground("farm", y=1010)
     return page(items)
 
 
 def combine_harvester():
     """Combine harvester with its spinning reel cutting wheat."""
-    items = [sun(860, 140, 50), cloud(520, 130, 0.7)]
+    items = [sun(870, 165, 48), cloud(650, 220, 0.7)]
     # wheat field behind
     for wx in (40, 80, 120, 820, 870, 920, 960):
         items.append(wheat(wx, 860, 1.0))
@@ -324,13 +354,14 @@ def combine_harvester():
     reel.append(C(0, 0, 18, sw=SWD))
     items.append(G(reel, 210, 620))
     # wheels
-    items += [wheel(470, 790, 115), wheel(730, 815, 70)]
+    items += [wheel(480, 750, 110), wheel(730, 790, 70)]
+    items += foreground("farm")
     return page(items)
 
 
 def forklift():
     """Forklift lifting a stack of boxes on its forks."""
-    items = [sun(150, 140, 50), cloud(520, 120, 0.7)]
+    items = [sun(150, 160, 50), cloud(470, 150, 0.7)]
     items.append(ground(860, 30, 970, 0))
     # boxes stacked on the ground behind
     items += [R(60, 700, 150, 160, rx=10), Ln("M60,740 L210,740", sw=SWD - 2),
@@ -354,6 +385,7 @@ def forklift():
               headlight(600, 650, 14)]
     # wheels
     items += [wheel(300, 800, 60), wheel(560, 800, 70)]
+    items += foreground()
     return page(items)
 
 
@@ -374,6 +406,7 @@ def wheel_loader():
               cab_window(525, 385, 170, 150, "lion")]
     # wheels
     items += [wheel(480, 780, 95), wheel(770, 780, 95)]
+    items += foreground()
     return page(items)
 
 
