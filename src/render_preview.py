@@ -5,7 +5,8 @@ usage: python render_preview.py MODULE [INDEX ...] [--out DIR] [--dpi N]
 import argparse, importlib, os, sys, re
 import cairosvg
 
-sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import book  # noqa: E402,F401  (puts the selected book's art folder on sys.path)
 
 
 def slug(t):

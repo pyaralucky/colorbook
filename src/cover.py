@@ -8,6 +8,7 @@ import cairosvg
 
 import config as K
 import cover_art as A
+from book import P as PR
 from lib import C, E, R, P, Ln, G, SW, SWD, cloud
 
 NAVY = "#1D3557"
@@ -42,6 +43,12 @@ def rainbow_word(cx, y, word, size, colors, adv=0.66):
     widths = {"I": 0.36, "M": 0.86, "W": 0.9, "A": 0.70, "N": 0.70, "L": 0.56}
     ws = [widths.get(ch, adv) * size for ch in word]
     total = sum(ws)
+    max_w = 760  # keep long words inside the front cover's safe area
+    if total > max_w:
+        k = max_w / total
+        size *= k
+        ws = [w * k for w in ws]
+        total = max_w
     x = cx - total / 2
     back, front = [], []
     for i, ch in enumerate(word):
@@ -98,26 +105,16 @@ def front_cover(fx, Wf, Hc):
     out.append(G(cloud(0, 0, 1.0), fx + 95, b + 55, 0.6))
     out.append(G(cloud(0, 0, 1.0), fx + 560, b + 600, 0.5))
     # title block
-    out.append(outlined(cx, b + 135, "My First Big", 88, A.WHITE, ow=17))
-    out.append(rainbow_word(cx, b + 300, "ANIMAL", 190,
-                            [A.RED, A.ORANGE, A.YELLOW, A.GREEN, A.BLUE, A.PURPLE]))
-    out.append(outlined(cx, b + 410, "Colouring Book", 104, A.YELLOW, ow=19))
+    out.append(outlined(cx, b + 135, PR.COVER_LINE1, 88, A.WHITE, ow=17))
+    out.append(rainbow_word(cx, b + 300, PR.COVER_WORD, 190,
+                            [A.RED, A.ORANGE, A.YELLOW, A.GREEN, A.BLUE, A.PURPLE, A.PINK, A.DKORANGE]))
+    out.append(outlined(cx, b + 410, PR.COVER_LINE3, 104, A.YELLOW, ow=19))
     out.append(ribbon(cx, b + 478, 660, 70))
-    out.append(text(cx, b + 492, "50 Cute and Easy Animals to Colour", 35, family="Nunito",
+    out.append(text(cx, b + 492, PR.RIBBON, 35, family="Nunito",
                     weight=900, fill=A.WHITE))
     # hills + characters
     out.append(hills(fx, fx + Wf + b, b + 830, Hc))
-    out.append(G(A.giraffe(), fx + 160, b + 720, 0.62))
-    out.append(G(A.elephant(), fx + Wf - 175, b + 820, 0.6))
-    out.append(G(A.toucan(), fx + Wf - 200, b + 672, 0.45, flip=True))
-    out.append(G(A.lion(), cx + 5, b + 840, 0.7))
-    out.append(G(A.panda(), fx + 160, b + 965, 0.5))
-    out.append(G(A.bunny(), fx + Wf - 150, b + 985, 0.45))
-    out.append(G(A.butterfly_c(-20), fx + 330, b + 610, 0.9))
-    out.append(G(A.butterfly_c(15), fx + Wf - 380, b + 640, 0.75))
-    for x, y, c in [(fx + 300, b + 1000, A.PINK), (fx + Wf - 290, b + 1010, A.PURPLE),
-                    (fx + 50, b + 1060, A.YELLOW), (fx + Wf - 45, b + 880, A.PINK)]:
-        out.append(G(A.flower_c(c), x, y, 0.9))
+    out.append(PR.front_chars(fx, Wf, b, cx))
     # age badge
     out.append(G(burst(0, 0, 78, fill=A.ORANGE) + text(0, -6, "AGES", 30, family="Nunito", weight=900, fill=A.WHITE) +
                  text(0, 36, "3-8", 50, weight=700, fill=A.WHITE), fx + Wf - 120, b + 590, 0.95, rot=12))
@@ -131,11 +128,8 @@ def back_cover(Wb, Hc, thumbs):
     cx = (x0 + x1) / 2
     out = [f'<rect x="0" y="0" width="{Wb + b}" height="{Hc}" fill="url(#sky)"/>']
     out.append(hills(0, x1, b + 900, Hc))
-    out.append(outlined(cx, b + 140, "Hours of Colouring Fun!", 70, A.YELLOW, ow=14))
-    lines = [
-        "Meet 50 adorable animals from the farm, the forest,",
-        "the jungle, the sky and the deep blue sea!",
-    ]
+    out.append(outlined(cx, b + 140, PR.BACK_HEADING, 70, A.YELLOW, ow=14))
+    lines = PR.BACK_LINES
     for i, l in enumerate(lines):
         out.append(text(cx, b + 215 + i * 40, l, 30, family="Nunito", weight=700, fill=NAVY))
     # thumbnails
@@ -145,22 +139,14 @@ def back_cover(Wb, Hc, thumbs):
         card = (R(-tw/2 - 12, -th/2 - 12, tw + 24, th + 24, rx=14, fill=A.WHITE, sw=6) +
                 embed_svg(svg, -tw/2, -th/2, tw, th))
         out.append(G(card, tx, ty, 1.0, rot=rot))
-    bullets = [
-        "50 cute and easy pictures with big, bold lines",
-        "Perfect for little hands - ages 3 to 8",
-        "Single-sided pages - no bleed-through",
-        "Builds pencil control, focus and creativity",
-        "Learn animal names on every page",
-    ]
+    bullets = PR.BACK_BULLETS
     by = b + 620
     for i, t in enumerate(bullets):
         y = by + i * 46
         out.append(G(A.flower_c(A.PINK if i % 2 else A.ORANGE), x0 + 120, y - 10, 0.45))
         out.append(text(x0 + 150, y, t, 30, family="Nunito", weight=900, fill=NAVY, anchor="start"))
     # little characters at the bottom-left (away from barcode)
-    out.append(G(A.bunny(), x0 + 120, b + 1010, 0.35))
-    out.append(G(A.turtle(), x0 + 320, b + 1035, 0.32))
-    out.append(G(A.panda(), x0 + 510, b + 1000, 0.33))
+    out.append(PR.back_chars(x0, b))
     # barcode reserve (lower right of back cover, next to spine)
     bw, bh = K.BARCODE_W * U, K.BARCODE_H * U
     bx = x1 - K.BARCODE_MARGIN * U - bw
@@ -221,10 +207,8 @@ def build(page_count, thumbs, out_pdf, out_png, guides_png=None):
 
 
 if __name__ == "__main__":
-    import sys
-    sys.path.insert(0, ".")
-    import art_farm
-    th = [art_farm.ITEMS[0][1]()] * 3
-    print(build(108, th, "/tmp/claude-0/s/786667836069/scratchpad/cover_test.pdf",
-                "/tmp/claude-0/s/786667836069/scratchpad/cover_test.png",
-                "/tmp/claude-0/s/786667836069/scratchpad/cover_guides.png"))
+    import build
+    items = build.all_items()
+    th = [items[i][2]() for i in PR.THUMBS]
+    sp = "/tmp/claude-0/s/786667836069/scratchpad"
+    print(build.cover.build(108, th, f"{sp}/cover_test.pdf", f"{sp}/cover_test.png", f"{sp}/cover_guides.png"))

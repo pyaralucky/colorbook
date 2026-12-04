@@ -166,3 +166,12 @@ def crayon(color, length=260):
         P(f"M-8,{-length/2-32} L0,{-length/2-50} L8,{-length/2-32} Z", fill=color, sw=SWD-3),
         Ln(f"M-22,{-length/2+30} L22,{-length/2+30} M-22,{length/2-30} L22,{length/2-30}", sw=SWD-3),
     ])
+
+
+def bw(svg_fragment):
+    """Turn a colour character into black-and-white line art (for interior pages)."""
+    import re
+    from lib import SWD
+    s = re.sub(r'fill="#(?!000"|fff"|ffffff")[0-9A-Fa-f]{3,6}"', 'fill="#fff"', svg_fragment)
+    s = re.sub(r'stroke-width="0"', f'stroke-width="{SWD}"', s)
+    return s

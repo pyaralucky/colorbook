@@ -1,11 +1,12 @@
 """Book metadata and print specifications (Amazon KDP paperback)."""
 
-TITLE = "My First Big Animal Colouring Book"
-SUBTITLE = "50 Cute and Easy Animals to Colour"
-AGES = "Ages 3-8"
-# Change this to your own author / imprint name before uploading, then rebuild.
-AUTHOR = "Animal Friends Press"
-YEAR = 2026
+from book import P, NAME as BOOK  # noqa: E402  (selected via BOOK env var)
+
+TITLE = P.TITLE
+SUBTITLE = P.SUBTITLE
+AGES = P.AGES
+AUTHOR = P.AUTHOR        # set in src/books/<book>/profile.py
+YEAR = P.YEAR
 
 # ---- KDP print specs (verified against KDP help pages, Dec 2026) ----
 TRIM_W, TRIM_H = 8.5, 11.0          # inches, large trim

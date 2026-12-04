@@ -14,6 +14,7 @@ from PIL import Image, ImageOps
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import config as K
 import build
+from book import P as PR
 
 OUT = build.OUT
 results = []
@@ -120,7 +121,8 @@ def main():
     items = build.all_items()
     titles = [t for _, t, _ in items]
     check("All 50 titles unique", len(set(titles)) == 50)
-    species = [re.sub(r"^(Baby|Little|Happy) ", "", t).split()[0].strip("'s").lower() for t in titles]
+    pref = "|".join(PR.STRIP_PREFIXES)
+    species = [re.sub(rf"^({pref}) ", "", t).split()[0].strip("'s").lower() for t in titles]
     dup = sorted({s for s in species if species.count(s) > 1})
     check("No repeated animal species", not dup, str(dup))
 
